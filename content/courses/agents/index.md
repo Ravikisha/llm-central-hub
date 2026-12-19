@@ -1,0 +1,28 @@
+---
+title: "Agents and Tool Use"
+code: "AGT 275"
+subject: "eng"
+order: 11
+level: "Advanced"
+summary: "How a model becomes an agent: the loop, tool calls, a shared protocol for tools, multi-agent designs and how to evaluate them."
+lessons:
+  - slug: agent-loop-and-react
+    title: "The agent loop and ReAct"
+    minutes: 16
+  - slug: function-calling-and-tool-schemas
+    title: "Function calling and tool schemas"
+    minutes: 16
+  - slug: model-context-protocol
+    title: "The Model Context Protocol"
+    minutes: 16
+  - slug: multi-agent-patterns
+    title: "Multi-agent patterns"
+    minutes: 16
+  - slug: agent-evaluation
+    title: "Evaluating agents"
+    minutes: 16
+  - slug: planning-and-memory
+    title: "Planning and agent memory"
+    minutes: 16
+
+---

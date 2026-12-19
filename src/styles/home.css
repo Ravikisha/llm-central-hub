@@ -1,0 +1,195 @@
+/* Home page. Built on tokens.css and base.css primitives (md-card, md-chip, md-btn, md-progress).
+   Classes are prefixed home__ / home-resume so they cannot clash with other areas. */
+
+.home {
+  max-width: var(--md-page-max);
+  margin: 0 auto;
+  padding: 48px var(--md-gutter) 96px;
+}
+
+/* Hero: headline and actions on the left, the live sketch in an outlined card on the right. */
+.home__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  animation: home-fade var(--md-duration-long) var(--md-easing-standard) both;
+}
+
+@media (min-width: 960px) {
+  .home__hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 56px;
+  }
+}
+
+.home__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.home__title {
+  margin: 0;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+.home__lede {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--md-on-surface-variant);
+}
+
+.home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.home__figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home__caption {
+  margin: 0;
+}
+
+/* Sections share one rhythm. */
+.home__section {
+  margin-top: 96px;
+}
+
+.home__head {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+  max-width: 68ch;
+}
+
+.home__head h2 {
+  margin: 0;
+}
+
+.home__head p {
+  margin: 0;
+}
+
+/* Learning paths: two outlined cards side by side. */
+.home__paths {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--md-gutter);
+}
+
+@media (min-width: 760px) {
+  .home__paths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home__path {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home__path h3 {
+  margin: 0;
+}
+
+.home__path p {
+  margin: 0;
+}
+
+.home__chips {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home__chips a:hover {
+  text-decoration: none;
+}
+
+/* How a lesson is built: three tonal cards. */
+.home__how {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--md-gutter);
+}
+
+@media (min-width: 760px) {
+  .home__how {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.home__step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home__step h3,
+.home__step p {
+  margin: 0;
+}
+
+/* Continue card: a filled card that links to the lesson to resume. */
+.home-resume {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--md-on-surface);
+  text-decoration: none;
+  transition: box-shadow var(--md-duration-short) var(--md-easing-standard);
+}
+
+.home-resume:hover {
+  text-decoration: none;
+  box-shadow: var(--md-elevation-1);
+}
+
+.home-resume__label {
+  color: var(--md-primary);
+}
+
+.home-resume__title {
+  color: var(--md-on-surface);
+}
+
+.home-resume__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.home-resume .md-progress {
+  display: block;
+}
+
+/* One page-load moment: a short fade of the hero. Reduced motion skips it. */
+@keyframes home-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home__hero {
+    animation: none;
+  }
+}

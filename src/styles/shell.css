@@ -1,0 +1,383 @@
+/* Shell: M3 small top app bar, search bar, narrow-screen menu sheet, footer, empty state.
+   Builds on base.css primitives and tokens.css roles only. */
+
+/* Top app bar. Sticky so the search stays reachable while reading. */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+}
+
+.top-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: var(--md-page-max);
+  min-height: var(--md-top-bar-height);
+  margin: 0 auto;
+  padding: 0 var(--md-gutter);
+}
+
+/* Wordmark */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  color: var(--md-on-surface);
+  text-decoration: none;
+  border-radius: var(--md-shape-sm);
+}
+
+.wordmark:hover {
+  text-decoration: none;
+}
+
+.wordmark__mark {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: var(--md-shape-sm);
+  background: radial-gradient(circle, var(--md-primary) 0 38%, transparent 40%),
+    var(--md-primary-container);
+}
+
+.wordmark__text {
+  font: 400 1.375rem/1.75rem var(--md-font);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Inline nav (wide screens). */
+.top-bar__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.top-bar__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--md-shape-full);
+  color: var(--md-on-surface-variant);
+  font: 500 0.875rem/1.25rem var(--md-font);
+  letter-spacing: 0.1px;
+  text-decoration: none;
+  transition: background-color var(--md-duration-short) var(--md-easing-standard),
+    color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.top-bar__link:hover {
+  background: color-mix(in srgb, var(--md-on-surface) 8%, transparent);
+  color: var(--md-on-surface);
+  text-decoration: none;
+}
+
+.top-bar__link:active {
+  background: color-mix(in srgb, var(--md-on-surface) 12%, transparent);
+}
+
+/* Search bar (M3 search): pill field, tonal fill, leading icon. */
+.top-bar__search {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 420px;
+  margin-left: auto;
+}
+
+.search {
+  position: relative;
+}
+
+.search__field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+  transition: box-shadow var(--md-duration-short) var(--md-easing-standard);
+}
+
+.search__field:focus-within {
+  box-shadow: var(--md-focus-ring);
+}
+
+.search__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--md-on-surface);
+  font: 400 1rem/1.5rem var(--md-font);
+  letter-spacing: 0.5px;
+  outline: none;
+  box-shadow: none;
+}
+
+.search__input:focus-visible {
+  box-shadow: none;
+}
+
+.search__input::placeholder {
+  color: var(--md-on-surface-variant);
+  opacity: 1;
+}
+
+.search__input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.search__key {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--md-outline);
+  border-radius: var(--md-shape-xs);
+  color: var(--md-on-surface-variant);
+  font: 500 0.75rem/1rem var(--md-font-mono);
+}
+
+/* Results: a floating menu, tonal surface with elevation 2. */
+.search__results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  border-radius: var(--md-shape-sm);
+  background: var(--md-surface-container);
+  box-shadow: var(--md-elevation-2);
+}
+
+.search__results a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px;
+  color: var(--md-on-surface);
+  text-decoration: none;
+}
+
+.search__results a:hover,
+.search__results a:focus-visible {
+  background: color-mix(in srgb, var(--md-on-surface) 8%, transparent);
+  text-decoration: none;
+}
+
+.search__title {
+  font: 500 0.875rem/1.25rem var(--md-font);
+  letter-spacing: 0.1px;
+}
+
+.search__meta {
+  font: 400 0.75rem/1rem var(--md-font);
+  letter-spacing: 0.4px;
+  color: var(--md-on-surface-variant);
+}
+
+/* Menu button (narrow screens only). */
+.top-bar__menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--md-shape-full);
+  background: transparent;
+  color: var(--md-on-surface);
+  cursor: pointer;
+  transition: background-color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.top-bar__menu-btn:hover {
+  background: color-mix(in srgb, var(--md-on-surface) 8%, transparent);
+}
+
+.top-bar__menu-btn[aria-expanded="true"] {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.top-bar__menu-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Menu sheet: a list hanging below the bar, full width. */
+.top-bar__sheet {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: 8px 0;
+  border-radius: 0 0 var(--md-shape-lg) var(--md-shape-lg);
+  background: var(--md-surface-container);
+  box-shadow: var(--md-elevation-2);
+}
+
+.top-bar__sheet[hidden] {
+  display: none;
+}
+
+.top-bar__sheet ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.top-bar__sheet a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 var(--md-gutter);
+  color: var(--md-on-surface);
+  font: 500 1rem/1.5rem var(--md-font);
+  letter-spacing: 0.15px;
+  text-decoration: none;
+}
+
+.top-bar__sheet a:hover,
+.top-bar__sheet a:focus-visible {
+  background: color-mix(in srgb, var(--md-on-surface) 8%, transparent);
+  text-decoration: none;
+}
+
+/* Footer: quiet low-emphasis band. */
+.site-footer {
+  margin-top: 64px;
+  padding: 32px 0;
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface-variant);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  max-width: var(--md-page-max);
+  margin: 0 auto;
+  padding: 0 var(--md-gutter);
+}
+
+.site-footer p {
+  max-width: 60ch;
+  margin: 0;
+  font: 400 0.875rem/1.25rem var(--md-font);
+  letter-spacing: 0.25px;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.site-footer nav a {
+  padding: 8px 0;
+  color: var(--md-primary);
+  font: 500 0.875rem/1.25rem var(--md-font);
+  letter-spacing: 0.1px;
+}
+
+/* Not-found: plain M3 empty state. */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: var(--md-content-width);
+  margin: 0 auto;
+  padding: 96px var(--md-gutter) 64px;
+  text-align: center;
+}
+
+.empty-state h1 {
+  margin: 0;
+  color: var(--md-on-surface);
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+.empty-state .md-btn {
+  margin-top: 8px;
+}
+
+/* Narrow screens: the nav moves into the menu sheet, search takes its own row. */
+@media (max-width: 839px) {
+  .top-bar__inner {
+    flex-wrap: wrap;
+    align-content: center;
+    min-height: 0;
+    row-gap: 8px;
+    padding-top: 8px;
+    padding-bottom: 12px;
+  }
+
+  .wordmark {
+    min-height: 48px;
+  }
+
+  .top-bar__nav {
+    display: none;
+  }
+
+  .top-bar__menu-btn {
+    display: inline-flex;
+    order: 2;
+    margin-left: auto;
+  }
+
+  .top-bar__search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .search__key {
+    display: none;
+  }
+}
+
+/* Wide screens: the menu button and sheet are never shown. */
+@media (min-width: 840px) {
+  .top-bar__menu-btn,
+  .top-bar__sheet {
+    display: none;
+  }
+}

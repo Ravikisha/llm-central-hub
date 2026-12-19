@@ -1,0 +1,21 @@
+---
+title: "GPU and CUDA Programming"
+code: "GPU 280"
+subject: "eng"
+order: 12
+level: "Expert"
+summary: "The GPU as a machine: SIMT execution, the memory hierarchy, writing kernels in CUDA and Triton, and tiling matrix multiplication."
+lessons:
+  - slug: gpu-architecture-and-simt
+    title: "GPU architecture and SIMT execution"
+    minutes: 18
+  - slug: cuda-threads-and-memory
+    title: "CUDA threads, blocks and memory"
+    minutes: 18
+  - slug: tiled-matrix-multiplication
+    title: "Tiled matrix multiplication"
+    minutes: 18
+  - slug: triton-kernels
+    title: "Writing kernels in Triton"
+    minutes: 18
+---

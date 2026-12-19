@@ -1,0 +1,243 @@
+/* Shared M3 primitives. Area stylesheets build on these; they must not redefine them. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--md-on-surface);
+  background: var(--md-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--md-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--md-focus-ring);
+  border-radius: var(--md-shape-xs);
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-inverse-surface);
+  color: var(--md-inverse-on-surface);
+  font: 500 0.875rem/1.25 var(--md-font);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Type scale: use these classes for headings and labels. */
+.md-display-large { font: 400 3.5625rem/4rem var(--md-font); letter-spacing: -0.25px; }
+.md-display-medium { font: 400 2.8125rem/3.25rem var(--md-font); letter-spacing: 0; }
+.md-display-small { font: 400 2.25rem/2.75rem var(--md-font); letter-spacing: 0; }
+.md-headline-large { font: 400 2rem/2.5rem var(--md-font); }
+.md-headline-medium { font: 400 1.75rem/2.25rem var(--md-font); }
+.md-headline-small { font: 400 1.5rem/2rem var(--md-font); }
+.md-title-large { font: 400 1.375rem/1.75rem var(--md-font); }
+.md-title-medium { font: 500 1rem/1.5rem var(--md-font); letter-spacing: 0.15px; }
+.md-title-small { font: 500 0.875rem/1.25rem var(--md-font); letter-spacing: 0.1px; }
+.md-body-large { font: 400 1rem/1.5rem var(--md-font); letter-spacing: 0.5px; }
+.md-body-medium { font: 400 0.875rem/1.25rem var(--md-font); letter-spacing: 0.25px; }
+.md-body-small { font: 400 0.75rem/1rem var(--md-font); letter-spacing: 0.4px; }
+.md-label-large { font: 500 0.875rem/1.25rem var(--md-font); letter-spacing: 0.1px; }
+.md-label-medium { font: 500 0.75rem/1rem var(--md-font); letter-spacing: 0.5px; }
+.md-label-small { font: 500 0.6875rem/1rem var(--md-font); letter-spacing: 0.5px; }
+
+/* Buttons. Filled, tonal, outlined, text. Full shape. */
+.md-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--md-shape-full);
+  font: 500 0.875rem/1.25rem var(--md-font);
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--md-duration-short) var(--md-easing-standard),
+    box-shadow var(--md-duration-short) var(--md-easing-standard);
+}
+
+.md-btn:hover { text-decoration: none; }
+
+.md-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.md-btn--filled {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.md-btn--filled:hover:not(:disabled) {
+  box-shadow: var(--md-elevation-1);
+}
+
+.md-btn--tonal {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.md-btn--tonal:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--md-secondary-container) 88%, var(--md-on-secondary-container));
+}
+
+.md-btn--outlined {
+  background: transparent;
+  border-color: var(--md-outline);
+  color: var(--md-primary);
+}
+
+.md-btn--outlined:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--md-primary) 8%, transparent);
+}
+
+.md-btn--text {
+  background: transparent;
+  color: var(--md-primary);
+  padding: 0 12px;
+}
+
+.md-btn--text:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--md-primary) 8%, transparent);
+}
+
+/* Chips: filter and assist. */
+.md-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--md-outline);
+  border-radius: var(--md-shape-sm);
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  font: 500 0.875rem/1.25rem var(--md-font);
+  cursor: pointer;
+}
+
+.md-chip[aria-pressed="true"],
+.md-chip--selected {
+  background: var(--md-secondary-container);
+  border-color: transparent;
+  color: var(--md-on-secondary-container);
+}
+
+.md-chip--subject::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: var(--md-shape-full);
+  background: var(--chip-color, var(--md-primary));
+}
+
+/* Cards. Filled is the default; outlined for interactive blocks. */
+.md-card {
+  border-radius: var(--md-shape-lg);
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+  padding: 24px;
+}
+
+.md-card--outlined {
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+}
+
+.md-card--filled-high {
+  background: var(--md-surface-container-high);
+}
+
+/* Linear progress. Set --md-progress to 0 to 1 with a style attribute. */
+.md-progress {
+  position: relative;
+  height: 4px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-highest);
+  overflow: hidden;
+}
+
+.md-progress__bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--md-progress, 0) * 100%);
+  background: var(--md-primary);
+  border-radius: inherit;
+  transition: width var(--md-duration-medium) var(--md-easing-standard);
+}
+
+.md-divider {
+  border: 0;
+  border-top: 1px solid var(--md-outline-variant);
+  margin: 0;
+}
+
+/* Surfaces for text: use the on-surface roles, never raw colours. */
+.md-muted { color: var(--md-on-surface-variant); }
+
+/* Code surfaces shared by blocks and the runner. */
+.md-code {
+  background: var(--md-code-bg);
+  color: var(--md-code-fg);
+  font-family: var(--md-font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Page containers. .wide is the standard page width; .narrow is reading width. */
+.wide,
+.narrow {
+  width: min(var(--md-page-max), calc(100% - 2 * var(--md-gutter)));
+  margin-inline: auto;
+}
+
+.narrow {
+  width: min(var(--md-content-width), calc(100% - 2 * var(--md-gutter)));
+}
