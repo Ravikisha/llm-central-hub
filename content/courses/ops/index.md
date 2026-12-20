@@ -42,5 +42,13 @@ lessons:
   - slug: "incident-response-for-llm-apps"
     title: "Incident response for LLM apps"
     minutes: 16
-
+  - slug: data-drift-detection-methods
+    title: "Data drift detection methods"
+    minutes: 18
+  - slug: model-serving-containers-and-health-checks
+    title: "Model serving containers and health checks"
+    minutes: 16
+  - slug: feature-flags-for-model-releases
+    title: "Feature flags for model releases"
+    minutes: 16
 ---

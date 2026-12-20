@@ -1,6 +1,6 @@
 ---
 title: "Planning and agent memory"
-summary: "A planner breaks a goal into ordered sub-tasks and replans when a step fails. Memory holds what the agent must keep, in three places with different lifetimes, and retrieval finds the notes that matter."
+summary: "A planner turns a goal into ordered sub-tasks, while three memory tiers and similarity retrieval keep key facts available across steps."
 ---
 
 A useful agent often has a goal that is too big for one prompt, such as writing a sourced report. It needs an order of work, a way to recover when a step fails, and some way to remember what it learned after the earlier steps have scrolled out of view. This lesson covers the planning side first, then the memory the agent uses to carry facts across steps.

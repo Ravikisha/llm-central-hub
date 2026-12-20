@@ -51,5 +51,10 @@ lessons:
   - slug: "llm-application-architecture"
     title: "LLM application architecture"
     minutes: 18
-
+  - slug: prompt-caching-and-cost-control
+    title: "Prompt caching and cost control"
+    minutes: 16
+  - slug: evaluation-pipelines-in-ci
+    title: "Evaluation pipelines in CI"
+    minutes: 16
 ---

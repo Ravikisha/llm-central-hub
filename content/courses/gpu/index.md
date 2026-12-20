@@ -57,4 +57,10 @@ lessons:
   - slug: cuda-streams-and-events
     title: "CUDA streams and events"
     minutes: 16
+  - slug: memory-coalescing-and-bank-conflicts
+    title: "Memory coalescing and shared-memory bank conflicts"
+    minutes: 18
+  - slug: warp-shuffles-and-reductions
+    title: "Warp shuffles and register reductions"
+    minutes: 18
 ---

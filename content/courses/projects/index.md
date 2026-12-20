@@ -48,4 +48,13 @@ lessons:
   - slug: "build-an-eval-regression-gate"
     title: "Project: build an eval regression gate"
     minutes: 30
+  - slug: build-a-kv-cache-manager
+    title: "Project: build a KV cache manager"
+    minutes: 25
+  - slug: build-a-moe-router
+    title: "Project: build a MoE router"
+    minutes: 25
+  - slug: build-a-minimal-inference-engine
+    title: "Project: build a minimal inference engine"
+    minutes: 25
 ---

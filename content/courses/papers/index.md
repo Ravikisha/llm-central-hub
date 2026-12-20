@@ -69,4 +69,13 @@ lessons:
   - slug: direct-preference-optimization
     title: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
     minutes: 20
+  - slug: roformer-rotary-position-embedding
+    title: "RoFormer: Enhanced Transformer with Rotary Position Embedding"
+    minutes: 20
+  - slug: gqa-grouped-query-attention
+    title: "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints"
+    minutes: 18
+  - slug: efficient-memory-management-for-llm-serving-pagedattention
+    title: "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+    minutes: 20
 ---

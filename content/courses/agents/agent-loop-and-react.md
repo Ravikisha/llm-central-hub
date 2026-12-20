@@ -205,7 +205,7 @@ Coding assistants, research agents and chat products with web search all run thi
         "Requiring the final answer to cite an observation, so a guess without evidence is visible",
         "Shortening the question"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "A premature stop happens when the model finishes without evidence. A bigger budget gives it more room, but it does not make it wait for evidence. Requiring citations is what makes unsupported answers visible."
     }
   ]

@@ -213,9 +213,9 @@ Modern chat APIs accept a list of tool definitions in this form, and the model r
       "q": "The model keeps passing the wrong argument names to a tool. Which change is most likely to help?",
       "options": [
         "Remove the required list so the validator is more lenient",
-        "Make the tool description name each argument and say what it means",
+        "Rename the tool to a random string",
         "Increase the step budget of the agent loop",
-        "Rename the tool to a random string"
+        "Make the tool description name each argument and say what it means"
       ],
       "answer": 3,
       "explain": "The model chooses arguments from the schema and the description. Clearer descriptions reduce guessing. Loosening validation hides errors, and a bigger budget only gives the model more failed tries."
@@ -223,8 +223,8 @@ Modern chat APIs accept a list of tool definitions in this form, and the model r
     {
       "q": "The validator reports 'city: expected string, got int' for city set to 75. What is the correct reading of this error?",
       "options": [
-        "The city 75 does not exist in the toy table",
         "The argument city is present but its value has the wrong type, so the function was never called",
+        "The city 75 does not exist in the toy table",
         "The model should try again with a larger number",
         "The unit argument is missing"
       ],

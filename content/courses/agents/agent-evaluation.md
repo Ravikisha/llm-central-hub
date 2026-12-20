@@ -77,7 +77,7 @@ Suppose an agent that books meeting rooms runs 20 trials, and 13 succeed. The ob
 
 For the normal approximation, the standard error is $\sqrt{0.65 \times 0.35 / 20} = \sqrt{0.011375} = 0.1067$. Multiply by 1.96 to get 0.209. The interval is $0.65 \pm 0.209$, which runs from 0.441 to 0.859.
 
-For Wilson, $z^2 = 3.8416$, so $z^2 / n = 0.1921$ and $z^2 / (2n) = 0.0960$. The centre is $(0.65 + 0.0960) / 1.1921 = 0.626$. The half width is $1.96 \times \sqrt{0.011375 + 3.8416 / 1600} / 1.1921 = 1.96 \times 0.11735 / 1.1921 = 0.193$. The interval is $0.626 \pm 0.193$, which runs from 0.433 to 0.819.
+For Wilson, $z^2 = 3.8416$, so $z^2 / n = 0.1921$ and $z^2 / (2n) = 0.0960$. The centre is $(0.65 + 0.0960) / 1.1921 = 0.626$. The half width is $1.96 \times \sqrt{0.011375 + 3.8416 / 1600} / 1.1921 = 1.96 \times 0.11737 / 1.1921 = 0.193$. The interval is $0.626 \pm 0.193$, which runs from 0.433 to 0.819.
 
 Both intervals say the true rate is somewhere between about 43 and 86 percent. That is a very wide range. Twenty trials cannot tell an agent at 65 percent apart from one at 80 percent. Before you claim an improvement, you need enough trials that the two intervals stop overlapping.
 

@@ -135,7 +135,7 @@ Coding assistants that plan, edit and test in separate steps, and research tools
         "Set a maximum number of revision rounds",
         "Remove the critic and keep only the drafter"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "A round limit stops the loop even when the critic never accepts. A bigger window or faster model does not stop a disagreement, and removing the critic gives up the review step the pattern exists for."
     },
     {
@@ -146,7 +146,7 @@ Coding assistants that plan, edit and test in separate steps, and research tools
         "It doubles the output length of every agent",
         "It stores all agent outputs in the blackboard"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "A router reads the request, then calls only the matching specialist. It still needs a model or rule to decide, and it does not lengthen outputs or store results in a blackboard, which is a different pattern."
     }
   ]
