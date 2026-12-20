@@ -53,6 +53,81 @@ Take a product-tagging task. The required keys are `name` (a string), `price_usd
 
 Three attempts were used, and the third passed. The retry message for attempt 2 was short: "in_stock is required and must be true or false. Return the full object again." Short, specific error messages fix far more outputs than long instructions.
 
+## The token budget
+
+Every call pays for the whole prompt, so the size of the prompt is the first number to know. A tokenizer splits text into tokens, which are often a whole word or part of one. The exact count depends on the model's tokenizer. The counts here use a rough rule of about four characters per token. They are illustrative, not the output of a real tokenizer, but the arithmetic is the same one you would do by hand.
+
+The prompt for the product-tagging task has five sections: the instructions, a catalogue extract, two examples and the new product. Counting each one gives:
+
+| Section | Tokens |
+|---|---|
+| Instructions | 35 |
+| Catalogue context | 35 |
+| Example 1 | 34 |
+| Example 2 | 34 |
+| New product | 18 |
+| Total | 156 |
+
+The total is the sum of the five sections:
+
+$$T_{\text{prompt}} = \sum_{i=1}^{n} t_i$$
+
+Here $T_{\text{prompt}}$ is the total prompt tokens, $t_i$ is the token count of section $i$, and $n$ is the number of sections, five in this case.
+
+Retries cost more, because each retry resends the prompt plus every earlier bad output and its error message. Attempt 1 sends 156 tokens. Attempt 2 sends 191, because the first bad output and its error add 35 tokens. Attempt 3 sends 223, because the second pair adds 32 more. Across the three attempts the application sends 570 tokens for one product, against 156 for a clean first call. In general:
+
+$$T_k = T_{\text{prompt}} + \sum_{j=1}^{k-1} (o_j + e_j)$$
+
+Here $T_k$ is the input token count of attempt $k$, $o_j$ is the token count of the bad output from attempt $j$, and $e_j$ is the token count of the error message sent after it. The sum is empty for attempt 1. The budget you set for retries should come from this growth, not from the first call alone.
+
+```python
+import math
+
+# Illustrative: about 4 characters per token. Not the output of a real tokenizer.
+def tokens(text):
+    return math.ceil(len(text) / 4)
+
+SECTIONS = [
+    ("instructions", "Return only a JSON object with the keys name, price_usd and in_stock. "
+                     "price_usd is a number. in_stock is true or false. Add no other text."),
+    ("context", "Catalogue extract: Steel kettle, 1.2 litre, stainless steel. List price 24.50 US dollars. "
+                "Ships from the London warehouse. 14 units on hand."),
+    ("example 1", 'Input: Glass teapot, 0.8 litre, list price 18 dollars, 3 in stock. '
+                  'Output: {"name": "Glass teapot", "price_usd": 18, "in_stock": true}'),
+    ("example 2", 'Input: Cast iron pan, 28 cm, list price 39.90 dollars, sold out. '
+                  'Output: {"name": "Cast iron pan", "price_usd": 39.9, "in_stock": false}'),
+    ("new product", "Input: Bamboo spoon set, list price 9.75 dollars, 40 in stock. Output:"),
+]
+
+total = 0
+for name, text in SECTIONS:
+    t = tokens(text)
+    total += t
+    print(f"{name}: {t} tokens")
+print(f"prompt total: {total} tokens")
+
+# Retry cost: each retry resends the prompt plus every earlier output and error.
+history = [
+    ('{"name": "Bamboo spoon set", "price_usd": "9.75", "in_stock": true}',
+     "price_usd must be a number, not a string. Return the full object again."),
+    ('{"name": "Bamboo spoon set", "price_usd": 9.75}',
+     "in_stock is required and must be true or false. Return the full object again."),
+]
+total_sent = 0
+extra = 0
+for attempt in range(1, 4):
+    sent_now = total + extra
+    total_sent += sent_now
+    print(f"attempt {attempt} input: {sent_now} tokens")
+    if attempt <= len(history):
+        out, err = history[attempt - 1]
+        extra += tokens(out) + tokens(err)
+print(f"three attempts sent in total: {total_sent} tokens")
+print(f"each retry adds: {tokens(history[0][0]) + tokens(history[0][1])} and {tokens(history[1][0]) + tokens(history[1][1])} tokens")
+```
+
+The output lists each section, then the three attempts (156, 191 and 223 tokens), the total of 570 and the two retry increments of 35 and 32 tokens.
+
 ## Code
 
 This block checks outputs the way the loop above does. It does not call a model. It runs the three attempts from the table.
@@ -117,15 +192,15 @@ Modern model APIs offer JSON modes and schema-constrained output, and tool calli
       "explain": "The model writes text that usually has the right shape, but not always. The check is the only guarantee the application has."
     },
     {
-      "q": "In the worked example, why does attempt 2 fail?",
+      "q": "Attempt 2 of the budget example sends 191 tokens, not 156. What causes the extra 35?",
       "options": [
-        "The price is a string",
-        "The JSON is not valid",
-        "The name is too long",
-        "The key in_stock is missing"
+        "The model writes longer outputs when it is asked to retry",
+        "The tokenizer changes its count after a failed check",
+        "Few-shot examples are removed from the prompt on a retry",
+        "The first bad output and its error message are sent again with the prompt"
       ],
       "answer": 3,
-      "explain": "The price 24.5 is a valid number. Only in_stock is absent, so the check reports a missing key."
+      "explain": "A retry resends the prompt plus the earlier output and error, so the input grows by those tokens. The tempting wrong answer is that the model writes more, but the extra tokens are input, not output."
     },
     {
       "q": "What do few-shot examples do inside a prompt?",

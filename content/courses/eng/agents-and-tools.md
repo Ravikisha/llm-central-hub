@@ -71,6 +71,75 @@ Suppose the user asks whether order 1042 has a refund. The agent has two read-on
 
 Five model turns were used, against a cap of 8. Step 1 is a schema failure that the model corrected on its own. Step 4 is a repetition that the application stopped, which is the defence against a loop. Without the duplicate check, the agent could have repeated step 4 until the cap ran out.
 
+## The step budget
+
+Each model turn receives the whole conversation again, so later turns cost more than early ones. The cost of a turn is its input tokens plus its output tokens. The input of a turn is the base prompt plus every earlier call and tool result. The base prompt here holds the system text and the two tool descriptions, and it is 48 tokens. These counts use the same rough rule of about four characters per token, so they are illustrative.
+
+Here is the cost of each turn in the trace above:
+
+| Turn | Input tokens | Output tokens | Turn cost |
+|---|---|---|---|
+| 1 | 48 | 7 | 55 |
+| 2 | 65 | 8 | 73 |
+| 3 | 83 | 7 | 90 |
+| 4 | 98 | 7 | 105 |
+| 5 | 119 | 14 | 133 |
+
+Over five turns the run sends 413 input tokens and writes 43 output tokens, 456 tokens in all. Turn 5 is the most expensive, because it carries four earlier calls and their results. The turn cost is:
+
+$$C_k = I_k + O_k, \qquad I_k = I_0 + \sum_{j=1}^{k-1} (O_j + R_j)$$
+
+Here $C_k$ is the cost of turn $k$ in tokens, $I_k$ is its input tokens, $O_k$ is its output tokens, $I_0$ is the base prompt (48 tokens), and $R_j$ is the tokens of the tool result that followed turn $j$. The second term is the growth of the context.
+
+The cap is a budget you can compute before the run. If each of the 8 turns adds the largest growth seen in the trace, 21 tokens, the input totals 972 tokens and the output 56, so the worst case is 1,028 tokens. The trace used 456 of that, about 44 per cent. Multiply a token total by your provider's price per token to get the money cost of a run.
+
+```python
+import math
+
+# Illustrative: about 4 characters per token. Not the output of a real tokenizer.
+def tokens(text):
+    return math.ceil(len(text) / 4)
+
+BASE = ("You answer questions about orders. Tools: lookup_order(order_id: string) returns the status; "
+        "get_refund(order_id: string) returns the refund status. Question: does order 1042 have a refund?")
+BASE_TOKENS = tokens(BASE)
+
+# (model output text, tool result text) for each turn of the trace
+TRACE = [
+    ("lookup_order(order_id=1042)", '{"error": "order_id must be a string"}'),
+    ('lookup_order(order_id="1042")', '{"status": "shipped", "eta": "22 Dec"}'),
+    ('get_refund(order_id="1042")', '{"error": "no refund on record"}'),
+    ('get_refund(order_id="1042")', '{"error": "duplicate call, answer from what you have"}'),
+]
+FINAL = "Order 1042 ships on 22 Dec, and no refund is on record."
+
+print(f"base prompt: {BASE_TOKENS} tokens")
+context = BASE_TOKENS
+total_in = 0
+total_out = 0
+for turn, (out, result) in enumerate(TRACE, start=1):
+    t_in, t_out = context, tokens(out)
+    total_in += t_in
+    total_out += t_out
+    print(f"turn {turn}: in {t_in}, out {t_out}, cost {t_in + t_out}")
+    context += t_out + tokens(result)
+t_final_out = tokens(FINAL)
+total_in += context
+total_out += t_final_out
+print(f"turn 5: in {context}, out {t_final_out}, cost {context + t_final_out}")
+print(f"trace total: in {total_in}, out {total_out}, all {total_in + total_out} tokens over 5 model turns")
+
+# Worst case: the cap of 8 turns, each adding the largest growth seen in the trace.
+growth = max(tokens(o) + tokens(r) for o, r in TRACE)
+cap_in = sum(BASE_TOKENS + growth * k for k in range(8))
+cap_out = 8 * tokens('get_refund(order_id="1042")')
+print(f"largest growth per turn in the trace: {growth} tokens")
+print(f"cap of 8 turns: in {cap_in}, out {cap_out}, all {cap_in + cap_out} tokens")
+print(f"trace share of cap: {round((total_in + total_out) / (cap_in + cap_out), 3)}")
+```
+
+The output lists each turn, the trace total of 456 tokens, the 21-token growth, the cap total of 1,028 tokens and the share of 0.444.
+
 ## Code
 
 This block runs the loop with a scripted stand-in for the model, so the behaviour is fixed and easy to read. No model is called.
@@ -171,15 +240,15 @@ Most current model APIs support tool use in this form, and coding assistants and
       "explain": "Tool results can carry injected instructions. They are content to read, and the user's request still governs what the agent does."
     },
     {
-      "q": "Why set a maximum number of steps for an agent?",
+      "q": "In the step budget, why does the input for turn 3 reach 83 tokens?",
       "options": [
-        "Models cannot count above ten",
-        "Without a cap, a failing call can repeat without end, and each repeat costs time and money",
-        "The schema requires a fixed number of steps",
-        "Longer loops always give worse answers"
+        "The tokenizer uses more tokens for later turns",
+        "The step cap adds tokens to every call",
+        "Each earlier call and its tool result stay in the context and are sent again",
+        "The base prompt is rewritten after each turn"
       ],
-      "answer": 1,
-      "explain": "A cap bounds the cost and the time of a run that goes wrong. It does not claim that longer loops are always worse."
+      "answer": 2,
+      "explain": "Every turn receives the full conversation, so earlier calls and results are paid for again. The cap limits how many turns run, but it adds no tokens to them."
     }
   ]
 }

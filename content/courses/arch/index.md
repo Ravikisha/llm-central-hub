@@ -36,5 +36,8 @@ lessons:
   - slug: encoder-decoder-architectures
     title: "Encoder-decoder architectures"
     minutes: 16
+  - slug: long-context-attention
+    title: "Long-context attention"
+    minutes: 18
 
 ---

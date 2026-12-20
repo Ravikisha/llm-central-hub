@@ -36,5 +36,11 @@ lessons:
   - slug: rag-evaluation
     title: "Evaluating retrieval-augmented generation"
     minutes: 16
+  - slug: graph-rag-and-knowledge-graphs
+    title: "Graph RAG and knowledge graphs"
+    minutes: 16
+  - slug: reranking-and-cross-encoders
+    title: "Reranking and cross-encoders"
+    minutes: 16
 
 ---

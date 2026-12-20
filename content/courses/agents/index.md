@@ -24,5 +24,8 @@ lessons:
   - slug: planning-and-memory
     title: "Planning and agent memory"
     minutes: 16
+  - slug: durable-agent-workflows
+    title: "Durable agent workflows"
+    minutes: 16
 
 ---

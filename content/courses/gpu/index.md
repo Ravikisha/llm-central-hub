@@ -18,4 +18,8 @@ lessons:
   - slug: triton-kernels
     title: "Writing kernels in Triton"
     minutes: 18
+  - slug: reductions-and-softmax-kernels
+    title: "Reductions and softmax kernels"
+    minutes: 18
+
 ---

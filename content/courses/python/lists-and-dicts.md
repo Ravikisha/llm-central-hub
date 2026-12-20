@@ -86,6 +86,40 @@ print("word lengths:", lengths)
 print("total letters:", sum(lengths))
 ```
 
+## A vocabulary dictionary, built step by step
+
+A language model cannot read words, so each word in its **vocabulary** gets an integer **id**. The vocabulary is a dictionary from word to id. Its size is the number of keys:
+
+$$|V| = \text{len}(\text{vocab})$$
+
+Here $|V|$ is the vocabulary size, the count of distinct words. The ids run from 0 up to $|V| - 1$.
+
+Build the vocabulary from six words: `the`, `cat`, `sat`, `on`, `a` and `mat`. The rule is simple. If a word is not yet a key, give it the next free id, which equals the current size of the dictionary.
+
+1. Start with `vocab = {}`. Its size is 0.
+2. Read `the`. It is new, so it gets id 0. Now `vocab` is `{"the": 0}`.
+3. Read `cat`, `sat`, `on` and `a`. They get ids 1, 2, 3 and 4 in turn.
+4. Read `mat`. It is new, so it gets id 5. The size is now 6, so $|V| = 6$.
+
+Encode the phrase "the mat" by looking up each word. `the` maps to 0 and `mat` maps to 5, so the phrase becomes the list `[0, 5]`. A word that is not a key, such as `dog`, raises a `KeyError`, which is why real tokenizers have a special fallback token.
+
+```python
+words = ["the", "cat", "sat", "on", "a", "mat"]
+
+vocab = {}
+for w in words:
+    if w not in vocab:
+        vocab[w] = len(vocab)
+
+print("vocab:", vocab)
+print("vocabulary size |V|:", len(vocab))
+print("ids run from 0 to", len(vocab) - 1)
+
+phrase = ["the", "mat"]
+print("the mat ->", [vocab[w] for w in phrase])
+print("id of 'a':", vocab["a"], "type:", type(vocab["a"]).__name__)
+```
+
 ## Where this shows up in LLMs
 
 A tokenizer is a dictionary from text pieces to integer IDs, and the reverse lookup is a second dictionary. A sentence becomes a list of IDs, and the model reads that list by position. Batches of training data are lists of examples, and each example is often a dictionary with keys such as `"text"` and `"label"`. Looking things up by key instead of by position is how most data pipelines stay readable.
@@ -114,10 +148,10 @@ A tokenizer is a dictionary from text pieces to integer IDs, and the reverse loo
       "explain": "\"the\" appears at index 0 and index 4, so its count is 2. The 6 is the total number of words, not the count of one word."
     },
     {
-      "q": "Why is a dictionary a better fit than a list for word counts?",
-      "options": ["Dictionaries print faster", "You can look up a word by its key directly", "Lists cannot hold strings", "Dictionaries sort their items automatically"],
-      "answer": 1,
-      "explain": "A key lookup goes straight to the value you want. A list would need a search through every item. Dictionaries do not sort automatically, so the last option is false."
+      "q": "In the vocabulary built from the six words the, cat, sat, on, a, mat, what id does mat get?",
+      "options": ["4", "6", "0", "5"],
+      "answer": 3,
+      "explain": "Ids go in order of first appearance, starting at 0, so mat is the sixth word and gets 5. The tempting 6 is the number of words, but the ids start at 0."
     }
   ]
 }

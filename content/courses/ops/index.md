@@ -12,4 +12,11 @@ lessons:
   - slug: observability-and-drift
     title: "Observability and drift"
     minutes: 16
+  - slug: experiment-tracking-and-model-registry
+    title: "Experiment tracking and model registries"
+    minutes: 16
+  - slug: serving-apis-and-streaming
+    title: "Serving APIs and token streaming"
+    minutes: 16
+
 ---

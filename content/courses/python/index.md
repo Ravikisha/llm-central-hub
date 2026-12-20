@@ -24,4 +24,11 @@ lessons:
   - slug: plotting-data
     title: "Looking at data"
     minutes: 12
+  - slug: profiling-and-vectorisation
+    title: "Profiling and vectorisation"
+    minutes: 16
+  - slug: iterators-generators-and-context
+    title: "Iterators, generators and context managers"
+    minutes: 16
+
 ---

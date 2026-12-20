@@ -33,5 +33,14 @@ lessons:
   - slug: matrix-calculus-and-jacobians
     title: "Matrix calculus and Jacobians"
     minutes: 20
+  - slug: bayes-theorem
+    title: "Bayes' theorem"
+    minutes: 16
+  - slug: gaussian-distributions
+    title: "Gaussian distributions"
+    minutes: 16
+  - slug: norms-projections-and-gram-schmidt
+    title: "Norms, projections and Gram-Schmidt"
+    minutes: 18
 
 ---

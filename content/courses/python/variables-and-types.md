@@ -97,6 +97,48 @@ print("height times 2:", round(height * 2, 3))
 print("text times 3:", name * 3)
 ```
 
+## A batch of token ids, traced
+
+A **tensor** is a grid of numbers with a fixed shape. Deep learning libraries store training batches as tensors. The standard library has no tensor type, so this example uses a nested list instead. It holds two sequences, and each sequence has four **token ids**, which are integers that stand for pieces of text.
+
+The memory rule is a simple product. Let $n$ be the number of ids and $s$ the number of bytes each id takes when packed into a fixed-width array:
+
+$$\text{bytes} = n \times s$$
+
+Here $n$ counts the ids and $s$ is bytes per id. With $n = 8$ and $s = 4$, the batch needs 32 bytes.
+
+Trace the batch step by step:
+
+- `batch` has type `list` and length 2, so it has 2 rows. Each row has length 4, so the shape is (2, 4).
+- `batch[0][0]` has type `int`, so every id is an int.
+- The total is 2 × 4 = 8 ids.
+- Packed into a 32-bit `array`, each id takes 4 bytes, so the batch takes 8 × 4 = 32 bytes. Stored as 8-byte numbers, it would take 64 bytes. A plain Python list uses even more, because it stores a pointer and a separate int object for each slot.
+- The sum of all ids is 4229 + 7795 = 12024. Dividing by 8 gives `1503.0`, a float. The `//` operator gives `1503`, an int.
+
+```python
+from array import array
+
+batch = [[101, 2023, 2003, 102], [101, 7592, 102, 0]]
+
+print("type of batch:", type(batch).__name__)
+print("rows:", len(batch), "tokens per row:", len(batch[0]))
+print("shape:", (len(batch), len(batch[0])))
+print("type of one id:", type(batch[0][0]).__name__)
+
+total = sum(len(row) for row in batch)
+print("total ids:", total)
+
+flat = array("i", [tok for row in batch for tok in row])
+print("bytes per id (32-bit):", flat.itemsize)
+print("packed bytes:", len(flat) * flat.itemsize)
+print("bytes if each id took 8:", total * 8)
+
+all_ids = sum(tok for row in batch for tok in row)
+print("sum of ids:", all_ids)
+print("mean as float:", all_ids / total, type(all_ids / total).__name__)
+print("mean as int:", all_ids // total)
+```
+
 ## Where this shows up in LLMs
 
 A training run is configured with dozens of values: the learning rate is a float, the number of layers is an int, the model name is a string and "use mixed precision" is a bool. Libraries check these types before they start, so a learning rate passed as text fails loudly rather than training a broken model. Tokenizers also turn strings into integer IDs, and every number inside a model is a float.
@@ -113,10 +155,10 @@ A training run is configured with dozens of values: the learning rate is a float
       "explain": "The / operator always gives a decimal result, 3.5, which is a float. The tempting int is wrong because // is the operator that drops the decimal part."
     },
     {
-      "q": "Which of these is a string, not a number?",
-      "options": ["42", "4.2", "True", "42 with no quotes"],
-      "answer": 0,
-      "explain": "\"42\" is in quotes, so it is text. Without quotes, 42 would be an int, which is why the quotes matter."
+      "q": "A batch has 2 rows of 4 token ids, and each id is packed into a 32-bit array. How many ids are there, and how many bytes do they take?",
+      "options": ["2 ids, 8 bytes", "4 ids, 16 bytes", "8 ids, 8 bytes", "8 ids, 32 bytes"],
+      "answer": 3,
+      "explain": "2 rows of 4 gives 8 ids, and each 32-bit id takes 4 bytes, so 8 × 4 = 32 bytes. The tempting 8 bytes forgets that each id takes 4 bytes."
     },
     {
       "q": "In the worked example, age is 25. After you run age + 5 and print it, what appears?",

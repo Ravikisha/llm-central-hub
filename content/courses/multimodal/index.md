@@ -12,4 +12,11 @@ lessons:
   - slug: contrastive-image-text-clip
     title: "Contrastive image-text learning"
     minutes: 16
+  - slug: diffusion-models
+    title: "Diffusion models"
+    minutes: 20
+  - slug: audio-and-spectrograms
+    title: "Audio and spectrograms"
+    minutes: 16
+
 ---

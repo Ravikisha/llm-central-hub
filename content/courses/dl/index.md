@@ -21,4 +21,14 @@ lessons:
   - slug: normalisation-and-regularisation
     title: "Normalisation and regularisation"
     minutes: 18
+  - slug: convolutional-networks
+    title: "Convolutional networks"
+    minutes: 18
+  - slug: autoencoders-and-vaes
+    title: "Autoencoders and VAEs"
+    minutes: 18
+  - slug: residual-networks-and-skip-connections
+    title: "Residual networks and skip connections"
+    minutes: 16
+
 ---

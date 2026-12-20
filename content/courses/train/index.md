@@ -39,5 +39,8 @@ lessons:
   - slug: synthetic-data-and-distillation
     title: "Synthetic data and distillation"
     minutes: 16
+  - slug: reward-models-and-reward-hacking
+    title: "Reward models and reward hacking"
+    minutes: 16
 
 ---

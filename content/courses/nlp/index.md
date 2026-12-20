@@ -27,5 +27,8 @@ lessons:
   - slug: masked-language-modelling-and-bert
     title: "Masked language modelling and BERT"
     minutes: 16
+  - slug: word2vec-skip-gram
+    title: "Word2Vec and skip-gram"
+    minutes: 16
 
 ---
