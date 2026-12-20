@@ -18,4 +18,31 @@ lessons:
   - slug: retrieval-augmented-generation-paper
     title: "Retrieval-augmented generation, the paper"
     minutes: 20
+  - slug: "scaling-laws-for-neural-language-models"
+    title: "Scaling Laws for Neural Language Models"
+    minutes: 20
+  - slug: "deep-residual-learning"
+    title: "Deep Residual Learning (ResNet)"
+    minutes: 18
+  - slug: "adam-a-method-for-stochastic-optimization"
+    title: "Adam: A Method for Stochastic Optimization"
+    minutes: 20
+  - slug: "batch-normalization"
+    title: "Batch Normalization"
+    minutes: 18
+  - slug: "sentence-bert"
+    title: "Sentence-BERT"
+    minutes: 18
+  - slug: "lora-low-rank-adaptation"
+    title: "LoRA: Low-Rank Adaptation of Large Language Models"
+    minutes: 20
+  - slug: "reproduce-adam-on-a-toy-problem"
+    title: "Reproduce Adam on a toy quadratic"
+    minutes: 18
+  - slug: "reproduce-lora-rank-math"
+    title: "Reproduce LoRA rank arithmetic"
+    minutes: 16
+  - slug: "reproduce-batchnorm-statistics"
+    title: "Reproduce BatchNorm training and inference statistics"
+    minutes: 16
 ---

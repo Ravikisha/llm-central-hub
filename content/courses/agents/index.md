@@ -27,5 +27,17 @@ lessons:
   - slug: durable-agent-workflows
     title: "Durable agent workflows"
     minutes: 16
+  - slug: agent-frameworks-compared
+    title: "Agent frameworks compared"
+    minutes: 16
+  - slug: tool-use-reliability
+    title: "Tool use reliability"
+    minutes: 16
+  - slug: agent-memory-stores
+    title: "Agent memory stores"
+    minutes: 16
+  - slug: computer-use-agents
+    title: "Computer-use agents"
+    minutes: 16
 
 ---

@@ -27,5 +27,17 @@ lessons:
   - slug: quantization-formats
     title: "Quantization formats"
     minutes: 18
+  - slug: "continuous-batching-internals"
+    title: "Continuous batching internals"
+    minutes: 18
+  - slug: "speculative-decoding-math"
+    title: "Speculative decoding math"
+    minutes: 18
+  - slug: "prefix-caching-and-kv-reuse"
+    title: "Prefix caching and KV reuse"
+    minutes: 16
+  - slug: "tensor-and-pipeline-parallel-inference"
+    title: "Tensor and pipeline parallel inference"
+    minutes: 18
 
 ---

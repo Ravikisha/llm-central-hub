@@ -21,5 +21,17 @@ lessons:
   - slug: reductions-and-softmax-kernels
     title: "Reductions and softmax kernels"
     minutes: 18
+  - slug: "memory-hierarchy-and-bandwidth"
+    title: "Memory hierarchy and bandwidth"
+    minutes: 18
+  - slug: "occupancy-and-warps"
+    title: "Occupancy and warps"
+    minutes: 18
+  - slug: "mixed-precision-on-gpus"
+    title: "Mixed precision on GPUs"
+    minutes: 18
+  - slug: "profiling-gpu-kernels"
+    title: "Profiling GPU kernels"
+    minutes: 18
 
 ---

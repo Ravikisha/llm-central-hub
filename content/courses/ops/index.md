@@ -18,5 +18,17 @@ lessons:
   - slug: serving-apis-and-streaming
     title: "Serving APIs and token streaming"
     minutes: 16
+  - slug: "data-versioning-and-lineage"
+    title: "Data versioning and lineage"
+    minutes: 16
+  - slug: "ci-cd-for-models"
+    title: "CI/CD for models"
+    minutes: 16
+  - slug: "monitoring-llm-applications"
+    title: "Monitoring LLM applications"
+    minutes: 18
+  - slug: "cost-and-capacity-planning"
+    title: "Cost and capacity planning"
+    minutes: 18
 
 ---

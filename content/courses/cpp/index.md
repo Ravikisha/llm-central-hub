@@ -1,0 +1,24 @@
+---
+title: "C++ for AI systems"
+code: "CPP 330"
+subject: "eng"
+order: 17
+level: "Intermediate"
+summary: "How C++ lays out memory, manages buffer lifetimes, compiles generic kernels, connects to Python, and runs fast inference loops."
+lessons:
+  - slug: memory-layout-and-cache-lines
+    title: "Memory layout and cache lines"
+    minutes: 16
+  - slug: raii-and-smart-pointers
+    title: "RAII and smart pointers"
+    minutes: 16
+  - slug: templates-and-zero-cost-abstractions
+    title: "Templates and zero-cost abstractions"
+    minutes: 16
+  - slug: calling-c-from-python
+    title: "Calling C and C++ from Python"
+    minutes: 18
+  - slug: building-an-inference-kernel-in-cpp
+    title: "Building an inference kernel in C++"
+    minutes: 20
+---

@@ -24,5 +24,17 @@ lessons:
   - slug: interpretability-and-probing
     title: "Interpretability and probing"
     minutes: 18
+  - slug: "how-to-read-an-ml-paper"
+    title: "How to read an ML paper"
+    minutes: 16
+  - slug: "experimental-design-and-baselines"
+    title: "Experimental design and baselines"
+    minutes: 16
+  - slug: "writing-a-research-note"
+    title: "Writing a research note"
+    minutes: 16
+  - slug: "ai-systems-research-lab"
+    title: "AI systems research lab: measuring attention scaling"
+    minutes: 22
 
 ---

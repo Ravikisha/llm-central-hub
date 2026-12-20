@@ -18,5 +18,17 @@ lessons:
   - slug: audio-and-spectrograms
     title: "Audio and spectrograms"
     minutes: 16
+  - slug: vision-language-models
+    title: "Vision-language models"
+    minutes: 18
+  - slug: speech-recognition-pipeline
+    title: "Speech recognition pipeline"
+    minutes: 16
+  - slug: video-understanding-and-frame-sampling
+    title: "Video understanding and frame sampling"
+    minutes: 16
+  - slug: evaluating-multimodal-models
+    title: "Evaluating multimodal models"
+    minutes: 16
 
 ---
