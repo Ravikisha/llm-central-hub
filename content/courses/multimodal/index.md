@@ -30,5 +30,14 @@ lessons:
   - slug: evaluating-multimodal-models
     title: "Evaluating multimodal models"
     minutes: 16
+  - slug: multimodal-embeddings-and-retrieval
+    title: "Multimodal embeddings and retrieval"
+    minutes: 16
+  - slug: audio-language-models
+    title: "Audio language models"
+    minutes: 16
+  - slug: multimodal-data-pipelines
+    title: "Multimodal data pipelines"
+    minutes: 16
 
 ---

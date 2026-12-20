@@ -33,5 +33,14 @@ lessons:
   - slug: "profiling-gpu-kernels"
     title: "Profiling GPU kernels"
     minutes: 18
+  - slug: "nccl-and-collective-communication"
+    title: "NCCL and collective communication"
+    minutes: 18
+  - slug: "cuda-graphs-and-launch-overhead"
+    title: "CUDA graphs and launch overhead"
+    minutes: 18
+  - slug: "custom-attention-kernel-walkthrough"
+    title: "Walking through a custom attention kernel"
+    minutes: 20
 
 ---

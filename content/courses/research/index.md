@@ -36,5 +36,11 @@ lessons:
   - slug: "ai-systems-research-lab"
     title: "AI systems research lab: measuring attention scaling"
     minutes: 22
+  - slug: "curriculum-map-and-knowledge-graph"
+    title: "Curriculum map and knowledge graph"
+    minutes: 16
+  - slug: "peer-review-and-rebuttals"
+    title: "Peer review and rebuttals"
+    minutes: 16
 
 ---

@@ -30,5 +30,17 @@ lessons:
   - slug: "cost-and-capacity-planning"
     title: "Cost and capacity planning"
     minutes: 18
+  - slug: "mlops-tool-landscape"
+    title: "MLOps tool categories"
+    minutes: 16
+  - slug: "feature-stores-and-data-contracts"
+    title: "Feature stores and data contracts"
+    minutes: 16
+  - slug: "canary-releases-for-models"
+    title: "Canary releases for models"
+    minutes: 16
+  - slug: "incident-response-for-llm-apps"
+    title: "Incident response for LLM apps"
+    minutes: 16
 
 ---

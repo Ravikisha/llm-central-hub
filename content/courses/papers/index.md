@@ -45,4 +45,22 @@ lessons:
   - slug: "reproduce-batchnorm-statistics"
     title: "Reproduce BatchNorm training and inference statistics"
     minutes: 16
+  - slug: "efficient-estimation-of-word-representations"
+    title: "Efficient Estimation of Word Representations (Word2Vec)"
+    minutes: 20
+  - slug: "language-models-are-few-shot-learners"
+    title: "Language Models are Few-Shot Learners (GPT-3)"
+    minutes: 20
+  - slug: "chain-of-thought-prompting"
+    title: "Chain-of-Thought Prompting"
+    minutes: 18
+  - slug: "an-image-is-worth-16x16-words"
+    title: "An Image is Worth 16x16 Words (ViT)"
+    minutes: 20
+  - slug: "reproduce-chinchilla-fit"
+    title: "Reproduce a Chinchilla power-law fit"
+    minutes: 18
+  - slug: "reproduce-attention-scaling"
+    title: "Reproduce attention scaling measurements"
+    minutes: 18
 ---

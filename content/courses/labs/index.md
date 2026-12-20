@@ -18,4 +18,16 @@ lessons:
   - slug: lab-tokenizer-compression
     title: "Lab: tokenizer compression"
     minutes: 20
+  - slug: lab-kv-cache-memory
+    title: "Lab: KV cache memory"
+    minutes: 20
+  - slug: lab-batch-size-and-noise
+    title: "Lab: batch size and noise"
+    minutes: 20
+  - slug: lab-retrieval-recall-at-k
+    title: "Lab: retrieval recall at k"
+    minutes: 20
+  - slug: lab-diffusion-noise-schedule
+    title: "Lab: diffusion noise schedule"
+    minutes: 22
 ---

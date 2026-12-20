@@ -21,4 +21,13 @@ lessons:
   - slug: building-an-inference-kernel-in-cpp
     title: "Building an inference kernel in C++"
     minutes: 20
+  - slug: cpp-testing-and-benchmarking
+    title: "Testing and benchmarking C++ kernels"
+    minutes: 16
+  - slug: simd-and-vectorised-loops
+    title: "SIMD and vectorised loops"
+    minutes: 18
+  - slug: memory-allocators-for-tensors
+    title: "Memory allocators for tensors"
+    minutes: 16
 ---

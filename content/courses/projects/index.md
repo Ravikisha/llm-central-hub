@@ -36,4 +36,16 @@ lessons:
   - slug: "build-a-lora-adapter-from-scratch"
     title: "Project: build a LoRA adapter from scratch"
     minutes: 30
+  - slug: "build-a-multimodal-embedding-search"
+    title: "Project: build a multimodal embedding search"
+    minutes: 30
+  - slug: "build-a-speculative-decoder-simulator"
+    title: "Project: build a speculative decoder simulator"
+    minutes: 30
+  - slug: "build-a-kv-cache-quantizer"
+    title: "Project: build a KV cache quantizer"
+    minutes: 30
+  - slug: "build-an-eval-regression-gate"
+    title: "Project: build an eval regression gate"
+    minutes: 30
 ---

@@ -15,4 +15,10 @@ lessons:
   - slug: capstone-eval-harness
     title: "Capstone: evaluation harness"
     minutes: 60
+  - slug: "capstone-agent-with-evals"
+    title: "Capstone: agent with evals"
+    minutes: 60
+  - slug: "capstone-multimodal-search"
+    title: "Capstone: multimodal search"
+    minutes: 60
 ---
