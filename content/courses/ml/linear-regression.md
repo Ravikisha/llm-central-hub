@@ -110,6 +110,8 @@ The squared errors add to $0.09 + 0.01 + 1.21 + 0.49 = 1.80$. As a check, the re
 
 6. Compare with the starting line in the sketch, $\hat{y} = 0.5 + 1.0x$. Its residuals are $0.5, 0.5, 1.5, -0.5$, with squares summing to $3.00$. The least-squares line gets $1.80$, so it is the better fit.
 
+To use the fitted line on a new input, plug it in. At $x = 5$, the line predicts $\hat{y} = 1.5 + 0.8 \times 5 = 5.5$. Treat predictions far outside the training range with caution, because a relationship that looks linear between 1 and 4 may bend or flatten beyond it. Squared error also gives outliers strong influence: one point far from the trend can pull the fitted line noticeably toward it.
+
 ## Try it
 
 The same calculation in numpy. Press **Run**.
@@ -134,6 +136,7 @@ print("squared error:", round(sse, 3))
 # numpy's built-in fit, as a check. It returns [slope, intercept].
 print("polyfit check:", np.round(np.polyfit(x, y, 1), 3))
 print("error of y = 0.5 + x:", round(np.sum((y - (0.5 + 1.0 * x)) ** 2), 3))
+print("prediction at x = 5:", round(intercept + slope * 5.0, 3))
 ```
 
 ## Where this shows up in LLMs
@@ -147,14 +150,14 @@ The idea of minimising a squared error by adjusting parameters is the core of tr
   "questions": [
     {
       "q": "In the worked example, what is the slope of the least-squares line?",
-      "options": ["0.5", "0.8", "1.5", "2.0"],
-      "answer": 1,
+      "options": ["0.8", "0.5", "1.5", "2.0"],
+      "answer": 0,
       "explain": "The slope is 4.0 divided by 5.0, which is 0.8. The 1.5 is the intercept, not the slope."
     },
     {
       "q": "Why are the residuals squared before they are added?",
-      "options": ["Squares are always whole numbers", "Positive and negative gaps would cancel, so a bad line could score zero", "Squaring makes the line pass through every point", "It makes the intercept zero"],
-      "answer": 1,
+      "options": ["Squares are always whole numbers", "Squaring makes the line pass through every point", "It makes the intercept zero", "Positive and negative gaps would cancel, so a bad line could score zero"],
+      "answer": 3,
       "explain": "Without squaring, the positive and negative residuals of a poor line can add to zero. Squaring also makes big misses count more than several small ones."
     },
     {

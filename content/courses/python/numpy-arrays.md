@@ -1,6 +1,6 @@
 ---
 title: "NumPy arrays"
-summary: "A NumPy array holds many numbers in a fixed grid and does arithmetic on all of them at once. Almost every AI library is built on it."
+summary: "NumPy arrays store typed numbers in contiguous blocks and run vectorised arithmetic, forming the foundation of AI libraries."
 ---
 
 A Python list can hold anything, but it is slow for maths. Each item is a separate object, and a loop has to visit them one by one. A NumPy **array** stores numbers of one type in a compact block of memory, with a fixed **shape** such as 3 rows and 4 columns. Operations run on the whole block at once, which is why every AI library uses arrays under the hood.
@@ -62,7 +62,7 @@ Positions start at 0 in both directions. The value in the top-left cell is 1, bu
 
 An array has a `shape` (how many entries along each axis) and a `dtype` (the type of every number, such as float64). Because every element has the same type, NumPy can skip the per-item checks that make a Python loop slow. You write `a + b` once and it adds every matching pair.
 
-You index an array with one number per axis, so `a[1, 2]` means row 1, column 2 in a grid. Two operations matter most. The `@` operator multiplies a matrix by a vector, or a matrix by a matrix. The functions `sum`, `mean` and `max` reduce an array to a single number, and you can ask for them along one axis with `axis=0` (down the columns) or `axis=1` (across the rows).
+You index an array with one number per axis, so `a[1, 2]` means row 1, column 2 in a grid. Slicing creates a **view** into the same memory rather than a copy, so modifying a slice also changes the original array unless you call `.copy()`. Two operations matter most. The `@` operator multiplies a matrix by a vector, or a matrix by a matrix. The functions `sum`, `mean` and `max` reduce an array to a single number, and you can ask for them along one axis with `axis=0` (down the columns) or `axis=1` (across the rows).
 
 ## Formula
 
@@ -116,8 +116,8 @@ A language model is a long chain of matrix products. The weights are stored as a
   "questions": [
     {
       "q": "What is the shape of np.arange(6).reshape(2, 3)?",
-      "options": ["(6,)", "(2, 3)", "(3, 2)", "(3, 3)"],
-      "answer": 1,
+      "options": ["(2, 3)", "(6,)", "(3, 2)", "(3, 3)"],
+      "answer": 0,
       "explain": "Reshape to 2 rows and 3 columns gives shape (2, 3). The (3, 2) answer swaps the axes, which is a different array."
     },
     {
@@ -134,8 +134,8 @@ A language model is a long chain of matrix products. The weights are stored as a
     },
     {
       "q": "A grid has 3 rows and 4 columns. What is the flat position of the cell at row 1, column 2 (counting from 0)?",
-      "options": ["5", "6", "7", "12"],
-      "answer": 1,
+      "options": ["5", "7", "6", "12"],
+      "answer": 2,
       "explain": "The flat position is row times columns plus column, so 1 times 4 plus 2 is 6. The tempting 7 comes from counting positions from 1 instead of 0."
     }
   ]

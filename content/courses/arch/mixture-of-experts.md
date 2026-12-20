@@ -55,7 +55,7 @@ function sketch(p, size) {
       var on = top.indexOf(i) >= 0;
       p.strokeWeight(1);
       if (on) { p.fill(255, 79, 31); p.stroke(255, 79, 31); }
-      else { p.fill(255, 255, 255); p.stroke(20, 24, 31, 60); }
+      else { p.fill(250, 250, 251); p.stroke(20, 24, 31, 30); }
       p.rect(ex, by - 20, 170, 40, 6);
       p.noStroke();
       p.fill(on ? 250 : 20, on ? 250 : 24, on ? 251 : 31);

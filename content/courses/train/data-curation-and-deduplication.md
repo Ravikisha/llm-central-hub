@@ -1,6 +1,6 @@
 ---
 title: "Data curation and deduplication"
-summary: "Training text is filtered and deduplicated before it reaches the model. Jaccard similarity and MinHash find near-copies cheaply, and overlap checks keep benchmarks out of training."
+summary: "Training text is filtered and deduplicated before training. Jaccard similarity and MinHash catch near-copies cheaply, and overlap checks exclude benchmarks."
 ---
 
 A web crawl contains the same page many times, with small edits, boilerplate headers and machine-generated spam mixed in with good prose. A model trained on that raw pile spends compute on repeats and can memorise text it sees often. Data curation is the work of deciding what goes into training. Deduplication is the part that removes copies, and it has to be fast because the corpus can hold billions of documents.
@@ -50,7 +50,7 @@ The shared shingles are the first three, so $|A \cap B| = 3$. The distinct shing
 
 Comparing every pair of documents is too slow for billions of documents. MinHash avoids that. For each of $k$ hash functions, keep the smallest hash value over a document's shingles. Two documents have the same minimum under a random hash with probability exactly equal to their Jaccard similarity. So the fraction of the $k$ minimums that agree is an estimate of $J$. The standard deviation of that estimate is about $\sqrt{J(1-J)/k}$, so with $J = 0.6$ and $k = 256$ the error is about 0.03.
 
-The code below uses $k = 256$ seeded hash functions on the same two documents, plus a third document, D, that adds two words to A and so has a Jaccard similarity of 0.8 with it. The estimate for $A$ and $B$ comes out near 0.61 against the exact 0.6, and it moves closer as $k$ grows.
+The code below uses $k = 256$ seeded hash functions on the same two documents, plus a third document, D, that adds one word to A and so has a Jaccard similarity of 0.8 with it. The estimate for $A$ and $B$ comes out near 0.61 against the exact 0.6, and it moves closer as $k$ grows.
 
 ## Why duplicates hurt
 

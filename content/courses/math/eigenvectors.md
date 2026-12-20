@@ -66,7 +66,9 @@ $$
 A\mathbf{v} = \lambda \mathbf{v}
 $$
 
-Here $A$ is the square matrix, $\mathbf{v}$ is the eigenvector (not the zero vector), and $\lambda$ (the Greek letter lambda) is the eigenvalue, a single number. To find $\lambda$, solve $\det(A - \lambda I) = 0$, where $I$ is the identity matrix with ones on the diagonal. For our matrix that gives $(2 - \lambda)^2 - 1 = 0$, so $\lambda^2 - 4\lambda + 3 = 0$, so $(\lambda - 1)(\lambda - 3) = 0$. The eigenvalues are 3 and 1.
+Here $A$ is the square matrix, $\mathbf{v}$ is the eigenvector (not the zero vector), and $\lambda$ (the Greek letter lambda) is the eigenvalue, a single number. Rewrite the equation as $(A - \lambda I)\mathbf{v} = \mathbf{0}$, where $I$ is the identity matrix with ones on the diagonal. A non-zero vector can be sent to zero only when the matrix collapses space, which means $\det(A - \lambda I) = 0$.
+
+For our matrix, $A - \lambda I = \begin{pmatrix} 2 - \lambda & 1 \\ 1 & 2 - \lambda \end{pmatrix}$. Taking the determinant gives $(2 - \lambda)^2 - 1 = 0$, which expands to $\lambda^2 - 4\lambda + 3 = 0$, or $(\lambda - 1)(\lambda - 3) = 0$. The eigenvalues are 3 and 1. Once you have an eigenvalue, plug it back into $(A - \lambda I)\mathbf{v} = \mathbf{0}$ to find its direction. For $\lambda = 3$, the first row reads $-v_1 + v_2 = 0$, so $v_1 = v_2$ and $(1, 1)$ is an eigenvector. For $\lambda = 1$, the first row reads $v_1 + v_2 = 0$, so $v_1 = -v_2$ and $(1, -1)$ is an eigenvector. Any non-zero multiple of an eigenvector works too, so $(0.707, 0.707)$ is the unit-length version of $(1, 1)$.
 
 ## The worked example
 
@@ -85,6 +87,8 @@ A(1,0) = \tfrac{1}{2}\cdot 3\,(1,1) + \tfrac{1}{2}\cdot 1\,(1,-1) = (1.5 + 0.5,\
 $$
 
 That matches the direct product. Now apply $A$ ten times. Each eigen-piece just gets multiplied by its eigenvalue each time, so $A^{10}(1,0) = \tfrac{1}{2}\cdot 3^{10}\,(1,1) + \tfrac{1}{2}\cdot 1^{10}\,(1,-1)$. Since $3^{10} = 59049$, this is $(29524.5 + 0.5,\ 29524.5 - 0.5) = (29525, 29524)$. You did not need to multiply the matrix out ten times.
+
+This same idea gives a simple algorithm called **power iteration** for finding the largest eigenvalue and its direction. Start with a vector that has some component along the dominant eigenvector, multiply by $A$, and divide by the vector's length so the numbers stay manageable. After twenty rounds starting from $(1, 0)$, the eigenvalue-3 piece has grown $3^{20}$ times larger while the eigenvalue-1 piece has not grown at all, so the direction settles at $(0.707, 0.707)$ and the Rayleigh quotient $\mathbf{v}^\top A \mathbf{v}$ returns $3.0$.
 
 ## Try it in Python
 
@@ -126,8 +130,8 @@ Principal component analysis, a standard tool for compressing high-dimensional d
   "questions": [
     {
       "q": "What does it mean for v to be an eigenvector of A with eigenvalue 3?",
-      "options": ["A times v is perpendicular to v", "A times v is v with its length tripled, in the same direction", "v has length 3", "A is the identity matrix"],
-      "answer": 1,
+      "options": ["A times v is v with its length tripled, in the same direction", "A times v is perpendicular to v", "v has length 3", "A is the identity matrix"],
+      "answer": 0,
       "explain": "The equation Av = 3v says the output is the same vector scaled by 3. Perpendicular output or a change of direction would break the equation."
     },
     {
@@ -138,8 +142,8 @@ Principal component analysis, a standard tool for compressing high-dimensional d
     },
     {
       "q": "Using the eigen-pieces of (1, 0), what is A^10 applied to (1, 0) for this matrix?",
-      "options": ["(29524, 29525)", "(3, 1)", "(29525, 29524)", "(59049, 1)"],
-      "answer": 2,
+      "options": ["(29524, 29525)", "(3, 1)", "(59049, 1)", "(29525, 29524)"],
+      "answer": 3,
       "explain": "The (1, 1) piece is multiplied by 3 to the power 10, giving 29524.5 in each entry, then the (1, -1) piece adds plus or minus 0.5. The order of the entries matters, so the first entry is the larger one."
     },
     {

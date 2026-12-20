@@ -30,4 +30,13 @@ lessons:
   - slug: memory-allocators-for-tensors
     title: "Memory allocators for tensors"
     minutes: 16
+  - slug: pointers-and-memory-safety
+    title: "Pointers, lifetimes, and memory safety"
+    minutes: 16
+  - slug: multithreading-and-synchronisation
+    title: "Multithreading and synchronisation"
+    minutes: 18
+  - slug: compiler-flags-and-optimisation-levels
+    title: "Compiler flags and optimisation levels"
+    minutes: 16
 ---

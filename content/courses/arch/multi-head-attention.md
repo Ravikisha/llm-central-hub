@@ -126,12 +126,12 @@ Almost every transformer language model uses multi-head attention in each of its
     {
       "q": "Why does each head have its own projection matrices?",
       "options": [
-        "So that the output is smaller than the input",
         "So that each head can score relations in a different way",
+        "So that the output is smaller than the input",
         "Because the softmax cannot run without them",
         "To reduce the number of tokens"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Different projections let each head compare tokens along different features. Shrinking the output is not the purpose, and the softmax needs only scores, not learned matrices."
     },
     {
@@ -149,11 +149,11 @@ Almost every transformer language model uses multi-head attention in each of its
       "q": "A model has n = 10 tokens, d_model = 64 and h = 8 heads. What is the shape of one head's output?",
       "options": [
         "10 x 64",
-        "10 x 8",
         "8 x 8",
+        "10 x 8",
         "64 x 8"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Each head works in d_head = 64 / 8 = 8 dimensions for each of the 10 tokens, so the output is 10 x 8. The concatenation of all eight heads is 10 x 64."
     },
     {

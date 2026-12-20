@@ -1,6 +1,6 @@
 ---
 title: "Optimisers and AdamW"
-summary: "Plain gradient descent zigzags on uneven loss surfaces. Momentum, Adam and AdamW each change the update to move more sensibly, and AdamW separates weight decay from the gradient."
+summary: "Momentum, Adam and AdamW fix zigzagging on uneven loss surfaces, and AdamW separates weight decay from gradient scaling."
 ---
 
 Gradient descent takes a step downhill, and the step size is set by one learning rate. That works on a smooth bowl. A language model's loss surface is not a smooth bowl. It is steep in some directions and nearly flat in others, so one learning rate either zigzags across the steep direction or crawls along the flat one. Optimisers change the update rule to handle this.
@@ -194,33 +194,33 @@ Almost every large language model is trained with AdamW or a close variant, and 
       "q": "Why does AdamW keep weight decay out of the gradient?",
       "options": [
         "Because the decay is always zero",
-        "Because Adam would divide the decay by the gradient size, weakening it",
         "Because the learning rate must be zero for decay to work",
+        "Because Adam would divide the decay by the gradient size, weakening it",
         "Because momentum cannot store past gradients"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Inside the gradient, the decay is rescaled by Adam's per-parameter normaliser, so the shrinkage is no longer the intended size. Applying it directly to the weight keeps it uniform."
     },
     {
       "q": "A parameter's gradients are consistently large. What does Adam do with its step size?",
       "options": [
-        "It makes the step larger",
         "It makes the step smaller, because the average squared gradient is large",
+        "It makes the step larger",
         "It ignores the gradient",
         "It sets the step to the learning rate exactly"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The second moment v grows with large gradients, and the update divides by its square root. The step therefore shrinks. Plain SGD would take a large step instead."
     },
     {
       "q": "In the worked example, why is the bias correction dividing m by 0.1 at step 1?",
       "options": [
         "Because the learning rate is 0.1",
-        "Because m starts at zero, so the first average is only 10 percent of the gradient, and 1 minus beta1 is 0.1",
         "Because epsilon is 0.1",
-        "Because the gradient is 0.1"
+        "Because the gradient is 0.1",
+        "Because m starts at zero, so the first average is only 10 percent of the gradient, and 1 minus beta1 is 0.1"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "After one step, m equals (1 minus beta1) times the gradient, so dividing by 1 minus beta1 recovers the gradient. The learning rate and gradient have no part in this correction."
     }
   ]

@@ -107,14 +107,14 @@ Before training a language model, engineers look at the distribution of sentence
   "questions": [
     {
       "q": "In the worked example, which bin is the tallest?",
-      "options": ["0-2", "2-4", "4-6", "8-10"],
-      "answer": 1,
+      "options": ["2-4", "0-2", "4-6", "8-10"],
+      "answer": 0,
       "explain": "The 2-4 bin holds five values, more than any other bin. The 4-6 bin holds three, so it is the next tallest, which is a tempting mistake if you forget to count the 2s."
     },
     {
       "q": "For an even number of values, what is the median?",
-      "options": ["The 6th value", "The average of the two middle values", "The largest value", "The mean"],
-      "answer": 1,
+      "options": ["The 6th value", "The largest value", "The mean", "The average of the two middle values"],
+      "answer": 3,
       "explain": "With 12 values the median is the average of the 6th and 7th sorted values, here 3 and 4, giving 3.5. The 6th value alone is only the lower of the two middle values."
     },
     {

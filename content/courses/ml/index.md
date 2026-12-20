@@ -45,4 +45,13 @@ lessons:
   - slug: gaussian-mixtures-and-em
     title: "Gaussian mixtures and EM"
     minutes: 20
+  - slug: feature-engineering-and-preprocessing
+    title: "Feature engineering and preprocessing"
+    minutes: 16
+  - slug: anomaly-detection-and-density-estimation
+    title: "Anomaly detection and density estimation"
+    minutes: 18
+  - slug: calibration-and-uncertainty
+    title: "Calibration and uncertainty"
+    minutes: 16
 ---

@@ -83,7 +83,7 @@ function sketch(p, size) {
       var isInput = t === 0;
       p.fill(isInput ? 255 : 36, isInput ? 79 : 70, isInput ? 31 : 216);
       p.rect(left + t * cellW + 6, base - bh, cellW - 12, bh);
-      p.fill(20, 24, 31); p.textSize(12); p.textAlign(p.CENTER, p.TOP);
+      p.fill(20, 24, 31); p.textSize(13); p.textAlign(p.CENTER, p.TOP);
       p.text("t" + (t + 1), left + t * cellW + cellW / 2, base + 6);
       p.textAlign(p.CENTER, p.BOTTOM);
       p.text(h.toFixed(2), left + t * cellW + cellW / 2, base - bh - 4);

@@ -87,4 +87,16 @@ lessons:
   - slug: learning-rate-schedules
     title: "Learning rate schedules"
     minutes: 16
+  - slug: fourier-transform-and-fft
+    title: "Fourier transform and the FFT"
+    minutes: 20
+  - slug: differential-equations-intro
+    title: "Differential equations from first principles"
+    minutes: 18
+  - slug: game-theory-basics
+    title: "Game theory and Nash equilibrium"
+    minutes: 18
+  - slug: causal-inference-intro
+    title: "Causal inference and do-calculus"
+    minutes: 20
 ---

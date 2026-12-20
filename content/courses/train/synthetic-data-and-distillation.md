@@ -1,6 +1,6 @@
 ---
 title: "Synthetic data and distillation"
-summary: "A strong model can write training data for a smaller one, and its full probability outputs can teach more than right answers. Temperature softens those outputs, and KL divergence measures the gap."
+summary: "A strong teacher writes training data and supplies softened probability outputs so a smaller student learns beyond the top label."
 ---
 
 Good training data is scarce, slow to label and expensive to write. A team that wants a model to follow instructions in a niche field may have a few hundred examples and need tens of thousands. One way out is to ask a strong model to write the examples. The text it produces is called **synthetic data**. A second idea goes further. Instead of keeping only the strong model's final answers, a small model learns from the strong model's full probability outputs. That is **knowledge distillation**.
@@ -25,21 +25,7 @@ Generated data has a hidden cost. If each new model is trained on text produced 
 
 A classifier does not output a single label. It outputs a score for every class, called a **logit**, and a softmax turns those scores into probabilities. Imagine a teacher that scores a photo as "cat" with logit 2.0, "dog" with 1.0 and "fox" with 0.1. The label "cat" is the answer, but the other two scores also say that "dog" is much more plausible than "fox". A student that learns only the label loses that information.
 
-Distillation keeps it. The student is trained to match the teacher's full distribution, the **soft targets**. A **temperature** $T$ controls how soft they are. The softmax with temperature is
-
-$$
-p_i = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}
-$$
-
-Here $z_i$ is the logit for class $i$, and $T$ is the temperature. With $T = 1$ you get the ordinary softmax. A larger $T$ divides the logits by a bigger number, so the differences between them shrink and the distribution flattens. The student is compared with the teacher using the **KL divergence**, which measures how far one distribution is from another. For teacher distribution $p$ and student distribution $q$:
-
-$$
-\mathrm{KL}(p \,\|\, q) = \sum_i p_i \log \frac{p_i}{q_i}
-$$
-
-The KL divergence is zero only when the two distributions match, and it is never negative. Each term in the sum can be negative, but the total cannot. In practice the student's loss is this KL at a chosen temperature, often mixed with the ordinary loss on the true labels.
-
-Drag the mouse left and right in the sketch below to change $T$. Watch how the teacher's bars move from peaked to flat.
+Distillation keeps it by softening the teacher's probabilities with a **temperature** $T$. Drag the mouse left and right in the sketch below to change $T$. Watch how the teacher's bars move from peaked to flat.
 
 ```p5
 // @title Temperature softens the teacher
@@ -91,6 +77,20 @@ function sketch(p, size) {
   };
 }
 ```
+
+The student is trained to match this full distribution, the **soft targets**. The softmax with temperature is
+
+$$
+p_i = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}
+$$
+
+Here $z_i$ is the logit for class $i$, and $T$ is the temperature. With $T = 1$ you get the ordinary softmax. A larger $T$ divides the logits by a bigger number, so the differences between them shrink and the distribution flattens. The student is compared with the teacher using the **KL divergence**, which measures how far one distribution is from another. For teacher distribution $p$ and student distribution $q$:
+
+$$
+\mathrm{KL}(p \,\|\, q) = \sum_i p_i \log \frac{p_i}{q_i}
+$$
+
+The KL divergence is zero only when the two distributions match, and it is never negative. Each term in the sum can be negative, but the total cannot. In practice the student's loss is this KL at a chosen temperature, often mixed with the ordinary loss on the true labels.
 
 ## The worked example
 

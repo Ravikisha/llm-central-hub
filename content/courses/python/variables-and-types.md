@@ -1,6 +1,6 @@
 ---
 title: "Values, variables and types"
-summary: "A value is a piece of data, a variable is a name that points to it, and the type decides what you can do with it."
+summary: "A value holds data, a variable names it, and its type determines which operations are valid."
 ---
 
 Every program works with data: a number, a word, a yes or no. Python needs two things to hold that data: a **value**, which is the data itself, and a **variable**, which is a name you choose to refer to it. A model's learning rate, a sentence you feed it and the flag "is this a training run?" are all values stored under names.

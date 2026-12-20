@@ -111,6 +111,10 @@ Take inputs $x_1 = 1.0$ and $x_2 = 2.0$, weights $w_1 = 0.5$ and $w_2 = -0.25$, 
 
 The neuron outputs about 0.525. Notice that the second input, the 2.0, is pushed down by its negative weight, so the two products cancel almost exactly. The bias is the only thing that keeps the total above zero.
 
+Geometrically, the equation $w_1 x_1 + w_2 x_2 + b = 0$ draws a straight line across the $(x_1, x_2)$ plane. On that line, $z = 0$ and the sigmoid sits at its midpoint, $0.5$. Points on one side yield outputs above $0.5$, and points on the other side yield outputs below $0.5$. Moving the bias shifts the line without rotating it, while changing the weights rotates the line and controls how steeply the sigmoid transitions from 0 to 1.
+
+Extreme values of $z$ behave differently from values near zero. When $z = 5$, the sigmoid reaches $0.993$; when $z = -5$, it falls to $0.007$. In both tails the curve is nearly flat, so changing $z$ barely alters the output. That saturation keeps the output bounded, though later lessons show why flat tails slow down learning when neurons are stacked deep.
+
 ## Try it
 
 Compute the same neuron in Python. Press **Run**.
@@ -130,6 +134,8 @@ print("a:", round(a, 3))
 
 # With z = 0 the sigmoid sits exactly at 0.5.
 print("sigmoid(0):", round(1 / (1 + np.exp(0)), 3))
+print("sigmoid(5):", round(1 / (1 + np.exp(-5)), 3))
+print("sigmoid(-5):", round(1 / (1 + np.exp(5)), 3))
 ```
 
 ## Where this shows up in LLMs

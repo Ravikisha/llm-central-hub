@@ -1,6 +1,6 @@
 ---
 title: "Feedforward networks"
-summary: "A feedforward network stacks layers of neurons. Each layer is one matrix multiply plus a bias and an activation, and data flows one way, from input to output."
+summary: "A feedforward network stacks layers of matrix multiplies and activations, passing data one way from input to output."
 ---
 
 One neuron can only draw a single straight boundary between two groups of points. Real problems need many boundaries that bend and combine. A **feedforward network** solves this by stacking neurons into **layers**, feeding each layer's outputs into the next, and never sending anything backwards. The data moves in one direction, which is where the name comes from.
@@ -109,20 +109,20 @@ The feed-forward block inside every transformer layer is exactly this structure:
   "questions": [
     {
       "q": "A weight matrix W has 4 rows and 3 columns. What size of input vector does it accept, and what size of output does it produce?",
-      "options": ["Input 4, output 3", "Input 3, output 4", "Input 3, output 3", "Input 4, output 4"],
-      "answer": 1,
+      "options": ["Input 3, output 4", "Input 4, output 3", "Input 3, output 3", "Input 4, output 4"],
+      "answer": 0,
       "explain": "Each column multiplies one input, so 3 columns take a 3-number input. Each row produces one weighted sum, so 4 rows give a 4-number output. Reversing the two is the common shape mistake."
     },
     {
       "q": "In the worked example, why is the hidden value h1 about 0.5744 and not 0.3?",
-      "options": ["Because the bias was added twice", "Because the sigmoid was applied to the weighted sum 0.3", "Because the weights were normalised", "Because the input was rounded"],
-      "answer": 1,
+      "options": ["Because the bias was added twice", "Because the weights were normalised", "Because the sigmoid was applied to the weighted sum 0.3", "Because the input was rounded"],
+      "answer": 2,
       "explain": "The weighted sum is 0.3, and the activation squashes it through the sigmoid to get about 0.5744. The tempting answer 0.3 is the pre-activation, which is not what the next layer receives."
     },
     {
       "q": "Why does removing the activation function between layers hurt the network?",
-      "options": ["It makes training slower", "The layers collapse into one linear map, so depth adds nothing", "It increases the number of weights", "It breaks the bias"],
-      "answer": 1,
+      "options": ["It makes training slower", "It increases the number of weights", "It breaks the bias", "The layers collapse into one linear map, so depth adds nothing"],
+      "answer": 3,
       "explain": "A product of matrices is one matrix, so stacked linear layers can only represent a linear function. The non-linearity is what gives depth its extra power."
     },
     {

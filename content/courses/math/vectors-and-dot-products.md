@@ -25,11 +25,11 @@ function sketch(p, size) {
   function toWorld(mx, my) {
     return { x: (mx - p.width * 0.32) / unit(), y: (p.height * 0.55 - my) / unit() };
   }
-  function arrow(x1, y1, x2, y2, col, w) {
-    p.stroke(col); p.strokeWeight(w);
+  function arrow(x1, y1, x2, y2, r, g, b, w) {
+    p.stroke(r, g, b); p.strokeWeight(w);
     p.line(x1, y1, x2, y2);
     var ang = Math.atan2(y2 - y1, x2 - x1), h = 11;
-    p.noStroke(); p.fill(col);
+    p.noStroke(); p.fill(r, g, b);
     p.triangle(x2, y2,
       x2 - h * Math.cos(ang - 0.42), y2 - h * Math.sin(ang - 0.42),
       x2 - h * Math.cos(ang + 0.42), y2 - h * Math.sin(ang + 0.42));
@@ -54,9 +54,9 @@ function sketch(p, size) {
     p.drawingContext.setLineDash([]);
     p.stroke(14, 140, 122); p.strokeWeight(5);
     p.line(X({ x: 0, y: 0 }), Y({ x: 0, y: 0 }), X(proj), Y(proj));
-    arrow(X({ x: 0, y: 0 }), Y({ x: 0, y: 0 }), X(b), Y(b), "#2446d8", 3);
-    arrow(X({ x: 0, y: 0 }), Y({ x: 0, y: 0 }), X(a), Y(a), "#ff4f1f", 3);
-    p.noStroke(); p.fill("#ff4f1f"); p.circle(X(a), Y(a), 12);
+    arrow(X({ x: 0, y: 0 }), Y({ x: 0, y: 0 }), X(b), Y(b), 36, 70, 216, 3);
+    arrow(X({ x: 0, y: 0 }), Y({ x: 0, y: 0 }), X(a), Y(a), 255, 79, 31, 3);
+    p.noStroke(); p.fill(255, 79, 31); p.circle(X(a), Y(a), 12);
     p.fill(20, 24, 31); p.textSize(14); p.textAlign(p.LEFT, p.TOP);
     p.text("a · b = " + dot.toFixed(2), 14, 12);
     p.fill(110, 118, 129); p.textSize(12);

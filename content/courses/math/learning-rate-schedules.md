@@ -252,22 +252,22 @@ Large-scale language model pretraining almost always opens with linear warmup (o
       "q": "In the 20-trial noisy quadratic experiment, why did the constant peak rate (0.2) finish with a higher mean loss than warmup + cosine?",
       "options": [
         "It took too few steps to approach w = 1",
-        "Large steps late in training amplified gradient noise and kept w bouncing around the minimum",
         "The peak rate was smaller than 0.02",
-        "It diverged to infinity"
+        "It diverged to infinity",
+        "Large steps late in training amplified gradient noise and kept w bouncing around the minimum"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "The constant low rate (0.02) suffered from moving too slowly (0.14761). The constant peak rate reached the valley fast, but without decaying down it kept jittering around the bottom (0.00536 versus 0.00110)."
     },
     {
       "q": "What is the main practical limitation of cosine decay when pretraining a language model?",
       "options": [
-        "It cannot be used with AdamW",
         "You must pick the total number of training steps T ahead of time",
+        "It cannot be used with AdamW",
         "It only works on 1D problems",
         "It requires a non-zero gradient at every step"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The decay curve depends on the progress fraction p = (t - Tw) / (T - Tw). That makes extending a finished run awkward, which is why warmup-stable-decay schedules are sometimes preferred."
     }
   ]

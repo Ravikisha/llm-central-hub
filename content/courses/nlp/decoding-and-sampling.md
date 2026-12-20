@@ -50,7 +50,7 @@ function sketch(p, size) {
     var mass = 0, entropy = 0;
     for (var i = 0; i < 5; i++) {
       var x = 60 + i * slot + 14, h = q[i] * sc;
-      if (kept[i]) p.fill(255, 79, 31, 230); else p.fill(150, 156, 166, 200);
+      if (kept[i]) p.fill(255, 79, 31, 230); else p.fill(110, 118, 129, 180);
       p.rect(x, base_y - h, slot - 28, h);
       if (kept[i]) mass += q[i];
       entropy -= q[i] * Math.log(q[i]) / Math.LN2;

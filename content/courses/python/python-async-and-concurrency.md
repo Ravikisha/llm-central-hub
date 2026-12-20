@@ -16,12 +16,10 @@ function sketch(p, size) {
   var delays = [0.12, 0.08, 0.15, 0.05];
   var labels = ["Req 1 (0.12s)", "Req 2 (0.08s)", "Req 3 (0.15s)", "Req 4 (0.05s)"];
   var btns = [];
-
   p.setup = function () {
     p.createCanvas(size.width(), size.height());
     p.textFont("sans-serif");
   };
-
   function layoutButtons() {
     var w = Math.min(165, (p.width - 56) / 3);
     var gap = 12;
@@ -33,7 +31,6 @@ function sketch(p, size) {
       { id: "cap", x: sx + (w + gap) * 2, y: y, w: w, h: 32, label: "Semaphore (max 2)" }
     ];
   }
-
   p.mousePressed = function () {
     layoutButtons();
     for (var i = 0; i < btns.length; i++) {
@@ -43,7 +40,6 @@ function sketch(p, size) {
       }
     }
   };
-
   function schedule() {
     var spans = [];
     var t = 0;

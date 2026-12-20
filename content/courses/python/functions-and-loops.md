@@ -52,9 +52,9 @@ Notice that the total is not computed by a formula. It grows one pass at a time,
 
 ## The idea of a loop
 
-A `for` loop walks through a sequence. On each pass, the loop variable takes the next value, and the indented block runs once. When the sequence ends, the loop ends. A `while` loop is different: it keeps going as long as a condition stays true.
+A `for` loop walks through a sequence. On each pass, the loop variable takes the next value, and the indented block runs once. When the sequence ends, the loop ends. If you need both the position and the value inside the loop, `enumerate(items)` yields `(index, item)` pairs cleanly without a manual counter. A `while` loop is different: it keeps going as long as a condition stays true, which helps when you do not know how many steps you need ahead of time.
 
-A function is a named recipe. You write `def`, a name, the inputs in brackets and then the indented body. The `return` line sends a value back to whoever called the function. Once written, the function can be called with any inputs, which is the reason to write one.
+A function is a named recipe. You write `def`, a name, the inputs in brackets and then the indented body. Parameters can carry default values such as `scale=1.0` so callers only specify overrides when needed. Variables created inside a function are local to that call, which keeps one function from accidentally overwriting data elsewhere in your script. The `return` line sends a value back to whoever called the function and exits the function immediately. Once written, the function can be called with any inputs, which is the reason to write one.
 
 ## Formula
 
@@ -74,7 +74,7 @@ Now run the loop `for i in range(1, 6)` to sum 1 to 5. The running totals after 
 
 ## Try it
 
-The block defines `average`, runs the sum loop and then runs a `while` loop that halves a number until it reaches 1 or below.
+The block defines `average`, runs the sum loop and then runs a `while` loop that halves a number until it reaches 1 or below. Calling `average([2, 4, 6, 8])` passes the list in, accumulates each item, and hands back the final float.
 
 ```python
 def average(values):
@@ -117,14 +117,14 @@ Training a model is a loop: for each batch of text, compute the error, adjust th
     },
     {
       "q": "What does average([10, 20]) return?",
-      "options": ["15", "15.0", "30", "10"],
-      "answer": 1,
+      "options": ["15", "30", "15.0", "10"],
+      "answer": 2,
       "explain": "The total is 30 and the division by 2 gives 15.0. The int 15 is wrong because / always returns a float in Python 3."
     },
     {
       "q": "In the worked example, the running total starts at 0 and adds 1 through 5. What is the total after the third pass?",
-      "options": ["3", "6", "4", "10"],
-      "answer": 1,
+      "options": ["3", "4", "10", "6"],
+      "answer": 3,
       "explain": "Passes add 1, then 2, then 3, so the total is 6. The 10 is the total after four passes, a common off-by-one slip."
     },
     {

@@ -177,14 +177,14 @@ Modern language models use GELU or a close relative, often in a gated form calle
     },
     {
       "q": "Which initialisation rule suits a ReLU network?",
-      "options": ["Variance 1, for every layer", "Variance 2 divided by the number of inputs (He)", "Variance 2 divided by the sum of inputs and outputs (Xavier)", "All weights set to zero"],
-      "answer": 1,
+      "options": ["Variance 1, for every layer", "All weights set to zero", "Variance 2 divided by the number of inputs (He)", "Variance 2 divided by the sum of inputs and outputs (Xavier)"],
+      "answer": 2,
       "explain": "He initialisation uses 2 divided by the number of inputs, which compensates for ReLU zeroing about half of its inputs. Xavier is tuned for sigmoid and tanh, and zero weights stop the network from learning."
     },
     {
       "q": "A ReLU unit receives only negative inputs during training. What happens to its gradient?",
-      "options": ["It is 1, so it learns fastest", "It is 0, so the unit stops learning", "It flips sign", "It becomes a sigmoid"],
-      "answer": 1,
+      "options": ["It is 1, so it learns fastest", "It flips sign", "It becomes a sigmoid", "It is 0, so the unit stops learning"],
+      "answer": 3,
       "explain": "The ReLU slope is 0 for negative inputs, so no gradient reaches the unit's weights. This is the dying ReLU problem, and it is why smoother functions such as GELU keep a small slope on the negative side."
     },
     {

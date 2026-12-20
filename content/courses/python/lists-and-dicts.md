@@ -1,6 +1,6 @@
 ---
 title: "Lists and dictionaries"
-summary: "A list keeps items in order and finds them by position. A dictionary stores pairs and finds values by key. Text models use both every day."
+summary: "Lists store ordered items by position, while dictionaries map unique keys to values. Text models use both constantly."
 ---
 
 Real data comes in groups. A sentence is a group of words, a dataset is a group of examples, and a vocabulary is a group of words paired with their IDs. Python has two containers for groups: the **list**, which keeps items in order and finds them by position, and the **dictionary**, which stores pairs of a key and a value and finds values by key.

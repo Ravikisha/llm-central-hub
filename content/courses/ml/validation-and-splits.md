@@ -105,14 +105,14 @@ Language models are evaluated on held-out text, and developers keep benchmark qu
   "questions": [
     {
       "q": "You pick the polynomial degree by its test score, then report that same test score. What is wrong?",
-      "options": ["Nothing, the test set is for tuning", "The score is now optimistic, because the test set helped choose the model", "Test sets must be larger than training sets", "Validation sets are unnecessary"],
-      "answer": 1,
+      "options": ["The score is now optimistic, because the test set helped choose the model", "Nothing, the test set is for tuning", "Test sets must be larger than training sets", "Validation sets are unnecessary"],
+      "answer": 0,
       "explain": "Choosing by test score uses the test set in the selection, so the reported score is flattered. Tuning belongs on the validation set. The tempting wrong answer treats the test set as a tuning tool."
     },
     {
       "q": "Which of these is a hyperparameter?",
-      "options": ["A weight of a linear model", "The learning rate", "The prediction for one example", "The gradient at one point"],
-      "answer": 1,
+      "options": ["A weight of a linear model", "The prediction for one example", "The gradient at one point", "The learning rate"],
+      "answer": 3,
       "explain": "A hyperparameter is a setting you choose before training, such as the learning rate, the degree or lambda. Weights and gradients are computed during training."
     },
     {

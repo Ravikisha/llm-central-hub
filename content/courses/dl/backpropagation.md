@@ -135,8 +135,8 @@ Training a large language model is this same procedure at enormous scale. The ne
   "questions": [
     {
       "q": "In the chain rule dL/dw = (dL/dz)(dz/dw), what does the product tell you?",
-      "options": ["The new value of w", "How a tiny change in w changes L, built from local slopes", "The learning rate", "The number of layers"],
-      "answer": 1,
+      "options": ["How a tiny change in w changes L, built from local slopes", "The new value of w", "The learning rate", "The number of layers"],
+      "answer": 0,
       "explain": "The product chains two local effects: how L responds to z, and how z responds to w. Multiplying them gives the total effect of w on L, which is the gradient."
     },
     {
@@ -153,8 +153,8 @@ Training a large language model is this same procedure at enormous scale. The ne
     },
     {
       "q": "What is the purpose of the finite-difference check?",
-      "options": ["To choose the learning rate", "To compare the analytic gradient against a numerical slope and catch bugs", "To speed up training", "To initialise the weights"],
-      "answer": 1,
+      "options": ["To choose the learning rate", "To speed up training", "To initialise the weights", "To compare the analytic gradient against a numerical slope and catch bugs"],
+      "answer": 3,
       "explain": "The numerical slope is computed by brute force from the loss alone, so if it matches the hand-derived gradient, the backward pass is probably correct. The tempting answer about speed confuses this check with an optimisation."
     }
   ]

@@ -30,6 +30,16 @@ Learning is a search. The algorithm tries a rule, checks how many examples it ge
 
 Counting is the simplest kind of learning, and it already works. Take ten emails. Four contain the word "free", and three of those four are spam. Of the six without "free", one is spam. Those counts are the learned rule, and no one wrote them down by hand.
 
+## Three common setups
+
+Most problems fall into one of three groups, depending on what feedback the algorithm sees:
+
+- **Supervised learning** gives the model examples paired with labels, like spam emails or house prices, and teaches it to predict the label for new inputs.
+- **Unsupervised learning** provides inputs with no labels at all. The model looks for structure on its own, such as grouping similar documents together.
+- **Reinforcement learning** lets an agent take actions in an environment and learn from delayed rewards or penalties rather than a single right answer per example.
+
+In every setup, the danger is memorising the training examples instead of learning the pattern behind them. A tiny lookup table can remember every email you already saw, yet fail on the very next message with a new word. Holding back a separate set of unseen examples is how you test whether real learning happened.
+
 ## Worked example
 
 Ten labelled emails, with the feature "contains free":

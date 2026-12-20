@@ -91,6 +91,12 @@ Take $M = \begin{pmatrix} 2 & 1 \\ 0 & 1 \end{pmatrix}$. Its columns are $(2, 0)
 
 If the determinant were 0, the square would collapse onto a line. Two different inputs would land on the same output, and no matrix could undo that. Keep this in mind for later.
 
+Because every grid cell is a shifted copy of the unit square, a matrix scales the area of *any* shape by the same factor $|\det M|$. If a determinant is negative, the transformation also flips the space like a mirror, turning the orientation of the basis arrows inside out. Notice in our example that the slant entry $k = 1$ slides the top edge sideways without changing the height of the parallelogram, which is why the area stays equal to the horizontal stretch $2$.
+
+## Chaining two transformations
+
+Applying one matrix $M$ and then a second matrix $B$ moves a point $\mathbf{x}$ to $B(M\mathbf{x}) = (BM)\mathbf{x}$. Matrix multiplication represents doing one transformation after another, reading right to left. Because order matters in geometry (slanted then stretched is usually different from stretched then slanted), $BM$ and $MB$ are rarely equal. Their determinants, however, simply multiply: if the first matrix scales area by $\det M$ and the second by $\det B$, the combined transformation scales area by $\det B \cdot \det M$.
+
 ## Try it in Python
 
 This reproduces every number above.

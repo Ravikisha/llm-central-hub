@@ -126,23 +126,23 @@ Decoder-only language models are a stack of identical blocks like this one, with
     {
       "q": "What is the main purpose of the residual connection in a block?",
       "options": [
+        "The block learns a change to its input, and gradients pass straight through the addition",
         "It makes the output shorter than the input",
         "It replaces the attention step",
-        "The block learns a change to its input, and gradients pass straight through the addition",
         "It normalises the vocabulary"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Adding the sublayer output to its input lets the block learn a correction and gives gradients a direct path. The residual does not replace attention, and it does not touch the vocabulary."
     },
     {
       "q": "Which part of the block processes each token on its own, without looking at other tokens?",
       "options": [
         "The attention step",
-        "The residual connection",
         "The feedforward network",
+        "The residual connection",
         "The positional encoding"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Only attention moves information between tokens. The feedforward network applies the same small network to each token independently."
     },
     {

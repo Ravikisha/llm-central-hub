@@ -218,12 +218,12 @@ Large language models do not compute exact gradients over the full dataset; they
     {
       "q": "Where does Nesterov acceleration evaluate the gradient during step 2?",
       "options": [
-        "At the starting point w0",
         "At the lookahead point w1 - eta * beta * v1",
+        "At the starting point w0",
         "At the minimum (0, 0)",
         "Halfway between w0 and w1"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Evaluating the gradient after applying the momentum hop lets Nesterov detect when it has already crossed the valley floor, so the gradient pushes back before the full step completes."
     },
     {
@@ -231,10 +231,10 @@ Large language models do not compute exact gradients over the full dataset; they
       "options": [
         "Both give the exact same loss",
         "Momentum reaches a lower loss than Nesterov",
-        "Nesterov reaches loss 0.0073 versus 0.0715 for momentum",
-        "Both diverge above loss 100"
+        "Both diverge above loss 100",
+        "Nesterov reaches loss 0.0073 versus 0.0715 for momentum"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "At high beta, plain momentum overshoots more heavily (loss 0.0715), while Nesterov's lookahead braking keeps the trajectory tighter and reaches loss 0.0073."
     },
     {

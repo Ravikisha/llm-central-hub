@@ -90,6 +90,8 @@ $$
 
 The best value is $7/10$, the fraction of heads observed. This is the **maximum likelihood estimate**. For a coin, the maximum likelihood estimate is always the observed fraction of heads.
 
+To connect back to ordinary probability, multiply $L(p)$ by the number of ways 7 heads can appear in 10 flips, which is $\binom{10}{7} = 120$. At $p = 0.7$, that gives $120 \times 0.002224 \approx 0.267$, meaning a coin with $p = 0.7$ produces 7 heads in 10 flips about 26.7 percent of the time. Notice that multiplying by 120 rescales every value on the curve equally, so it never moves the peak away from $p = 0.7$.
+
 ## Try it in Python
 
 This reproduces the three values, the ratio, and the peak found by search.

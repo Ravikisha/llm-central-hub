@@ -39,5 +39,13 @@ lessons:
   - slug: multimodal-data-pipelines
     title: "Multimodal data pipelines"
     minutes: 16
-
+  - slug: document-understanding-and-ocr
+    title: "Document understanding and OCR"
+    minutes: 16
+  - slug: text-to-speech-and-neural-vocoders
+    title: "Text-to-speech and neural vocoders"
+    minutes: 18
+  - slug: speaker-embeddings
+    title: "Speaker embeddings"
+    minutes: 16
 ---

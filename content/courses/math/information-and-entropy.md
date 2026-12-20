@@ -105,6 +105,10 @@ Here $p_i$ is the true probability and $q_i$ is the model's probability. Under $
 
 For the biased coin, the same idea: a model that says $q = 0.5$ scores $1$ bit, a model that says $q = 0.7$ scores about $0.637$ bits, and the true $q = 0.9$ scores $0.469$ bits, the lowest possible.
 
+## Bits and nats
+
+Information theory uses $\log_2$ so quantities are measured in **bits**. Machine learning code almost always uses the natural logarithm $\ln$ instead, because its derivative is simply $1/p$ with no extra constant factor. Those units are called **nats**. Converting between the two only multiplies by a fixed constant: $1\text{ bit} = \ln 2 \approx 0.693\text{ nats}$. For example, when a model assigns probability $0.25$ to the true next token, the surprise is $-\log_2 0.25 = 2.0$ bits, or $2.0 \times \ln 2 \approx 1.386$ nats. Because every value scales by the same positive factor, minimizing cross-entropy in nats finds the exact same model as minimizing it in bits.
+
 ## Try it in Python
 
 This reproduces every number above.

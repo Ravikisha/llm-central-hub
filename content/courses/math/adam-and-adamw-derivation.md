@@ -181,6 +181,20 @@ for g_raw in [5.0, 0.05]:
     l2_shift = lr * wd * 1.0 / (abs(g_raw) + eps)
     aw_shift = lr * wd * 1.0
     print(f"  g={g_raw:.2f}: L2={l2_shift:.4f}, AdamW={aw_shift:.4f}")
+
+print("\nAfter 5 steps with constant gradient (w0 = 1.0):")
+for g_raw in [5.0, 0.05]:
+    for coupled_l2 in [False, True]:
+        w, m, v = 1.0, 0.0, 0.0
+        for t in range(1, 6):
+            g = g_raw + wd * w if coupled_l2 else g_raw
+            m = b1 * m + (1.0 - b1) * g
+            v = b2 * v + (1.0 - b2) * g**2
+            mh, vh = m / (1.0 - b1**t), v / (1.0 - b2**t)
+            step = lr * mh / (np.sqrt(vh) + eps)
+            w = w - step if coupled_l2 else w * (1.0 - lr * wd) - step
+        tag = "Adam + L2" if coupled_l2 else "AdamW"
+        print(f"  g={g_raw:.2f}, {tag}: w5={w:.5f}")
 ```
 
 ## Where this shows up in LLMs
@@ -207,11 +221,11 @@ AdamW is the default optimizer for pretraining and fine-tuning modern transforme
       "q": "In the worked example, why did Adam + L2 produce w_1 = 0.90000 at step 1 instead of 0.89000 like AdamW?",
       "options": [
         "Adam + L2 uses a smaller learning rate",
-        "Adding lambda * w_0 into the gradient made both m_hat and sqrt(v_hat) equal 0.6, cancelling the decay term",
         "AdamW does not subtract the adaptive step at step 1",
+        "Adding lambda * w_0 into the gradient made both m_hat and sqrt(v_hat) equal 0.6, cancelling the decay term",
         "Adam + L2 skipped bias correction"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "When coupled into the gradient, lambda * w_0 changes the numerator and denominator identically at step 1, so the step stays exactly lr = 0.1. AdamW applies the 0.99 shrinkage outside the division."
     },
     {
@@ -228,12 +242,12 @@ AdamW is the default optimizer for pretraining and fine-tuning modern transforme
     {
       "q": "Which optimizer memory cost dominates when training a large language model with standard AdamW?",
       "options": [
-        "Storing the token vocabulary list",
         "Storing the first and second moment states m and v for every parameter",
+        "Storing the token vocabulary list",
         "Storing the scalar learning rate schedule",
         "Storing the previous sentence text"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "AdamW maintains two extra vectors the same size as the entire parameter count, often in 32-bit precision, multiplying memory demand compared to plain SGD."
     }
   ]

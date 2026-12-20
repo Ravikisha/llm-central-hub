@@ -1,6 +1,6 @@
 ---
 title: "GRPO and rejection sampling"
-summary: "Rejection sampling reinforces the best model drafts with supervised loss, while GRPO removes PPO's critic network by scoring each sample against the rest of its group."
+summary: "Rejection sampling trains on the best drafts, while GRPO removes PPO's critic network by scoring each sample against its group."
 ---
 
 When a task has a checker, such as a unit test or a math answer key, a model can produce several drafts and learn from the ones that pass. Standard PPO supports this, yet it requires a second neural network called the critic to estimate baseline values, which roughly doubles memory for that stage. Rejection sampling and Group Relative Policy Optimisation (GRPO) both sidestep the critic.

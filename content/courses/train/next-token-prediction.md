@@ -1,6 +1,6 @@
 ---
 title: "Next-token prediction and the loss"
-summary: "Almost every LLM is trained on one task: given the text so far, predict the next token. The loss is how surprised the model was by the answer."
+summary: "LLMs train to predict the next token given earlier text, using cross-entropy loss to measure surprise at the true answer."
 ---
 
 Pretraining reduces to a simple game. Take a sequence of tokens, hide the last one, and ask the model to predict it. Repeat this over huge amounts of text from the web, books and code. To keep predicting well, the model has to pick up grammar, facts and patterns of reasoning along the way.
@@ -143,7 +143,7 @@ Pretraining a GPT-style model is this loss, averaged over very large batches. A 
         "Always zero, because the loss is a log",
         "The probabilities minus the one-hot vector"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "The gradient is p minus the one-hot vector. The option with the reversed subtraction is the negative of that, which points the wrong way for gradient descent."
     },
     {

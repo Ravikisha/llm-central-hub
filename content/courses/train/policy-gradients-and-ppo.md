@@ -1,6 +1,6 @@
 ---
 title: "Policy gradients and PPO"
-summary: "A policy is a probability distribution over actions. Policy gradients raise the probability of good actions, and PPO clips each update so one step cannot move the policy too far."
+summary: "Policy gradients raise the probability of rewarded actions, and PPO clips updates so one step cannot move the policy too far."
 ---
 
 Supervised training tells a model the right answer for each input. Many useful problems have no such label. A chatbot never gets told the exact best reply, only that one reply scored higher than another. Policy gradient methods learn from that kind of signal. They sample an action, observe a reward, and nudge the probabilities so that rewarded actions become more likely.

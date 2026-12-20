@@ -31,7 +31,7 @@ function sketch(p, size) {
       var bh = (base - top) * (perplexity / 16);
       p.fill(36, 70, 216);
       p.rect(40 + t * barW + 10, base - bh, barW - 20, bh);
-      p.fill(20, 24, 31); p.textSize(12); p.textAlign(p.CENTER, p.TOP);
+      p.fill(20, 24, 31); p.textSize(13); p.textAlign(p.CENTER, p.TOP);
       p.text("token " + (t + 1), 40 + t * barW + barW / 2, base + 6);
     }
     p.fill(20, 24, 31); p.textSize(13); p.textAlign(p.LEFT, p.TOP);

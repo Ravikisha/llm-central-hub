@@ -222,7 +222,7 @@ Modern transformer language models wrap every attention layer and every feedforw
         "1.0",
         "1.4"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "At x = -1 the ReLU is inactive, so the layer slope is 0 and the identity term gives 1. The value 1.4 is the slope for positive inputs, where the ReLU is active and both terms add up."
     },
     {

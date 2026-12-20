@@ -5,9 +5,9 @@ summary: "A model is a function with millions of knobs. The gradient says which 
 
 Training a model means choosing its parameters so that a **loss** is small. The loss is one number that says how wrong the model is on its examples. Nobody can guess millions of good parameters by hand, so training searches for them. The search uses the slope of the loss, and this lesson shows how.
 
-Picture the loss as a landscape. Each set of parameters is a position on the ground, and the height at that position is the loss. Training means walking downhill.
+Picture the loss as a surface with hills and valleys. Each set of parameters is a position on the ground, and the height at that position is the loss. Training means walking downhill.
 
-## A landscape with two valleys
+## A surface with two valleys
 
 The curve below is a toy loss with two valleys. Where you start decides which one you fall into. Click the panel to place the ball. Use the up and down arrow keys (with the pointer over the panel) to change the **learning rate**: how big each step is.
 
@@ -41,7 +41,7 @@ function sketch(p, size) {
     p.background(250, 250, 251);
     p.stroke(20, 24, 31, 28); p.strokeWeight(1);
     for (var g = -2; g <= 2; g++) p.line(sx(g), 0, sx(g), p.height);
-    p.stroke("#2446d8"); p.strokeWeight(2.5); p.noFill();
+    p.stroke(36, 70, 216); p.strokeWeight(2.5); p.noFill();
     p.beginShape();
     for (var x = X0; x <= X1; x += 0.02) p.vertex(sx(x), sy(f(x)));
     p.endShape();
@@ -51,11 +51,11 @@ function sketch(p, size) {
       w -= lr * df(w);
     }
     p.noStroke();
-    p.fill("#2446d8");
+    p.fill(36, 70, 216);
     for (var i = 0; i < trail.length; i++) {
       p.circle(sx(trail[i].x), sy(trail[i].y), 3 + i / trail.length * 3);
     }
-    p.fill("#ff4f1f");
+    p.fill(255, 79, 31);
     p.circle(sx(w), sy(f(w)), 14);
     p.fill(20, 24, 31); p.textSize(14); p.textAlign(p.LEFT, p.TOP);
     p.text("learning rate " + lr.toFixed(3) + "   position w = " + w.toFixed(2), 14, 12);
@@ -169,8 +169,8 @@ Language models are trained by gradient descent. The loss measures how badly the
   "questions": [
     {
       "q": "At the current point the gradient of a parameter is positive. Which way should that parameter move?",
-      "options": ["Up, to increase the loss", "It does not move", "Down, to decrease the loss", "Randomly"],
-      "answer": 2,
+      "options": ["Down, to decrease the loss", "Up, to increase the loss", "It does not move", "Randomly"],
+      "answer": 0,
       "explain": "The gradient points uphill. Subtracting it moves the parameter downhill, where the loss is smaller."
     },
     {
@@ -181,14 +181,14 @@ Language models are trained by gradient descent. The loss measures how badly the
     },
     {
       "q": "Starting from (2, 1) on the bowl with learning rate 0.1, what is the loss after two steps?",
-      "options": ["7.0", "3.04", "1.7152", "0.0"],
-      "answer": 2,
+      "options": ["7.0", "3.04", "0.0", "1.7152"],
+      "answer": 3,
       "explain": "The loss after step 1 is 3.04. The second step moves to (1.28, 0.16), where the loss is 1.7152. The value 3.04 is the loss after one step, not two."
     },
     {
       "q": "A smooth loss sits at a minimum. What is its gradient there?",
       "options": ["Large and positive", "Large and negative", "Zero", "Undefined"],
-      "answer": 0,
+      "answer": 2,
       "explain": "A minimum is flat, so the slope is zero. Descent stops moving when it reaches one. Large and positive would mean a steep climb, not a bottom."
     }
   ]

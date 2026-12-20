@@ -1,6 +1,6 @@
 ---
 title: "Normalisation and regularisation"
-summary: "Normalisation keeps the numbers inside a network in a stable range, and regularisation stops the network from memorising its training data. Batch norm, layer norm, dropout and weight decay do this in different ways."
+summary: "Normalisation stabilises activations inside a network, while dropout and weight decay keep it from memorising training data."
 ---
 
 Deep networks have two chronic problems. The first is that the numbers flowing through the layers drift: their averages and spreads change as the weights change, so each layer is always chasing a moving target. The second is that a large network can learn its training examples by heart and then fail on new ones. **Normalisation** fixes the first problem and **regularisation** fixes the second. This lesson covers the four techniques you will meet most often.
@@ -110,8 +110,8 @@ Transformers apply layer norm before or after each attention and feed-forward bl
   "questions": [
     {
       "q": "What is the main difference between batch norm and layer norm?",
-      "options": ["Batch norm uses a different learning rate", "Batch norm averages each feature across the batch; layer norm averages across the features of one sample", "Layer norm has no mean", "Batch norm removes weights"],
-      "answer": 1,
+      "options": ["Batch norm uses a different learning rate", "Layer norm has no mean", "Batch norm averages each feature across the batch; layer norm averages across the features of one sample", "Batch norm removes weights"],
+      "answer": 2,
       "explain": "Both subtract a mean and divide by a standard deviation. Batch norm groups values down a column (one feature across samples), and layer norm groups values across a row (one sample across features), so layer norm does not depend on batch size."
     },
     {
@@ -122,8 +122,8 @@ Transformers apply layer norm before or after each attention and feed-forward bl
     },
     {
       "q": "Why does inverted dropout multiply the kept units by 1 / p?",
-      "options": ["To make the weights larger", "To keep the expected total activation the same as without dropout", "To speed up the forward pass", "To remove the bias"],
-      "answer": 1,
+      "options": ["To make the weights larger", "To speed up the forward pass", "To remove the bias", "To keep the expected total activation the same as without dropout"],
+      "answer": 3,
       "explain": "If only a fraction p of units survive, the total would shrink on average. Dividing survivors by p restores the expected total, so the network needs no change at test time."
     },
     {

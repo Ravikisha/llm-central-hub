@@ -154,7 +154,7 @@ Almost every layer in a transformer is a linear map followed by something nonlin
     {
       "q": "A layer computes y = Wx, and the gradient dL/dy is a vector with 5 entries. The input x has 3 entries. What is the shape of dL/dW?",
       "options": ["3 by 5", "5 by 3", "5 by 5", "3 by 3"],
-      "answer": 3,
+      "answer": 1,
       "explain": "The gradient with respect to W is the outer product of dL/dy (5 entries) and x (3 entries), so it has the shape of W, which is 5 by 3. The 3 by 5 option swaps the order and would not match W."
     }
   ]

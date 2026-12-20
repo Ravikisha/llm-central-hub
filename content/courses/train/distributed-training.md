@@ -1,6 +1,6 @@
 ---
 title: "Distributed training"
-summary: "A large model does not fit on one GPU, either in compute time or in memory. Data, tensor and pipeline parallelism split the work, and ZeRO shards the training state."
+summary: "Large models exceed one GPU in memory and speed. Data, tensor and pipeline parallelism split the work, while ZeRO shards training state."
 ---
 
 A 7-billion-parameter model needs more memory than one GPU has once you include the optimiser's state. Training it on one GPU would also take far too long. Distributed training spreads the work over many GPUs, and the main design question is what to split: the data, the layers, the individual matrices, or the memory that holds the training state.
@@ -106,19 +106,19 @@ Large pretraining runs usually combine all four ideas: data parallelism across g
     },
     {
       "q": "Using the worked example, a mixed precision run on 8 GPUs with ZeRO stage 3 holds how much training state per GPU?",
-      "options": ["112 GB", "56 GB", "14 GB", "1.75 GB"],
-      "answer": 2,
+      "options": ["14 GB", "56 GB", "112 GB", "1.75 GB"],
+      "answer": 0,
       "explain": "The mixed training state is 112 GB, and sharding it over 8 GPUs leaves 14 GB each. The 1.75 GB answer divides by 64 by mistake."
     },
     {
       "q": "What is the pipeline bubble?",
       "options": [
         "A memory leak in the optimiser",
-        "Idle time on GPUs while the pipeline fills and drains",
         "The gap between two learning rates",
-        "The all-reduce step in data parallelism"
+        "The all-reduce step in data parallelism",
+        "Idle time on GPUs while the pipeline fills and drains"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Early and late in each pipeline pass, some stages have no micro-batch to work on. That idle time is the bubble, and more micro-batches shrink it as a fraction of the total."
     }
   ]

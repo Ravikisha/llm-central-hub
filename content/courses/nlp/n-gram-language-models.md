@@ -118,6 +118,8 @@ Score "the dog ran" and the answer is 0, because one pair has a count of zero. T
 
 The usual fix is **smoothing**. Add-one smoothing adds 1 to every count and adds the vocabulary size to the denominator. With six words in the vocabulary, P(ran | dog) becomes (0 + 1) ÷ (1 + 6) = 1/7 ≈ 0.143. The unseen pair now has a small, non-zero probability.
 
+This points to the fundamental trade-off behind the **Markov assumption**: conditioning on only the last $n - 1$ words makes the table manageable, but throws away longer context. Raising $n$ from 2 (bigrams) to 3 (trigrams) or 4 lets the model capture multi-word phrases, yet counts thin out rapidly and storage explodes. Backoff and interpolation schemes help by blending longer n-gram estimates with shorter ones whenever a longer history is rare or missing.
+
 ## Try it
 
 The counting, the probabilities, the sentence score and a few sampled sentences, all in one block. Sampling uses a fixed seed, so every run prints the same output.

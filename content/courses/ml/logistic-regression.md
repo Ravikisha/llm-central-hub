@@ -91,7 +91,7 @@ $$
 L = -\bigl[\, y \log p + (1 - y) \log(1 - p) \,\bigr]
 $$
 
-Its gradient with respect to the weights is $(p - y)\,\mathbf{x}$, which means gradient descent can update the weights with the same loop used for linear regression.
+Its gradient with respect to the weights is $(p - y)\,\mathbf{x}$, which means gradient descent can update the weights with the same loop used for linear regression. Solving the sigmoid for $z$ also gives a helpful interpretation: $z = \ln\bigl(p / (1 - p)\bigr)$, the **log-odds** of class 1. Each weight therefore tells you how much a one-unit increase in that feature shifts the log-odds, which makes the model easy to read. Unlike squared error on probabilities, log loss grows steep when a confident prediction is wrong, so the gradient stays informative during training.
 
 ## Worked example
 
@@ -149,14 +149,14 @@ A language model ends with a softmax, which is the sigmoid idea extended to many
   "questions": [
     {
       "q": "What is the value of the sigmoid at z = 0?",
-      "options": ["0", "0.5", "1", "It is undefined"],
-      "answer": 1,
+      "options": ["0", "1", "0.5", "It is undefined"],
+      "answer": 2,
       "explain": "The sigmoid of zero is 1 divided by 1 plus e to the power of 0, which is 1 divided by 2. A common wrong answer is 0, which is the sigmoid of a large negative number."
     },
     {
       "q": "Point B in the worked example has true label 1 and a loss of 2.579. Why is the loss so large?",
-      "options": ["The loss of a negative z is negative", "The model gave the true class a low probability, so minus log p is large", "The bias is positive", "The weights are positive"],
-      "answer": 1,
+      "options": ["The model gave the true class a low probability, so minus log p is large", "The loss of a negative z is negative", "The bias is positive", "The weights are positive"],
+      "answer": 0,
       "explain": "Log loss grows as the probability given to the true class shrinks. Point B got 0.076 for class 1, which is confidently wrong, so the penalty is big."
     },
     {
@@ -167,8 +167,8 @@ A language model ends with a softmax, which is the sigmoid idea extended to many
     },
     {
       "q": "For point B, the gradient on the second weight is negative. What does gradient descent do to that weight?",
-      "options": ["Decreases it", "Increases it", "Leaves it unchanged", "Sets it to zero"],
-      "answer": 1,
+      "options": ["Decreases it", "Leaves it unchanged", "Sets it to zero", "Increases it"],
+      "answer": 3,
       "explain": "Gradient descent subtracts the learning rate times the gradient. Subtracting a negative number raises the weight, which makes z larger for point B."
     }
   ]

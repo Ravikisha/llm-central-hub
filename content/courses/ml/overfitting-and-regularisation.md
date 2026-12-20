@@ -127,6 +127,8 @@ The weight shrinks as $\lambda$ grows. That is regularisation as shrinking weigh
 
 Now compare two models on the same three points. A straight line $\hat{y} = w_0 + w_1 x$ fitted by least squares has slope $2.5$ and intercept $-1$. Its residuals are $0.5$, $-1$ and $0.5$, so its training error is $0.25 + 1 + 0.25 = 1.5$. A quadratic has three weights, so it passes exactly through all three points and has training error $0$. That looks better on the training data, but three points cannot tell us whether the quadratic's bend is real. This is overfitting in its smallest form.
 
+This tension is the **bias-variance trade-off**. A model that is too simple (high bias) misses the real pattern and underfits both training and new data. A model that is too flexible (high variance) reacts strongly to random noise in the sample and overfits. Regularisation shifts the balance without changing the model family: you try several values of $\lambda$ on a separate validation set and keep the one whose new-data error is lowest.
+
 ## Try it
 
 The same numbers in numpy. Press **Run**.

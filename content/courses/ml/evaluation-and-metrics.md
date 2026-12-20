@@ -102,6 +102,8 @@ Now the metrics:
 
 In words: two in three flagged emails really were spam, and the filter caught eight in ten spam emails. The accuracy of 0.85 looks good, but a filter that never flags anything would score $150 / 200 = 0.75$ on this data while catching no spam at all. That is why accuracy alone is not enough.
 
+Choosing between precision and recall depends on the cost of each error. If you block an important work email by mistake, a false positive hurts, so you raise the threshold to favour precision. If you are screening for a serious disease or fraud, missing a positive case is worse than sending an extra item for human review, so you lower the threshold to favour recall. F1 offers a balanced single number when both errors carry similar weight, though it hides which error type dominates unless you still inspect precision and recall side by side.
+
 ## Try it
 
 The same confusion matrix in numpy, with a check from scikit-learn. Press **Run**.

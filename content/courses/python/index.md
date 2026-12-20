@@ -45,4 +45,13 @@ lessons:
   - slug: sql-for-ml-data
     title: "SQL basics for ML data with sqlite3"
     minutes: 16
+  - slug: numpy-strides-and-views
+    title: "NumPy strides and views"
+    minutes: 16
+  - slug: the-gil-and-parallelism
+    title: "The GIL and parallelism"
+    minutes: 15
+  - slug: multiprocessing-for-data-pipelines
+    title: "Multiprocessing for data pipelines"
+    minutes: 16
 ---

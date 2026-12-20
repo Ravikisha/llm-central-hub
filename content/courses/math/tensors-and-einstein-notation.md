@@ -139,6 +139,8 @@ Other common strings on $M = \begin{bmatrix} 3 & 1 \\ 2 & 5 \end{bmatrix}$, $\ma
 | `"i,i->"` | Dot product | `5` |
 | `"i,j->ij"` | Outer product | `[[8, -2], [12, -3]]` |
 
+Notice how Einstein notation also catches shape bugs immediately. If you try to contract two tensors along a shared axis letter whose sizes disagree, `einsum` raises an error rather than silently reshaping or broadcasting them. For multi-head attention, passing query and key tensors of shape $(2, 3, 2, 2)$ representing `(batch, time, heads, d_head)` into `"bthd,bshd->bhts"` sums over the head dimension `d` and returns scores of shape $(2, 2, 3, 3)$, with one $3 \times 3$ score grid per batch item and per head.
+
 ## Code
 
 This script reproduces the batched product, the five small identities, and shows the multi-head attention score shape transformation.

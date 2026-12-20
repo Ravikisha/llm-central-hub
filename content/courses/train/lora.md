@@ -139,7 +139,7 @@ print("LoRA parameters:", A.size + B.size)
 
 ## Where this shows up in LLMs
 
-LoRA is the usual way people adapt open models on modest hardware. A single base model can serve many tasks by swapping small adapter files, each far smaller than a full copy of the model. Related methods such as QLoRA combine the same low-rank update with a compressed base model, which lowers the memory cost further.
+LoRA is the usual way people adapt open models on modest hardware. A single base model can serve many tasks by swapping small adapter files, each far smaller than a full copy of the model. Because the update is additive, $W = W_0 + BA$, a single-task deployment can merge the product $BA$ straight back into $W_0$ once training ends, adding zero extra latency during inference. Related methods such as QLoRA combine the same low-rank update with a compressed base model, which lowers the memory cost further.
 
 ## Check yourself
 
@@ -156,11 +156,11 @@ LoRA is the usual way people adapt open models on modest hardware. A single base
       "q": "Why is B initialised to zero?",
       "options": [
         "So that the gradient for A is nonzero at the start",
-        "So that BA is zero and training starts from the exact pretrained model",
         "So that the rank becomes zero",
+        "So that BA is zero and training starts from the exact pretrained model",
         "So that W0 is erased"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "With B equal to zero, the update is zero, so the model begins exactly where the pretrained weights left it. The gradient for A is B transposed times the upstream gradient, which is zero while B is zero, so that is not the reason."
     },
     {
@@ -173,11 +173,11 @@ LoRA is the usual way people adapt open models on modest hardware. A single base
       "q": "Which statement about the product BA is true?",
       "options": [
         "It has rank d regardless of r",
-        "It has the full d by k shape but rank at most r",
         "It is always larger than W0",
-        "It has no effect on the output of the layer"
+        "It has no effect on the output of the layer",
+        "It has the full d by k shape but rank at most r"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "BA has the same shape as W0, but it is a sum of r outer products, so its rank is at most r. The update changes the output of the layer by design."
     }
   ]

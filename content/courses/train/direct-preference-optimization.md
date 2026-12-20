@@ -1,6 +1,6 @@
 ---
 title: "Direct preference optimisation"
-summary: "DPO trains a language model straight from preference pairs. It turns the reward into a log-ratio against a reference model, which removes the separate reward model and the RL loop."
+summary: "DPO trains a language model directly from preference pairs using a log-ratio against a reference model, removing the reward model and RL loop."
 ---
 
 Preference data says which of two answers a person likes better. The usual route to using it is two-step: train a reward model on the pairs, then run reinforcement learning against that reward model. That route needs a second network, a sampling loop, and careful tuning. Direct preference optimisation (DPO), from Rafailov et al. (2023), asks whether the language model itself can learn from the pairs with one ordinary loss.

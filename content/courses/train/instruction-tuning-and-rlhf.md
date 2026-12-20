@@ -1,6 +1,6 @@
 ---
 title: "Instruction tuning and RLHF"
-summary: "A base model continues text. Instruction tuning teaches it to follow requests, and RLHF uses human preferences to push its answers toward the ones people prefer."
+summary: "Instruction tuning teaches a base model to follow requests, and RLHF uses human preferences to shift answers toward what people prefer."
 ---
 
 A pretrained model is very good at continuing text, but it does not know that a question should be answered. Ask it "What is photosynthesis?" and it may continue with more questions. Post-training turns that text continuer into an assistant. It uses three stages: learn from examples of good replies, learn a scoring function from human preferences, and then adjust the model to earn high scores while staying close to where it started.
@@ -116,17 +116,17 @@ Most chat models go through some version of this pipeline. The preference data c
       "q": "Why is supervised fine-tuning not enough on its own to rank answers?",
       "options": [
         "It has no loss function",
-        "It learns the style of good replies, but not which of several replies a person prefers",
         "It only works on images",
+        "It learns the style of good replies, but not which of several replies a person prefers",
         "It removes the transformer"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "SFT imitates demonstrations, so it learns good reply shape. Ranking between candidate answers needs the preference data and the reward model."
     },
     {
       "q": "In the worked example, the KL estimate is 0.5 and beta is 0.1. What is the penalised reward when the raw reward is 1.2?",
-      "options": ["1.15", "1.25", "0.70", "1.20"],
-      "answer": 0,
+      "options": ["1.25", "0.70", "1.20", "1.15"],
+      "answer": 3,
       "explain": "The penalty is beta times the KL estimate, which is 0.05, so 1.2 minus 0.05 gives 1.15. The answer 1.20 forgets the penalty, and 1.25 adds it instead of subtracting."
     }
   ]

@@ -1,6 +1,6 @@
 ---
 title: "Broadcasting"
-summary: "Broadcasting lets NumPy combine arrays of different shapes by stretching the smaller one, so you can add a row of values to every row of a table."
+summary: "Broadcasting lets NumPy combine arrays of different shapes by stretching size-1 dimensions, avoiding explicit loops and copies."
 ---
 
 Often you want to do the same thing to every row of a table. Add a tax to every price, or subtract the average height from every person's height. You could write a loop, but NumPy has a shortcut called **broadcasting**. It stretches a smaller array across a larger one so the operation applies to every entry, without you writing the loop or copying the data by hand.
@@ -63,6 +63,8 @@ The 3 by 1 column was stretched across three columns, and the 1 by 3 row was str
 
 NumPy compares shapes from the right. Two dimensions are compatible if they are equal, or if one of them is 1. A dimension of size 1 is stretched to match the other. A shape of `(3,)` and a shape of `(3, 1)` are compatible, and the result has shape `(3, 3)`. If you see a shape error from a broadcast, the usual cause is a dimension that is neither equal nor 1.
 
+When shapes fail to align, the fix is almost always to add a size-1 axis explicitly so NumPy knows which direction to stretch. For example, subtracting a row mean of shape `(3,)` from a table of shape `(3, 2)` fails because the trailing dimensions `3` and `2` do not match. Reshaping the mean to `(3, 1)` aligns it with the rows, and broadcasting then subtracts each row's mean across both columns. Keeping track of shapes before every operation prevents silent mistakes too: accidentally adding a `(3,)` vector to a `(3, 3)` table succeeds by stretching across rows instead of columns, which gives wrong numbers with no error at all.
+
 ## Worked example
 
 Take the prices `[10.0, 20.0, 30.0]` and add 10% tax. Multiply the whole array by 1.1. NumPy stretches the single number 1.1 to match each price, giving `[11.0, 22.0, 33.0]`.
@@ -120,20 +122,20 @@ Every layer of a neural network adds a bias vector to a batch of activations, an
     },
     {
       "q": "X - X.mean(axis=0) centres each of what?",
-      "options": ["Each row", "Each column", "The whole array's mean", "Nothing changes"],
-      "answer": 1,
+      "options": ["Each row", "The whole array's mean", "Each column", "Nothing changes"],
+      "answer": 2,
       "explain": "axis=0 takes the mean down each column, so each column is centred to mean zero. Rows are not centred, and the overall mean is not removed, because each column has its own mean."
     },
     {
       "q": "In the grid from the picture, what is the value at row 1, column 2 (counting from 0)?",
-      "options": ["23", "32", "33", "12"],
-      "answer": 1,
+      "options": ["32", "23", "33", "12"],
+      "answer": 0,
       "explain": "Column entry 1 is 2 and row entry 2 is 30, so 2 + 30 = 32. The 23 swaps the two inputs' positions, which is a common mistake when reading a grid."
     },
     {
       "q": "Which statement about broadcasting is true?",
-      "options": ["Both arrays must have identical shapes", "A dimension of size 1 is stretched to match the other", "It works only on Python lists", "It always makes the result bigger in memory"],
-      "answer": 1,
+      "options": ["Both arrays must have identical shapes", "It works only on Python lists", "It always makes the result bigger in memory", "A dimension of size 1 is stretched to match the other"],
+      "answer": 3,
       "explain": "Broadcasting stretches size-1 dimensions to match. Identical shapes are not required, and the stretch is not stored as a full copy, so the last option is false."
     }
   ]

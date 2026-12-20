@@ -196,12 +196,12 @@ Equality constraints produce the softmax distribution itself: maximizing entropy
     {
       "q": "When an inequality constraint g(w) <= 0 is strictly inactive at the optimum (g(w*) < 0), what must its Lagrange multiplier be?",
       "options": [
-        "Strictly positive",
         "Zero",
+        "Strictly positive",
         "Strictly negative",
         "Equal to f(w*)"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Complementary slackness states that lambda * g(w*) = 0. Since g(w*) is nonzero (negative), lambda must be 0, meaning the wall exerts no force."
     },
     {
@@ -219,11 +219,11 @@ Equality constraints produce the softmax distribution itself: maximizing entropy
       "q": "Why does dual feasibility require lambda >= 0 for an inequality constraint g(w) <= 0?",
       "options": [
         "Because negative multipliers cannot be stored in floating point",
-        "Because the constraint wall can only push inward against the objective gradient, not pull outward",
         "Because f(w) is always positive",
-        "Because g(w) is always zero at the solution"
+        "Because g(w) is always zero at the solution",
+        "Because the constraint wall can only push inward against the objective gradient, not pull outward"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "If lambda were negative, the Lagrangian would reward violating the constraint instead of penalizing it. The stationarity balance requires grad f = -lambda grad g, so grad f points into the feasible set while grad g points out."
     },
     {

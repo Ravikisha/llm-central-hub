@@ -1,13 +1,13 @@
 ---
 title: "Scaling laws"
-summary: "Loss often falls as a smooth power law when you add parameters, data or compute. Two measurements are enough to estimate the slope and predict the next point."
+summary: "Loss often falls as a power law with parameters, data or compute, so two runs let you estimate the slope."
 ---
 
 Training a large model costs a lot of money, so teams want to know in advance how much better a bigger model will be. Scaling laws answer that question. They fit a simple curve to many small training runs, then extend the curve to a model that nobody has trained yet.
 
 ## The picture
 
-Drag any amber point up or down and watch the fitted line change. Each point is one training run, plotted with model size on the horizontal axis and loss on the vertical axis. Both axes are logarithmic, so a power law becomes a straight line.
+Drag any point up or down and watch the fitted line change. Each point is one training run, plotted with model size on the horizontal axis and loss on the vertical axis. Both axes are logarithmic, so a power law becomes a straight line.
 
 ```p5
 // @title Loss against parameters on log-log axes
@@ -81,7 +81,8 @@ function sketch(p, size) {
     // points
     for (i2 = 0; i2 < n; i2++) {
       p.noStroke();
-      p.fill(i2 === drag ? 255 : 255, i2 === drag ? 79 : 170, i2 === drag ? 31 : 40);
+      if (i2 === drag) p.fill(255, 79, 31);
+      else p.fill(36, 70, 216);
       p.circle(px(xs[i2]), py(ys[i2]), 14);
     }
     // readout
@@ -129,7 +130,7 @@ Step 3. Use $L_2 / L_1 = (N_2 / N_1)^{-\alpha}$. Take natural logarithms: $\ln 0
 
 Step 4. Predict a 10B run. The loss ratio per 10x is $10^{-0.097} \approx 0.80$, so $L = 2.4 \times 0.8 = 1.92$.
 
-Notice what did not happen. A naive straight-line guess that subtracts 0.6 each time would predict 2.16, and that is the wrong answer for a power law. Multiply, do not subtract.
+Notice what did not happen. A naive straight-line guess in log-size space that subtracts 0.6 at each 10x step would predict 1.80 instead of 1.92, and that is the wrong answer for a power law. Multiply, do not subtract.
 
 ## Measure it
 
@@ -150,7 +151,7 @@ print(f"factor per 10x parameters: {10 ** (-alpha):.3f}")
 
 ## Where this shows up in LLMs
 
-Scaling laws let labs choose model sizes and token budgets before committing to a large run. The same idea was used to argue that data and parameters should grow together, and it is why people fit curves to cheap experiments before buying compute for the big one. The curve only predicts the range it was fitted on, so extrapolating far beyond the data is a guess.
+Scaling laws let labs choose model sizes and token budgets before committing to a large run. Training a huge model on too little data wastes parameters, and training a tiny model on too much data eventually hits a floor. The same power-law fit showed that data and parameters should grow together for a given compute budget, which is why teams run cheap experiments across several sizes and token counts before buying compute for the big one. The curve only predicts the range it was fitted on, so extrapolating far beyond the data is a guess.
 
 ## Check yourself
 
@@ -167,11 +168,11 @@ Scaling laws let labs choose model sizes and token budgets before committing to 
       "q": "A power law says loss is multiplied by a fixed factor each time parameters grow by 10x. Which description matches that?",
       "options": [
         "Loss falls by a fixed amount per parameter added",
-        "Loss falls by a fixed fraction for each 10x increase",
         "Loss rises slowly and then levels off",
-        "Loss stays flat once the model passes 1B parameters"
+        "Loss stays flat once the model passes 1B parameters",
+        "Loss falls by a fixed fraction for each 10x increase"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "A constant multiplicative factor is the defining property of a power law. A fixed subtraction would be a straight line in linear space, which is not what the log-log picture shows."
     },
     {
@@ -188,12 +189,12 @@ Scaling laws let labs choose model sizes and token budgets before committing to 
     {
       "q": "Two scaling-law papers report different constants. What should you conclude?",
       "options": [
-        "One of them is wrong",
         "The constants depend on data, architecture and schedule, so each fit holds for its own setup",
+        "One of them is wrong",
         "Loss does not follow a power law at all",
         "The exponent must be exactly 1 in every study"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Constants are fitted to a specific setup, so different setups give different values. Both fits can be correct for their own conditions, and neither proves that power laws fail."
     }
   ]

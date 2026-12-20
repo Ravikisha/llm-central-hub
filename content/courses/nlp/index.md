@@ -30,5 +30,16 @@ lessons:
   - slug: word2vec-skip-gram
     title: "Word2Vec and skip-gram"
     minutes: 16
-
+  - slug: text-preprocessing-and-stemming
+    title: "Text preprocessing, stemming and lemmatization"
+    minutes: 14
+  - slug: bag-of-words-and-tfidf
+    title: "Bag of words and TF-IDF"
+    minutes: 15
+  - slug: named-entity-recognition
+    title: "Named entity recognition"
+    minutes: 15
+  - slug: sentiment-and-text-classification
+    title: "Sentiment and text classification"
+    minutes: 16
 ---

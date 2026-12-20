@@ -22,7 +22,7 @@ flowchart LR
 
 When an exception occurs, read the **traceback** from the bottom up. The last line names the exception type and message; the frames directly above show the exact line where it triggered and the calls leading there.
 
-For wrong outputs that do not raise an error, shrink the input until you can check the math by hand. Replace a batch of 64 vectors with one pair like `[3, 4]` and `[3, 4]`. Inspect intermediate values with `assert` checks, targeted logging, or a step debugger (calling `breakpoint()` pauses execution so you can examine local variables interactively).
+For wrong outputs that do not raise an error, shrink the input until you can check the math by hand. Replace a batch of 64 vectors with one pair like `[3, 4]` and `[3, 4]`. Fix random seeds before reproducing flaky runs so the exact same failure happens every time. Inspect intermediate values with `assert` checks (especially on array shapes and finite values), targeted logging, or a step debugger (calling `breakpoint()` pauses execution so you can examine local variables interactively).
 
 ## Writing useful tests and comparing floats
 
