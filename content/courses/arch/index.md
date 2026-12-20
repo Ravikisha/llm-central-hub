@@ -39,5 +39,19 @@ lessons:
   - slug: long-context-attention
     title: "Long-context attention"
     minutes: 18
-
+  - slug: multi-token-prediction
+    title: "Multi-token prediction"
+    minutes: 16
+  - slug: hybrid-attention-and-state-space-models
+    title: "Hybrid attention and state space models"
+    minutes: 16
+  - slug: small-language-models
+    title: "Small language models"
+    minutes: 15
+  - slug: linear-and-kernelized-attention
+    title: "Linear and kernelized attention"
+    minutes: 18
+  - slug: differential-attention
+    title: "Differential attention"
+    minutes: 16
 ---

@@ -42,5 +42,19 @@ lessons:
   - slug: reward-models-and-reward-hacking
     title: "Reward models and reward hacking"
     minutes: 16
-
+  - slug: ipo-kto-orpo-and-simpo
+    title: "IPO, KTO, ORPO and SimPO"
+    minutes: 18
+  - slug: grpo-and-rejection-sampling
+    title: "GRPO and rejection sampling"
+    minutes: 18
+  - slug: constitutional-ai-and-self-critique
+    title: "Constitutional AI and self-critique"
+    minutes: 16
+  - slug: fsdp-and-zero-sharding
+    title: "FSDP and ZeRO sharding"
+    minutes: 20
+  - slug: benchmark-contamination-and-calibration
+    title: "Benchmark contamination and calibration"
+    minutes: 16
 ---

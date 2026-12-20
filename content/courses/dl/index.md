@@ -30,5 +30,19 @@ lessons:
   - slug: residual-networks-and-skip-connections
     title: "Residual networks and skip connections"
     minutes: 16
-
+  - slug: generative-adversarial-networks
+    title: "Generative adversarial networks"
+    minutes: 18
+  - slug: graph-neural-networks
+    title: "Graph neural networks"
+    minutes: 18
+  - slug: lstm-and-gru
+    title: "LSTM and GRU"
+    minutes: 18
+  - slug: depthwise-and-dilated-convolutions
+    title: "Depthwise and dilated convolutions"
+    minutes: 16
+  - slug: neural-tangent-kernel-and-double-descent
+    title: "Neural tangent kernel and double descent"
+    minutes: 20
 ---

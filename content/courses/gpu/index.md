@@ -42,5 +42,19 @@ lessons:
   - slug: "custom-attention-kernel-walkthrough"
     title: "Walking through a custom attention kernel"
     minutes: 20
-
+  - slug: tensor-cores-and-wmma
+    title: "Tensor cores and WMMA"
+    minutes: 18
+  - slug: cutlass-and-cute-overview
+    title: "CUTLASS and CuTe overview"
+    minutes: 18
+  - slug: triton-autotuning-and-layouts
+    title: "Triton autotuning and layouts"
+    minutes: 18
+  - slug: persistent-kernels-and-pipelines
+    title: "Persistent kernels and pipelines"
+    minutes: 18
+  - slug: cuda-streams-and-events
+    title: "CUDA streams and events"
+    minutes: 16
 ---

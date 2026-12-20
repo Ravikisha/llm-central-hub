@@ -42,5 +42,49 @@ lessons:
   - slug: norms-projections-and-gram-schmidt
     title: "Norms, projections and Gram-Schmidt"
     minutes: 18
-
+  - slug: lu-cholesky-and-factorisations
+    title: "LU, Cholesky and matrix factorisations"
+    minutes: 18
+  - slug: positive-definite-and-covariance
+    title: "Positive definite matrices and covariance"
+    minutes: 16
+  - slug: tensors-and-einstein-notation
+    title: "Tensors and Einstein notation"
+    minutes: 16
+  - slug: kronecker-products-and-tensor-contractions
+    title: "Kronecker products and tensor contractions"
+    minutes: 18
+  - slug: taylor-series-and-approximations
+    title: "Taylor series and approximations"
+    minutes: 15
+  - slug: concentration-inequalities
+    title: "Concentration inequalities"
+    minutes: 18
+  - slug: moment-generating-functions
+    title: "Moment-generating functions"
+    minutes: 16
+  - slug: monte-carlo-and-importance-sampling
+    title: "Monte Carlo and importance sampling"
+    minutes: 18
+  - slug: markov-chains-and-mcmc
+    title: "Markov chains and MCMC"
+    minutes: 20
+  - slug: optimal-transport-and-wasserstein
+    title: "Optimal transport and Wasserstein distance"
+    minutes: 18
+  - slug: newton-and-quasi-newton
+    title: "Newton's method and quasi-Newton"
+    minutes: 18
+  - slug: lagrange-and-kkt
+    title: "Lagrange multipliers and KKT conditions"
+    minutes: 20
+  - slug: momentum-and-nesterov
+    title: "Momentum and Nesterov acceleration"
+    minutes: 18
+  - slug: adam-and-adamw-derivation
+    title: "Adam and AdamW from first principles"
+    minutes: 20
+  - slug: learning-rate-schedules
+    title: "Learning rate schedules"
+    minutes: 16
 ---

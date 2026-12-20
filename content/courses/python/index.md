@@ -30,5 +30,19 @@ lessons:
   - slug: iterators-generators-and-context
     title: "Iterators, generators and context managers"
     minutes: 16
-
+  - slug: python-memory-and-garbage-collection
+    title: "Memory and garbage collection in Python"
+    minutes: 14
+  - slug: python-async-and-concurrency
+    title: "Async and concurrency in Python"
+    minutes: 16
+  - slug: python-typing-and-packaging
+    title: "Typing and packaging Python code"
+    minutes: 14
+  - slug: debugging-and-testing-python
+    title: "Debugging and testing Python"
+    minutes: 15
+  - slug: sql-for-ml-data
+    title: "SQL basics for ML data with sqlite3"
+    minutes: 16
 ---

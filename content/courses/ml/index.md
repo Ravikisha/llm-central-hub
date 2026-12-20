@@ -30,5 +30,19 @@ lessons:
   - slug: decision-trees-and-ensembles
     title: "Decision trees and ensembles"
     minutes: 18
-
+  - slug: support-vector-machines-and-kernels
+    title: "Support vector machines and kernels"
+    minutes: 18
+  - slug: naive-bayes-classifier
+    title: "Naive Bayes classifier"
+    minutes: 16
+  - slug: gradient-boosting-and-xgboost
+    title: "Gradient boosting and XGBoost"
+    minutes: 18
+  - slug: t-sne-and-umap
+    title: "t-SNE and UMAP"
+    minutes: 18
+  - slug: gaussian-mixtures-and-em
+    title: "Gaussian mixtures and EM"
+    minutes: 20
 ---

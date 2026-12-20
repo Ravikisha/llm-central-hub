@@ -39,5 +39,19 @@ lessons:
   - slug: "tensor-and-pipeline-parallel-inference"
     title: "Tensor and pipeline parallel inference"
     minutes: 18
-
+  - slug: request-scheduling-policies
+    title: "Request scheduling policies"
+    minutes: 16
+  - slug: disaggregated-prefill-and-decode
+    title: "Disaggregated prefill and decode"
+    minutes: 18
+  - slug: moe-expert-parallel-inference
+    title: "MoE expert-parallel inference"
+    minutes: 18
+  - slug: cuda-graph-capture-in-serving
+    title: "CUDA graph capture in serving"
+    minutes: 16
+  - slug: cost-per-token-estimation
+    title: "Cost per token estimation"
+    minutes: 16
 ---
