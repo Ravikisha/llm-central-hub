@@ -63,4 +63,10 @@ lessons:
   - slug: "reproduce-attention-scaling"
     title: "Reproduce attention scaling measurements"
     minutes: 18
+  - slug: mamba-selective-state-spaces
+    title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
+    minutes: 20
+  - slug: direct-preference-optimization
+    title: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
+    minutes: 20
 ---

@@ -54,4 +54,19 @@ lessons:
   - slug: cost-per-token-estimation
     title: "Cost per token estimation"
     minutes: 16
+  - slug: kv-cache-quantization
+    title: "KV cache quantization"
+    minutes: 16
+  - slug: kv-cache-offloading-and-tiers
+    title: "KV cache offloading and tiers"
+    minutes: 16
+  - slug: weight-quantization-gptq-and-awq
+    title: "Weight quantization: GPTQ and AWQ"
+    minutes: 18
+  - slug: constrained-decoding-and-sampling-controls
+    title: "Constrained decoding and sampling controls"
+    minutes: 16
+  - slug: latency-slos-ttft-and-tpot
+    title: "Latency SLOs: TTFT and TPOT"
+    minutes: 16
 ---
