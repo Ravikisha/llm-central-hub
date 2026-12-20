@@ -1,6 +1,6 @@
 ---
 title: "FlashAttention and IO-aware attention"
-summary: "Standard attention writes a huge score matrix to slow GPU memory. FlashAttention computes the same exact result in tiles, rescaling a running softmax, so the matrix never leaves fast memory."
+summary: "FlashAttention computes exact attention in tiles with a running softmax, keeping the score matrix inside fast on-chip memory."
 ---
 
 Attention is exact arithmetic, but on a GPU the bottleneck is often not arithmetic at all. It is moving numbers. For a long prompt, the naive algorithm writes a score matrix that is much larger than the inputs, reads it back, and writes it again. FlashAttention, from the 2022 paper *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness*, reorders the same computation so that most of that traffic never happens.

@@ -30,4 +30,10 @@ lessons:
   - slug: lab-diffusion-noise-schedule
     title: "Lab: diffusion noise schedule"
     minutes: 22
+  - slug: lab-moe-routing
+    title: "Lab: MoE routing"
+    minutes: 20
+  - slug: lab-quantization-error
+    title: "Lab: quantization error"
+    minutes: 20
 ---

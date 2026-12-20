@@ -199,6 +199,10 @@ Notice how `evaluate` does not depend on any specific retrieval algorithm. You c
 2. Add a `compare_retrievers` helper that prints per-query wins and losses between two ranked result dictionaries so you can inspect regressions directly.
 3. Load queries and judgements from a JSONL file and report both macro-averaged Recall@k and a failure list of queries where Hit@k equals zero.
 
+## Where this shows up in LLMs
+
+Before tuning a RAG generator, teams evaluate retrieval separately with ranking metrics such as recall at $k$ and MRR so missing context is not blamed on the language model. Even a small labeled benchmark catches regressions when chunking, embeddings, or hybrid weights change.
+
 ## Check yourself
 
 ```quiz

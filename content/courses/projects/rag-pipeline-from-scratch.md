@@ -167,6 +167,10 @@ Running it prints the prompt for the first question, the answer, the top two sco
 2. Add overlap between neighbouring chunks, so a fact split across two sentences can still be retrieved whole.
 3. Add a question with no good match and make the pipeline answer "not in the sources" when the top score falls below a threshold you choose.
 
+## Where this shows up in LLMs
+
+Production RAG systems chain these same stages: chunking, indexing, top-$k$ retrieval, prompt assembly, and grounded generation. Keeping retrieval scoring separate from answer formatting makes it easier to swap in dense embeddings, hybrid search, or rerankers later.
+
 ## Check yourself
 
 ```quiz

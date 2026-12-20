@@ -1,11 +1,11 @@
 ---
 title: "Quantization and serving"
-summary: "Storing weights in fewer bits shrinks memory and speeds up reading them, at a cost in rounding error. Batching then trades latency for throughput when many users share one machine."
+summary: "Storing weights in fewer bits shrinks memory at the cost of rounding error. Batching then trades latency for throughput."
 ---
 
 The weights of a large model are its biggest memory cost. Quantization stores each weight as a small integer plus a shared scale, so the model fits on smaller hardware and moves through memory faster. Serving then decides how many requests share that hardware at once, and that choice trades speed for one user against total work done for everyone.
 
-Drag the blue point in the picture below. Click to switch between an 8-bit grid and a 4-bit grid, and watch the rounding error change.
+Drag the orange point in the picture below. Click to switch between an 8-bit grid and a 4-bit grid, and watch the rounding error change.
 
 ```p5
 // @title Rounding error when weights are quantized
@@ -162,33 +162,33 @@ Most open-weight models are shared in several quantized versions, and many servi
       "q": "What does the zero point do in an integer quantization scheme?",
       "options": [
         "It sets the number of bits",
-        "It shifts the integer grid so that the value zero is stored exactly",
         "It makes the model train faster",
+        "It shifts the integer grid so that the value zero is stored exactly",
         "It removes the rounding error completely"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "The zero point places zero on the integer grid. Rounding error still exists for other values."
     },
     {
       "q": "A weight of 0.3 is stored with a 4-bit scale of 0.18. Which is the best description of the result?",
       "options": [
-        "It is stored exactly with no error",
         "It is stored as 0.36, with an error of 0.06, which is within the bound of half a step",
+        "It is stored exactly with no error",
         "It is stored as 0.18 with an error of 0.12",
         "It cannot be stored at 4 bits"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "0.3 divided by 0.18 is 1.67, which rounds to 2, giving 0.36. The bound is 0.09, so the error of 0.06 is allowed."
     },
     {
       "q": "Why can a bigger batch raise total tokens per second even though each user gets fewer tokens per second?",
       "options": [
         "The batch makes the weights smaller",
-        "One weight read per step serves many sequences, so total output rises",
         "Users wait less for the first token",
-        "Decoding skips the weights when the batch is large"
+        "Decoding skips the weights when the batch is large",
+        "One weight read per step serves many sequences, so total output rises"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Decoding reads the weights once per step, so sharing that read across sequences raises total output, although each sequence slows down."
     },
     {

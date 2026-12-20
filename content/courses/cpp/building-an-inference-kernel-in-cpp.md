@@ -12,15 +12,8 @@ Click the buttons inside the sketch below to switch between row-major and column
 // @height 340
 // @caption Toggle the loop order and click "Next step" to watch how the flat memory index jumps.
 function sketch(p, size) {
-  var rows = 4;
-  var cols = 4;
-  var rowMajor = true;
-  var step = 0;
-
-  function rectHit(mx, my, r) {
-    return mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h;
-  }
-
+  var rows = 4, cols = 4, rowMajor = true, step = 0;
+  function rectHit(mx, my, r) { return mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h; }
   function buttons() {
     return [
       { x: 24, y: 20, w: 140, h: 32, label: "Row-major (i, j)" },
@@ -28,110 +21,72 @@ function sketch(p, size) {
       { x: 324, y: 20, w: 100, h: 32, label: "Next step" }
     ];
   }
-
   function coordsAt(s) {
-    if (rowMajor) {
-      return { r: Math.floor(s / cols), c: s % cols };
-    }
-    return { r: s % rows, c: Math.floor(s / rows) };
+    return rowMajor ? { r: Math.floor(s / cols), c: s % cols } : { r: s % rows, c: Math.floor(s / rows) };
   }
-
   p.setup = function () {
     p.createCanvas(size.width(), size.height());
     p.textFont("sans-serif");
   };
-
   p.mousePressed = function () {
     var bs = buttons();
     if (rectHit(p.mouseX, p.mouseY, bs[0])) { rowMajor = true; step = 0; }
     else if (rectHit(p.mouseX, p.mouseY, bs[1])) { rowMajor = false; step = 0; }
     else if (rectHit(p.mouseX, p.mouseY, bs[2])) { step = (step + 1) % (rows * cols); }
   };
-
   p.draw = function () {
     p.background(250, 250, 251);
     p.textSize(13);
-    var bs = buttons();
-    for (var b = 0; b < bs.length; b++) {
+    var bs = buttons(), b, r, c, k;
+    for (b = 0; b < bs.length; b++) {
       var active = (b === 0 && rowMajor) || (b === 1 && !rowMajor) || b === 2;
-      var fillCol = b === 2 ? [14, 140, 122] : [36, 70, 216];
-      p.stroke(fillCol[0], fillCol[1], fillCol[2]);
-      p.strokeWeight(1.5);
-      if (active) { p.fill(fillCol[0], fillCol[1], fillCol[2]); }
-      else { p.fill(250, 250, 251); }
+      var fc = b === 2 ? [14, 140, 122] : [36, 70, 216];
+      p.stroke(fc[0], fc[1], fc[2]); p.strokeWeight(1.5);
+      if (active) p.fill(fc[0], fc[1], fc[2]); else p.fill(250, 250, 251);
       p.rect(bs[b].x, bs[b].y, bs[b].w, bs[b].h, 6);
-      p.noStroke();
-      p.fill(active ? 250 : 20, active ? 250 : 24, active ? 251 : 31);
+      p.noStroke(); p.fill(active ? 250 : 20, active ? 250 : 24, active ? 251 : 31);
       p.textAlign(p.CENTER, p.CENTER);
       p.text(bs[b].label, bs[b].x + bs[b].w / 2, bs[b].y + bs[b].h / 2);
     }
-
-    var cur = coordsAt(step);
-    var curFlat = cur.r * cols + cur.c;
+    var cur = coordsAt(step), curFlat = cur.r * cols + cur.c;
     var prevFlat = step > 0 ? coordsAt(step - 1).r * cols + coordsAt(step - 1).c : curFlat;
     var delta = step > 0 ? curFlat - prevFlat : 0;
-
     var gx = 24, gy = 84, cs = 42;
-    p.noStroke();
-    p.fill(110, 118, 129);
-    p.textAlign(p.LEFT, p.CENTER);
+    p.noStroke(); p.fill(110, 118, 129); p.textAlign(p.LEFT, p.CENTER);
     p.text("2D matrix W (4 x 4)", gx, gy - 14);
-
-    for (var r = 0; r < rows; r++) {
-      for (var c = 0; c < cols; c++) {
-        var flat = r * cols + c;
-        var isCur = (r === cur.r && c === cur.c);
-        var x = gx + c * cs;
-        var y = gy + r * cs;
-        p.stroke(20, 24, 31, 30);
-        p.strokeWeight(1);
+    for (r = 0; r < rows; r++) {
+      for (c = 0; c < cols; c++) {
+        var flat = r * cols + c, isCur = (r === cur.r && c === cur.c), x = gx + c * cs, y = gy + r * cs;
+        p.stroke(20, 24, 31, 30); p.strokeWeight(1);
         p.fill(isCur ? 255 : 250, isCur ? 79 : 250, isCur ? 31 : 251);
         p.rect(x, y, cs - 2, cs - 2, 3);
-        p.noStroke();
-        p.fill(isCur ? 250 : 20, isCur ? 250 : 24, isCur ? 251 : 31);
-        p.textAlign(p.CENTER, p.CENTER);
-        p.text(flat, x + (cs - 2) / 2, y + (cs - 2) / 2);
+        p.noStroke(); p.fill(isCur ? 250 : 20, isCur ? 250 : 24, isCur ? 251 : 31);
+        p.textAlign(p.CENTER, p.CENTER); p.text(flat, x + (cs - 2) / 2, y + (cs - 2) / 2);
       }
     }
-
-    var fx = 24;
-    var fy = 278;
-    var fw = (p.width - 48) / 16;
-    p.noStroke();
-    p.fill(110, 118, 129);
-    p.textAlign(p.LEFT, p.CENTER);
+    var fx = 24, fy = 278, fw = (p.width - 48) / 16;
+    p.noStroke(); p.fill(110, 118, 129); p.textAlign(p.LEFT, p.CENTER);
     p.text("Flat memory buffer (row-major, index = i * 4 + j)", fx, fy - 14);
-    for (var k = 0; k < 16; k++) {
-      var sx = fx + k * fw;
-      var hit = (k === curFlat);
-      var prevHit = (step > 0 && k === prevFlat);
-      p.stroke(20, 24, 31, 30);
-      p.strokeWeight(1);
-      if (hit) { p.fill(255, 79, 31); }
-      else if (prevHit) { p.fill(36, 70, 216, 60); }
-      else { p.fill(250, 250, 251); }
+    for (k = 0; k < 16; k++) {
+      var sx = fx + k * fw, hit = (k === curFlat), prevHit = (step > 0 && k === prevFlat);
+      p.stroke(20, 24, 31, 30); p.strokeWeight(1);
+      if (hit) p.fill(255, 79, 31);
+      else if (prevHit) p.fill(36, 70, 216, 60);
+      else p.fill(250, 250, 251);
       p.rect(sx, fy, fw - 2, 30, 2);
       if (fw >= 22) {
-        p.noStroke();
-        p.fill(hit ? 250 : 20, hit ? 250 : 24, hit ? 251 : 31);
-        p.textAlign(p.CENTER, p.CENTER);
-        p.text(k, sx + (fw - 2) / 2, fy + 15);
+        p.noStroke(); p.fill(hit ? 250 : 20, hit ? 250 : 24, hit ? 251 : 31);
+        p.textAlign(p.CENTER, p.CENTER); p.text(k, sx + (fw - 2) / 2, fy + 15);
       }
     }
-
     var ix = 220;
-    p.noStroke();
-    p.fill(20, 24, 31);
-    p.textAlign(p.LEFT, p.CENTER);
+    p.noStroke(); p.fill(20, 24, 31); p.textAlign(p.LEFT, p.CENTER);
     p.text("Step " + step + ": (i=" + cur.r + ", j=" + cur.c + ")", ix, 108);
-    p.fill(36, 70, 216);
-    p.text("Flat index: " + curFlat, ix, 134);
+    p.fill(36, 70, 216); p.text("Flat index: " + curFlat, ix, 134);
     p.fill(step > 0 && Math.abs(delta) > 1 ? 255 : 14, step > 0 && Math.abs(delta) > 1 ? 79 : 140, step > 0 && Math.abs(delta) > 1 ? 31 : 122);
-    var jumpLabel = step === 0 ? "Jump from previous: start" : "Jump from previous: " + (delta >= 0 ? "+" : "") + delta + " floats (" + (delta * 4) + " B)";
-    p.text(jumpLabel, ix, 160);
+    p.text(step === 0 ? "Jump from previous: start" : "Jump from previous: " + (delta >= 0 ? "+" : "") + delta + " floats (" + (delta * 4) + " B)", ix, 160);
     p.fill(110, 118, 129);
-    var note = rowMajor ? "Sequential stride-1 reads keep cache lines warm." : "Large jumps skip over unread cache bytes.";
-    p.text(note, ix, 186);
+    p.text(rowMajor ? "Sequential stride-1 reads keep cache lines warm." : "Large jumps skip over unread cache bytes.", ix, 186);
   };
 }
 ```

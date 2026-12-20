@@ -182,6 +182,10 @@ Notice how the final variance at step 30 nearly reaches 1.0 while the signal mea
 2. Add a deterministic DDIM sampler that sets step noise to zero and compare how many reverse steps it needs against DDPM to match the two modes.
 3. Replace the closed-form denoiser with a tiny two-layer numpy MLP trained on random $(x_t, t, \epsilon)$ triples to see how closely a learned score matches the Bayes-optimal curve.
 
+## Where this shows up in LLMs
+
+Diffusion models follow this same forward-noising and iterative-denoising loop to generate images, audio, and video paired with language models in multimodal systems. Discrete diffusion variants also apply iterative unmasking directly to text tokens as an alternative to autoregressive decoding.
+
 ## Check yourself
 
 ```quiz

@@ -64,7 +64,7 @@ function sketch(p, size) {
         var fh = (freeGB / nodeCap) * (B - T);
         p.noStroke();
         p.fill(255, 79, 31);
-        p.textSize(12);
+        p.textSize(13);
         p.textAlign(p.CENTER, p.CENTER);
         if (fh > 18) { p.text(freeGB + " GB free", x + barW / 2, T + fh / 2); }
       }

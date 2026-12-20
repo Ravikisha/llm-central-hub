@@ -1,6 +1,6 @@
 ---
 title: "Research direction: memory-efficient attention"
-summary: "Standard attention spends more time moving its score matrix through GPU memory than multiplying it. Tiling, online softmax and low-memory designs attack that bottleneck."
+summary: "Tiling, online softmax and low-memory designs attack the memory-movement bottleneck of standard attention."
 ---
 
 Self-attention multiplies queries and keys into an $n \times n$ score matrix, applies softmax, and multiplies by values. On modern GPUs, the arithmetic finishes fast, yet reading and writing that giant intermediate matrix between slow high-bandwidth memory (HBM) and fast on-chip SRAM dominates runtime. **Memory-efficient attention** redesigns both the algorithm and the architecture to shrink that memory traffic.

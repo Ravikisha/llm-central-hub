@@ -81,7 +81,7 @@ function sketch(p, size) {
 
 ## The idea
 
-Diffusion has two halves. The forward process is fixed and needs no learning. It takes a clean image and adds a little Gaussian noise at each of $T$ steps. How much noise each step adds is set by a variance schedule, a list of small numbers $\beta_1, \dots, \beta_T$, each between 0 and 1. The 2020 paper *Denoising Diffusion Probabilistic Models* used a schedule that rises linearly from 0.0001 to 0.02 over 1000 steps. In the sketch above, that is the schedule behind the slider.
+Diffusion has two halves. The forward process is fixed and needs no learning. It takes a clean image and adds a little Gaussian noise at each of $T$ steps. How much noise each step adds is set by a variance schedule, a list of small numbers $\beta_1, \dots, \beta_T$, each between 0 and 1. The 2020 paper *Denoising Diffusion Probabilistic Models* (Ho, Jain, and Abbeel) used a schedule that rises linearly from 0.0001 to 0.02 over 1000 steps. In the sketch above, that is the schedule behind the slider.
 
 The reverse process is learned. A neural network receives a noisy image and the step number $t$, and it tries to predict the noise that was added. Subtracting a scaled version of that prediction leaves a slightly cleaner image. Repeat this from pure noise at step $T$ down to step 0 and you have a sample.
 
@@ -160,6 +160,8 @@ Running the script prints `t = 2 alpha_bar = 0.72`, then `x_2 = 1.1131`. Its fir
 ## Where this shows up in LLMs
 
 Most image generators in use today are diffusion models, often latent diffusion models. Multimodal systems pair a language model with an image generator of this kind, so a text prompt steers the denoising. Research on diffusion applied to text tokens also exists, and it uses the same noise-and-predict recipe on discrete sequences.
+
+## Check yourself
 
 ```quiz
 {

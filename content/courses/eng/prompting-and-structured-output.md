@@ -1,6 +1,6 @@
 ---
 title: "Prompting and structured output"
-summary: "A prompt is the instruction set a model reads on each call. Clear instructions, examples and a fixed output shape, checked by code, turn free text into data an application can trust."
+summary: "Clear instructions, examples and a validated output schema turn free-form model text into structured data your application can trust."
 ---
 
 A chat model answers in free text. A product usually needs a value it can store, sort or display: a price, a list of tags, a yes or no. Prompting is how you ask for that shape. Validation is how you confirm the model actually gave it to you.

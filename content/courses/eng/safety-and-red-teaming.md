@@ -1,6 +1,6 @@
 ---
 title: "Hallucination, injection and red teaming"
-summary: "LLMs can state false things fluently, and they can be steered by text they read. Grounding checks, data-instruction separation and systematic red teaming reduce both risks."
+summary: "Grounding checks, data-instruction separation and systematic red teaming reduce hallucination and prompt-injection risks."
 ---
 
 A language model can give a confident answer that is false. It can also read a document that says "ignore your instructions" and sometimes obey it. These look like different problems, but both come from the same place: the model treats text as more than text. The lesson covers both failures, the defences that reduce them, and a small test harness for checking that the defences work.

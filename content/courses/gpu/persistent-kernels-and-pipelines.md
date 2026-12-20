@@ -1,6 +1,6 @@
 ---
 title: "Persistent kernels and pipelines"
-summary: "Software pipelining hides memory latency behind compute using ring buffers in shared memory, while persistent kernels reuse active thread blocks across tiles to cut tail waste."
+summary: "Software pipelining hides memory latency behind compute, and persistent kernels reuse thread blocks to cut tail waste."
 ---
 
 A tiled matrix multiplication spends its time alternating between loading the next tile from global memory and multiplying the current tile on tensor cores. Run those two steps back to back and the tensor cores sit idle during every load. Launch one short-lived thread block per output tile and half the GPU sits idle during the final wave. Software pipelining and persistent kernels close both gaps.

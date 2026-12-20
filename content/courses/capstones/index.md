@@ -21,4 +21,10 @@ lessons:
   - slug: "capstone-multimodal-search"
     title: "Capstone: multimodal search"
     minutes: 60
+  - slug: capstone-inference-engine
+    title: "Capstone: inference engine"
+    minutes: 25
+  - slug: capstone-model-router
+    title: "Capstone: model router"
+    minutes: 25
 ---

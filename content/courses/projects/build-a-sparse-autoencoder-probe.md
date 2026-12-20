@@ -198,6 +198,10 @@ Notice how the worked example prints exact numbers that match the table, while t
 2. Compute the maximum cosine similarity between each true synthetic feature row and every learned decoder row to measure how cleanly the SAE recovered the six underlying directions.
 3. Sweep $\lambda$ across several values from 0.01 to 0.3 and print a table comparing final reconstruction error against active fraction to expose the sparsity trade-off.
 
+## Where this shows up in LLMs
+
+Mechanistic interpretability teams train much larger sparse autoencoders on residual-stream and MLP activations to disentangle polysemantic neurons into readable features. Tracking reconstruction loss alongside sparsity mirrors the same trade-off you balance in this tiny probe.
+
 ## Check yourself
 
 ```quiz

@@ -214,22 +214,22 @@ Production inference engines implement iteration-level scheduling, chunked prefi
       "q": "In the worked example, why did chunked prefill cut A and B's max inter-token gap from 46.15 ms to 20.80 ms?",
       "options": [
         "It skipped half of C's prompt tokens",
-        "It capped each step at 256 tokens so A and B kept emitting during C's prefill",
         "It reduced the model's weight size",
-        "It doubled the number of GPUs"
+        "It doubled the number of GPUs",
+        "It capped each step at 256 tokens so A and B kept emitting during C's prefill"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "All 600 prompt tokens are still processed, but splitting them across steps lets active decode requests emit a token every step within a bounded duration."
     },
     {
       "q": "What trade-off does chunked prefill introduce for the arriving request C in the worked example?",
       "options": [
         "Lower accuracy on the answer",
-        "Higher time to first token (62.45 ms instead of 46.15 ms)",
         "Higher total compute time across all five steps",
+        "Higher time to first token (62.45 ms instead of 46.15 ms)",
         "Zero memory usage for the prompt"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Because C's prefill is stretched across three steps instead of finishing in step 1, C emits its first decode token later. Total time across all steps stays 70.50 ms."
     },
     {

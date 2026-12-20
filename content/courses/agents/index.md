@@ -39,5 +39,13 @@ lessons:
   - slug: computer-use-agents
     title: "Computer-use agents"
     minutes: 16
-
+  - slug: agent-observability-and-tracing
+    title: "Agent observability and tracing"
+    minutes: 14
+  - slug: tool-orchestration-and-parallel-calls
+    title: "Tool orchestration and parallel calls"
+    minutes: 14
+  - slug: human-in-the-loop-approvals
+    title: "Human-in-the-loop approvals"
+    minutes: 14
 ---

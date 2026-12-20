@@ -1,6 +1,6 @@
 ---
 title: "Parallelism for training"
-summary: "Large models are trained by splitting work across devices. Data, tensor and pipeline parallelism split it in different ways, and sharding cuts the memory each device needs."
+summary: "Data, tensor and pipeline parallelism split training across devices, while sharding reduces the memory each device holds."
 ---
 
 A large model often does not fit in the memory of one accelerator, and one device would take far too long to finish a training run. Parallelism solves both problems by spreading the work across many devices. There are several ways to split the job, and each one trades memory for communication between devices.

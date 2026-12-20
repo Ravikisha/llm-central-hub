@@ -18,126 +18,64 @@ Drag the slider at the bottom of the sketch to change the assumed key dimension 
 // @height 360
 // @caption Drag the slider to vary d_k from 1 to 16 and watch the attention weights flatten.
 function sketch(p, size) {
-  var dk = 4;
-  var dragging = false;
+  var dk = 4, dragging = false;
   var tokens = ["The", "dog", "chased", "it"];
   var raw = [0.0, 2.0, 1.0, 0.0];
-
   p.setup = function () {
     p.createCanvas(size.width(), size.height());
     p.textFont("sans-serif");
   };
-
   function softmax(arr) {
-    var m = -1e9;
-    var i;
-    for (i = 0; i < arr.length; i++) {
-      if (arr[i] > m) m = arr[i];
-    }
-    var exps = [];
-    var sum = 0;
-    for (i = 0; i < arr.length; i++) {
-      var e = Math.exp(arr[i] - m);
-      exps.push(e);
-      sum += e;
-    }
-    var out = [];
-    for (i = 0; i < exps.length; i++) {
-      out.push(exps[i] / sum);
-    }
+    var m = -1e9, i, exps = [], sum = 0, out = [];
+    for (i = 0; i < arr.length; i++) if (arr[i] > m) m = arr[i];
+    for (i = 0; i < arr.length; i++) { var e = Math.exp(arr[i] - m); exps.push(e); sum += e; }
+    for (i = 0; i < exps.length; i++) out.push(exps[i] / sum);
     return out;
   }
-
   function updateSlider() {
     var L = 56, R = p.width - 40;
-    var ratio = p.constrain((p.mouseX - L) / (R - L), 0, 1);
-    dk = 1 + ratio * 15;
+    dk = 1 + p.constrain((p.mouseX - L) / (R - L), 0, 1) * 15;
   }
-
   p.mousePressed = function () {
-    if (p.mouseY > p.height - 70 && p.mouseY < p.height - 10) {
-      dragging = true;
-      updateSlider();
-    }
+    if (p.mouseY > p.height - 70 && p.mouseY < p.height - 10) { dragging = true; updateSlider(); }
   };
-
-  p.mouseDragged = function () {
-    if (dragging) updateSlider();
-  };
-
-  p.mouseReleased = function () {
-    dragging = false;
-  };
-
+  p.mouseDragged = function () { if (dragging) updateSlider(); };
+  p.mouseReleased = function () { dragging = false; };
   p.draw = function () {
     p.background(250, 250, 251);
-    var denom = Math.sqrt(dk);
-    var scaled = [];
-    var i;
+    var denom = Math.sqrt(dk), scaled = [], i, entropy = 0;
     for (i = 0; i < raw.length; i++) scaled.push(raw[i] / denom);
     var w = softmax(scaled);
-
-    var entropy = 0;
-    for (i = 0; i < w.length; i++) {
-      if (w[i] > 1e-12) entropy -= w[i] * Math.log(w[i]);
-    }
-
+    for (i = 0; i < w.length; i++) if (w[i] > 1e-12) entropy -= w[i] * Math.log(w[i]);
     var L = 56, R = p.width - 40;
-    p.noStroke();
-    p.fill(20, 24, 31);
-    p.textAlign(p.LEFT, p.TOP);
-    p.textSize(13);
+    p.noStroke(); p.fill(20, 24, 31); p.textAlign(p.LEFT, p.TOP); p.textSize(13);
     p.text("d_k = " + dk.toFixed(1) + "   sqrt(d_k) = " + denom.toFixed(2) + "   Entropy = " + entropy.toFixed(3) + " nats", L, 16);
-
-    var cellW = (R - L) / tokens.length;
-    var barBase = p.height - 102;
-    var maxH = p.height - 210;
-    var queryX = L + cellW * 3 + cellW / 2;
-    var arcY = 82;
-
+    var cellW = (R - L) / tokens.length, barBase = p.height - 102, maxH = p.height - 210;
+    var queryX = L + cellW * 3 + cellW / 2, arcY = 82;
     for (i = 0; i < tokens.length; i++) {
       var cx = L + cellW * i + cellW / 2;
       if (i < 3) {
         p.noFill();
         p.stroke(36, 70, 216, Math.round(35 + w[i] * 220));
         p.strokeWeight(1 + w[i] * 7);
-        var midX = (cx + queryX) / 2;
-        var arch = 24 + (3 - i) * 14;
+        var midX = (cx + queryX) / 2, arch = 24 + (3 - i) * 14;
         p.bezier(queryX, arcY, midX, arcY - arch, midX, arcY - arch, cx, arcY);
       }
-
       p.noStroke();
       var bh = w[i] * maxH;
       p.fill(i === 1 ? p.color(255, 79, 31) : p.color(36, 70, 216));
       p.rect(cx - cellW * 0.28, barBase - bh, cellW * 0.56, bh, 3);
-
-      p.fill(20, 24, 31);
-      p.textAlign(p.CENTER, p.BOTTOM);
-      p.textSize(13);
+      p.fill(20, 24, 31); p.textAlign(p.CENTER, p.BOTTOM); p.textSize(13);
       p.text(w[i].toFixed(3), cx, barBase - bh - 6);
-      p.textAlign(p.CENTER, p.TOP);
-      p.text(tokens[i], cx, barBase + 8);
+      p.textAlign(p.CENTER, p.TOP); p.text(tokens[i], cx, barBase + 8);
     }
-
-    p.stroke(20, 24, 31);
-    p.strokeWeight(1);
-    p.line(L, barBase, R, barBase);
-
-    var sy = p.height - 42;
-    var sx = L + ((dk - 1) / 15) * (R - L);
-    p.stroke(20, 24, 31, 30);
-    p.strokeWeight(4);
-    p.line(L, sy, R, sy);
-    p.stroke(14, 140, 122);
-    p.line(L, sy, sx, sy);
-    p.noStroke();
-    p.fill(255, 79, 31);
-    p.circle(sx, sy, 16);
-    p.fill(110, 118, 129);
-    p.textAlign(p.LEFT, p.TOP);
-    p.text("d_k = 1 (sharp)", L, sy + 14);
-    p.textAlign(p.RIGHT, p.TOP);
-    p.text("d_k = 16 (flat)", R, sy + 14);
+    p.stroke(20, 24, 31); p.strokeWeight(1); p.line(L, barBase, R, barBase);
+    var sy = p.height - 42, sx = L + ((dk - 1) / 15) * (R - L);
+    p.stroke(20, 24, 31, 30); p.strokeWeight(4); p.line(L, sy, R, sy);
+    p.stroke(14, 140, 122); p.line(L, sy, sx, sy);
+    p.noStroke(); p.fill(255, 79, 31); p.circle(sx, sy, 16);
+    p.fill(110, 118, 129); p.textAlign(p.LEFT, p.TOP); p.text("d_k = 1 (sharp)", L, sy + 14);
+    p.textAlign(p.RIGHT, p.TOP); p.text("d_k = 16 (flat)", R, sy + 14);
   };
 }
 ```

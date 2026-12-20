@@ -1,6 +1,6 @@
 ---
 title: "Vector search and approximate nearest neighbours"
-summary: "Exact vector search compares a query with every stored vector. Approximate methods such as IVF and HNSW search a small part of the index and trade a little recall for speed."
+summary: "Approximate vector search methods such as IVF and HNSW inspect a fraction of stored vectors, trading a little recall for speed."
 ---
 
 A retrieval system may hold millions of chunk vectors, and each user question must find the closest ones in milliseconds. Comparing the query with every stored vector is simple and correct, but it gets slow as the collection grows. Approximate nearest-neighbour (ANN) search keeps most of the answers and skips most of the comparisons.

@@ -42,5 +42,10 @@ lessons:
   - slug: "peer-review-and-rebuttals"
     title: "Peer review and rebuttals"
     minutes: 16
-
+  - slug: research-ethics-and-open-source
+    title: "Research ethics and open-source release"
+    minutes: 16
+  - slug: statistical-testing-for-ml-papers
+    title: "Statistical testing for ML papers"
+    minutes: 18
 ---

@@ -216,6 +216,10 @@ For a $1024 \times 1024$ matrix, training rank 8 updates only 16,384 weights ins
 2. Add a small weight-decay penalty to `A` and `B` inside `lora_loss_and_grads` and compare generalisation on a held-out test split with noisy targets.
 3. Implement `swap_adapter` to keep one frozen base layer $W_0$ and serve predictions for two separate regression tasks by passing different `(A, B)` pairs.
 
+## Where this shows up in LLMs
+
+Low-rank adapters let teams fine-tune large pretrained models for many downstream tasks while keeping one frozen base copy in memory and storing only small adapter weights per task. Merging the low-rank update back into the base matrix removes extra latency during inference.
+
 ## Check yourself
 
 ```quiz

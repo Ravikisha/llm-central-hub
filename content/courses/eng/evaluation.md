@@ -1,6 +1,6 @@
 ---
 title: "Evaluating an LLM system"
-summary: "A demo that works on two examples is not a measurement. Golden sets, rubrics, judge models and regression tests turn quality into numbers you can compare before you ship."
+summary: "Golden sets, rubrics, judge models and regression tests turn LLM quality into comparable numbers before you ship."
 ---
 
 You change a prompt. The answers look better on the two examples you tried, so you ship it. A week later, a case that used to work is failing, and nobody knows when it broke. Evaluation means measuring quality on a fixed set of cases, the same way every time, so that a change either helps the numbers or it does not.
@@ -109,12 +109,12 @@ Model developers run large evaluation suites before releasing a model, and appli
     {
       "q": "Why keep the golden set fixed between runs?",
       "options": [
-        "Fixed sets are always larger",
         "So that scores from different runs measure the same thing and can be compared",
+        "Fixed sets are always larger",
         "Models cannot read new cases",
         "It removes the need for a rubric"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "A score only means something if the inputs stayed the same. A changed set makes old and new numbers incomparable."
     },
     {
@@ -132,11 +132,11 @@ Model developers run large evaluation suites before releasing a model, and appli
       "q": "Candidate B passes 52 of 60 and candidate A passes 46 of 60. Can you conclude that B is better?",
       "options": [
         "Yes, 52 is greater than 46",
-        "No, the intervals overlap, so these 60 cases cannot separate the two",
         "Yes, because the pass rates differ by 20 percent",
-        "No, because pass rates cannot be compared at all"
+        "No, because pass rates cannot be compared at all",
+        "No, the intervals overlap, so these 60 cases cannot separate the two"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Overlapping 95 percent intervals mean this test set does not yet show a clear difference. More cases or a paired comparison would help."
     },
     {

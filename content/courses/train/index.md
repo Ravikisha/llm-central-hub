@@ -57,4 +57,13 @@ lessons:
   - slug: benchmark-contamination-and-calibration
     title: "Benchmark contamination and calibration"
     minutes: 16
+  - slug: chat-templates-and-sft-data
+    title: "Chat templates and SFT data"
+    minutes: 15
+  - slug: dataset-packing-and-sequence-construction
+    title: "Dataset packing and sequence construction"
+    minutes: 16
+  - slug: training-failures-and-reproducibility
+    title: "Training failures and reproducibility"
+    minutes: 16
 ---

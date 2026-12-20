@@ -1,6 +1,6 @@
 ---
 title: "Quantization formats"
-summary: "Quantization stores each weight as a small integer plus a shared scale. The grid spacing sets the rounding error, and the number of bits sets the grid."
+summary: "Quantization stores each weight as a small integer plus a shared scale, trading bits for rounding error."
 ---
 
 Decoding reads every weight once per token, so the number of bytes per weight largely sets how fast a model can run. A 16-bit weight takes twice the memory of an 8-bit one and four times that of a 4-bit one. Quantization stores each weight as a small integer and keeps a few shared numbers that turn the integers back into approximate weights. The price is rounding error, and the design question is how much error a format adds.

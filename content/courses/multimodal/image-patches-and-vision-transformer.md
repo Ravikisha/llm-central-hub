@@ -67,7 +67,7 @@ function sketch(p, size) {
 
 ## The idea
 
-A grayscale image is a grid of height H and width W, with one number per pixel. The vision transformer, introduced in *An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale* (2020), divides this grid into non-overlapping squares of side P. Non-overlapping means every pixel belongs to exactly one patch. If H and W are both divisible by P, the image gives $N = (H/P)(W/P)$ patches. A 224 by 224 image cut into 16 by 16 patches gives 14 by 14, or 196, patches.
+A grayscale image is a grid of height H and width W, with one number per pixel. The vision transformer, introduced by Dosovitskiy et al., *An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale* (2020), divides this grid into non-overlapping squares of side P. Non-overlapping means every pixel belongs to exactly one patch. If H and W are both divisible by P, the image gives $N = (H/P)(W/P)$ patches. A 224 by 224 image cut into 16 by 16 patches gives 14 by 14, or 196, patches.
 
 Each patch is then flattened. Reading its P by P pixels row by row gives a vector of length $P^2$. Flattening turns the square into a list, but the pixels keep a fixed order inside the vector. The position embedding, added later, keeps track of where each patch sits in the picture.
 
@@ -167,6 +167,8 @@ The script prints `patches shape: (4, 4)`, then the four flattened rows, then `p
 ## Where this shows up in LLMs
 
 Multimodal language models use this idea to let text and images share one sequence. A vision encoder turns the image into a list of tokens, and those tokens are placed alongside the text tokens, so the same attention layers can relate a word to a region of the picture. The patch is the image version of a word piece.
+
+## Check yourself
 
 ```quiz
 {

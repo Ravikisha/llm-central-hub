@@ -139,7 +139,9 @@ A realistic small version of this paper needs four pieces, and each can be check
 
 The labellers and prompts were a narrow group, so the preferences reflect their judgement, not everyone's. The reward model is a proxy, and an optimiser can exploit a proxy. The KL penalty limits this but does not remove it. The paper also reports that tuning can cost some performance on standard NLP benchmarks, and it tried mixing pretraining updates back into the RL stage to reduce that cost. The tuned model still makes factual mistakes, and it can follow harmful instructions.
 
-What came after built on the same idea. Direct preference optimisation (DPO) drops the separate reward model and the RL loop, and trains the policy directly on preference pairs. Other methods use AI feedback in place of some human labels. Most chat models you use today go through a pipeline of this kind, or a close variant.
+### Where this shows up in LLMs
+
+Most modern chat models go through a pipeline of this kind or a close variant. Direct preference optimisation (DPO) drops the separate reward model and RL loop to train directly on preference pairs, while other methods substitute AI feedback for some human labels.
 
 ## Check yourself
 

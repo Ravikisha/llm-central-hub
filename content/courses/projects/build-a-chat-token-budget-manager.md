@@ -240,6 +240,10 @@ Notice the invariant inside `fit_to_budget` itself. Checking `total_tokens(packe
 2. Add support for pinned messages (for example, tool definitions or user-selected facts) that stay protected alongside the system prompt during eviction.
 3. Replace `summarise_turns` with a rolling summary that preserves the previous summary message when new turns age out instead of recomputing from raw dropped turns.
 
+## Where this shows up in LLMs
+
+Chat applications and agent backends enforce strict token budgets before every model call so system prompts, tool outputs, and recent turns fit inside the context window without silent truncation. Counting tokens accurately and trimming lower-priority history also controls latency and per-request serving cost.
+
 ## Check yourself
 
 ```quiz

@@ -128,6 +128,10 @@ Running it prints the shapes for steps 1 to 3, the token sequence, the two score
 2. Replace greedy argmax with sampling at a fixed temperature, seeded so the two paths still match.
 3. Count the key and value projections as well as the scores, and show how the recompute path's cost grows with the prompt length.
 
+## Where this shows up in LLMs
+
+Every autoregressive LLM serving engine stores past keys and values per layer in a KV cache so each new token only projects itself and attends over the cached history. That turns decoding work per step from repeating the full prompt into appending one slice, making GPU memory the primary limit on batch size and context length.
+
 ## Check yourself
 
 ```quiz

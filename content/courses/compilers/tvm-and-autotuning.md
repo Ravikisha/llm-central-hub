@@ -13,29 +13,18 @@ Click any tile cell $(T_M, T_N)$ in the grid below, and click a $T_K$ button at 
 // @caption Click a (TM, TN) cell and a TK button to compare legality and cost.
 function sketch(p, size) {
   var choices = [16, 32, 64, 128];
-  var selM = 2; // 64
-  var selN = 2; // 64
-  var selK = 2; // 64
-  var N = 1024;
-  var ELEM = 4;
-  var LIMIT = 48 * 1024;
-
+  var selM = 2, selN = 2, selK = 2, N = 1024, ELEM = 4, LIMIT = 48 * 1024;
   function smem(tm, tn, tk) { return (tm * tk + tk * tn) * ELEM; }
   function cost(tm, tn, tk) {
-    var aLoads = (N * N * N) / tn;
-    var bLoads = (N * N * N) / tm;
-    var mem = (aLoads + bLoads + N * N) * ELEM / 1e9;
+    var mem = ((N * N * N) / tn + (N * N * N) / tm + N * N) * ELEM / 1e9;
     var outTiles = (N / tm) * (N / tn);
     var par = outTiles >= 256 ? 1.0 : 256.0 / outTiles;
-    var loopPen = 1.0 + (8.0 / tk) * 0.25;
-    return mem * par * loopPen;
+    return mem * par * (1.0 + (8.0 / tk) * 0.25);
   }
-
   p.setup = function () {
     p.createCanvas(size.width(), size.height());
     p.textFont("sans-serif");
   };
-
   p.mousePressed = function () {
     var gx = 78, gy = 54, cw = Math.min(110, (p.width - 280) / 4), ch = 48;
     if (p.mouseX >= gx && p.mouseX <= gx + cw * 4 && p.mouseY >= gy && p.mouseY <= gy + ch * 4) {
@@ -45,67 +34,36 @@ function sketch(p, size) {
     var bx = gx, by = gy + ch * 4 + 44, bw = 64, bh = 30;
     for (var i = 0; i < choices.length; i++) {
       var x0 = bx + i * (bw + 10);
-      if (p.mouseX >= x0 && p.mouseX <= x0 + bw && p.mouseY >= by && p.mouseY <= by + bh) {
-        selK = i;
-      }
+      if (p.mouseX >= x0 && p.mouseX <= x0 + bw && p.mouseY >= by && p.mouseY <= by + bh) selK = i;
     }
   };
-
   p.draw = function () {
     p.background(250, 250, 251);
-    var gx = 78, gy = 54;
-    var cw = Math.min(110, (p.width - 280) / 4);
-    var ch = 48;
-    var tk = choices[selK];
-
-    p.noStroke();
-    p.fill(20, 24, 31);
-    p.textSize(13);
-    p.textAlign(p.LEFT, p.TOP);
+    var gx = 78, gy = 54, cw = Math.min(110, (p.width - 280) / 4), ch = 48, tk = choices[selK], i, j;
+    p.noStroke(); p.fill(20, 24, 31); p.textSize(13); p.textAlign(p.LEFT, p.TOP);
     p.text("Select tile (TM, TN) with TK = " + tk + " (48 KiB limit)", gx, 16);
-
-    p.fill(110, 118, 129);
-    p.textAlign(p.CENTER, p.BOTTOM);
-    for (var j = 0; j < 4; j++) {
-      p.text("TN " + choices[j], gx + j * cw + cw / 2, gy - 6);
-    }
+    p.fill(110, 118, 129); p.textAlign(p.CENTER, p.BOTTOM);
+    for (j = 0; j < 4; j++) p.text("TN " + choices[j], gx + j * cw + cw / 2, gy - 6);
     p.textAlign(p.RIGHT, p.CENTER);
-    for (var i = 0; i < 4; i++) {
-      p.text("TM " + choices[i], gx - 10, gy + i * ch + ch / 2);
-    }
-
+    for (i = 0; i < 4; i++) p.text("TM " + choices[i], gx - 10, gy + i * ch + ch / 2);
     for (i = 0; i < 4; i++) {
       for (j = 0; j < 4; j++) {
-        var tm = choices[i], tn = choices[j];
-        var s = smem(tm, tn, tk);
-        var legal = s <= LIMIT;
-        var c = cost(tm, tn, tk);
+        var tm = choices[i], tn = choices[j], legal = smem(tm, tn, tk) <= LIMIT, c = cost(tm, tn, tk);
         var x = gx + j * cw, y = gy + i * ch;
-        p.stroke(20, 24, 31, 30);
-        p.strokeWeight(1);
-        if (!legal) {
-          p.fill(20, 24, 31, 30);
-        } else if (i === selM && j === selN) {
-          p.fill(255, 79, 31);
-        } else if (c <= 0.16) {
-          p.fill(14, 140, 122);
-        } else {
-          p.fill(36, 70, 216);
-        }
+        p.stroke(20, 24, 31, 30); p.strokeWeight(1);
+        if (!legal) p.fill(20, 24, 31, 30);
+        else if (i === selM && j === selN) p.fill(255, 79, 31);
+        else if (c <= 0.16) p.fill(14, 140, 122);
+        else p.fill(36, 70, 216);
         p.rect(x + 2, y + 2, cw - 4, ch - 4, 4);
-
         p.noStroke();
         p.fill(legal ? 250 : 110, legal ? 250 : 118, legal ? 251 : 129);
         p.textAlign(p.CENTER, p.CENTER);
         p.text(legal ? c.toFixed(3) : "pruned", x + cw / 2, y + ch / 2);
       }
     }
-
-    // TK buttons
     var by = gy + ch * 4 + 44, bw = 64, bh = 30;
-    p.fill(110, 118, 129);
-    p.textAlign(p.LEFT, p.BOTTOM);
-    p.text("Inner tile TK:", gx, by - 6);
+    p.fill(110, 118, 129); p.textAlign(p.LEFT, p.BOTTOM); p.text("Inner tile TK:", gx, by - 6);
     for (i = 0; i < 4; i++) {
       var x0 = gx + i * (bw + 10);
       p.stroke(20, 24, 31, 30);
@@ -113,19 +71,12 @@ function sketch(p, size) {
       p.rect(x0, by, bw, bh, 4);
       p.noStroke();
       p.fill(i === selK ? 250 : 20, i === selK ? 250 : 24, i === selK ? 251 : 31);
-      p.textAlign(p.CENTER, p.CENTER);
-      p.text("" + choices[i], x0 + bw / 2, by + bh / 2);
+      p.textAlign(p.CENTER, p.CENTER); p.text("" + choices[i], x0 + bw / 2, by + bh / 2);
     }
-
-    // Readout panel on the right
-    var px = gx + cw * 4 + 26, py = gy + 4;
-    var stm = choices[selM], stn = choices[selN];
-    var sbytes = smem(stm, stn, tk);
-    var slegal = sbytes <= LIMIT;
-    var scost = cost(stm, stn, tk);
+    var px = gx + cw * 4 + 26, py = gy + 4, stm = choices[selM], stn = choices[selN];
+    var sbytes = smem(stm, stn, tk), slegal = sbytes <= LIMIT, scost = cost(stm, stn, tk);
     var outTiles = (N / stm) * (N / stn);
-    p.fill(20, 24, 31);
-    p.textAlign(p.LEFT, p.TOP);
+    p.fill(20, 24, 31); p.textAlign(p.LEFT, p.TOP);
     p.text("Selected: (" + stm + ", " + stn + ", " + tk + ")", px, py);
     p.fill(110, 118, 129);
     p.text("Shared mem: " + sbytes + " B", px, py + 24);

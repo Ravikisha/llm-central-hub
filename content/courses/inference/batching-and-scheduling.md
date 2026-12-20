@@ -1,6 +1,6 @@
 ---
 title: "Batching and scheduling"
-summary: "Decoding reads the weights once per step, so serving many requests together multiplies throughput. Scheduling decides when each request joins, and the KV cache sets the limit."
+summary: "Serving requests together reuses each weight read across the batch, multiplying decode throughput until cache memory sets the limit."
 ---
 
 A GPU serving one user spends most of its time waiting for memory. The weights are read, a few multiplications happen, and the chip waits again. If several users share the same step, the weights are read once and used for all of them. That is the whole idea of batching, and most of the engineering in an inference server is about keeping that shared step full.
@@ -148,12 +148,12 @@ Every production serving engine combines these ideas: continuous batching at the
     {
       "q": "Why does batching raise total decode throughput without making each step much slower?",
       "options": [
-        "Each user gets a smaller model",
         "The weights are read once per step and reused for every sequence in the batch",
+        "Each user gets a smaller model",
         "The cache is skipped",
         "Requests are merged into one prompt"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The memory traffic for weights is shared across the batch, so more tokens come out of the same read. The tempting answer about merging prompts describes prefill, not decode."
     },
     {
@@ -171,11 +171,11 @@ Every production serving engine combines these ideas: continuous batching at the
       "q": "Why does a longer context reduce the number of sequences a GPU can serve at once?",
       "options": [
         "Longer prompts need more weights",
-        "Each sequence's KV cache grows with its length, so fewer sequences fit in the memory left after the weights",
         "The scheduler stops admitting requests after 100 tokens",
-        "Longer contexts use a smaller batch size by design"
+        "Longer contexts use a smaller batch size by design",
+        "Each sequence's KV cache grows with its length, so fewer sequences fit in the memory left after the weights"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Weights are a fixed cost. Each token adds to every sequence's cache, so a longer context means each sequence costs more memory and fewer fit."
     },
     {

@@ -1,6 +1,6 @@
 ---
 title: "Project: a tiny GPT forward pass"
-summary: "Write the full forward pass of a one-block GPT in numpy, with seeded random weights, and test that it is causal and returns valid next-token probabilities."
+summary: "Write a one-block GPT forward pass in numpy and test causality and valid next-token probabilities."
 ---
 
 A GPT turns a list of token IDs into a probability for every possible next token, at every position. Libraries hide that in one function call. In this project you write the whole path yourself, using only numpy and random weights, so each step has a shape you can check by hand.
@@ -155,6 +155,10 @@ The causal test is the important one. Changing the final token must leave rows 0
 1. Add a second attention head by splitting the width into two halves of 4, running attention on each, and concatenating before `Wo`.
 2. Add a `generate` function that appends the argmax of the last row to the sequence and repeats for five steps.
 3. Stack two blocks by making `block` take a list of parameter dictionaries and looping over it.
+
+## Where this shows up in LLMs
+
+Decoder-only language models such as GPT and Llama repeat this exact pre-norm block dozens of times with larger widths, multiple attention heads, and learned weights. Checking causality and probability normalization on a tiny forward pass catches the same indexing and masking bugs that break full-scale models.
 
 ## Check yourself
 

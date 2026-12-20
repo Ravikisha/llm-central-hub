@@ -213,6 +213,10 @@ Notice how `search_top_k` works identically if you swap the query and bank roles
 2. Add a modality-gap check that compares the average cosine similarity between same-modality pairs and cross-modality pairs.
 3. Combine text-to-image cosine scores with a keyword filter over image tags to build a hybrid multimodal retriever.
 
+## Where this shows up in LLMs
+
+Vision-language models and multimodal RAG pipelines align images and text in a shared embedding space using this same contrastive objective and cosine similarity lookup. Normalizing vectors and tuning the temperature govern how sharply retrieval separates matching pairs from near misses.
+
 ## Check yourself
 
 ```quiz

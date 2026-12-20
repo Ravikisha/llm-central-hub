@@ -1,6 +1,6 @@
 ---
 title: "Writing it up"
-summary: "A paper is a set of claims, each backed by evidence. Write each section to do one job, and never state a claim your experiments do not support."
+summary: "Write each paper section to do one job, backing every claim with experiments and stating nothing unsupported."
 ---
 
 You have a result. It is tempting to start writing from the beginning, with a long introduction about the history of the field, and to save the results for last. Most good papers are written the other way round. Decide what you claim, decide what evidence supports each claim, and then write the sections that carry them to the reader.

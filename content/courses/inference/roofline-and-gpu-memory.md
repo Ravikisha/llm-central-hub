@@ -1,6 +1,6 @@
 ---
 title: "The roofline model and GPU memory"
-summary: "A kernel is limited either by arithmetic or by data movement. Arithmetic intensity says which, and the roofline plot shows the ceiling. The memory hierarchy is how kernels lower the data movement."
+summary: "Arithmetic intensity shows whether a kernel is compute-bound or memory-bound, and the roofline plot shows its hardware ceiling."
 ---
 
 Two kernels can run the same number of multiplications and still differ by a factor of hundreds in speed. The difference is how much data they move for each multiplication. A GPU can compute far faster than it can fetch numbers from its main memory, so a kernel that moves a lot of data for little arithmetic is stuck waiting. The roofline model is a simple picture of that trade-off.

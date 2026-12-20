@@ -1,6 +1,6 @@
 ---
 title: "Research direction: adaptive computation"
-summary: "Standard transformers spend the same compute on every token. Adaptive computation allocates extra layers, experts, or thinking steps only where inputs need them."
+summary: "Adaptive computation saves work by allocating extra layers, experts, or thinking steps only where inputs need them."
 ---
 
 A language model spends the same number of matrix multiplications predicting an obvious word like "the" as it spends computing a multi-step arithmetic step. That uniformity wastes hardware budget on easy tokens while leaving hard tokens under-served. **Adaptive computation** asks how a model can decide, on the fly, how much work each input deserves.

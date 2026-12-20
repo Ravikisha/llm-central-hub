@@ -1,6 +1,6 @@
 ---
 title: "Reading a paper in three passes"
-summary: "Most papers do not deserve a full read. Three passes, each with a clear goal, let you decide quickly and read deeply only when it pays."
+summary: "Three passes with clear goals let you triage papers quickly and read deeply only when it pays."
 ---
 
 A research paper can take five hours to read properly and five minutes to decide you do not need. Most people read every paper the same way, from the first word to the last, and run out of time. The fix is to read in passes. Each pass answers one question and stops.

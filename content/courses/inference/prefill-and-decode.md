@@ -128,23 +128,23 @@ Serving systems treat the two phases separately. Long prompts are often processe
     {
       "q": "Why is prefill usually compute-bound while decode is memory-bound?",
       "options": [
-        "Prefill runs on the CPU",
         "Prefill multiplies each weight by many tokens at once, while decode multiplies each weight by one token",
+        "Prefill runs on the CPU",
         "Decode never reads weights",
         "Prefill uses a smaller model"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Reuse of each loaded weight across many tokens raises arithmetic per byte in prefill. Decode reuses each weight for only one token, so memory traffic dominates."
     },
     {
       "q": "A 7B model in fp16 needs 14 GB of weight reads per decoded token. With 1,000 GB/s of bandwidth, what is the lower bound on time per token?",
       "options": [
         "1.4 ms",
-        "14 ms",
         "140 ms",
+        "14 ms",
         "14 seconds"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "14 GB divided by 1,000 GB/s is 0.014 s, which is 14 ms. The 1.4 ms answer forgets a factor of ten in the byte count."
     },
     {
@@ -162,11 +162,11 @@ Serving systems treat the two phases separately. Long prompts are often processe
       "q": "A user says the first word takes two seconds but the rest of the reply streams quickly. Which phase is most likely responsible for the delay?",
       "options": [
         "Decode, because it runs one token at a time",
-        "Prefill, because the long prompt must be processed before the first token",
         "The tokenizer, because it runs after the reply",
-        "Neither, the delay must come from the network"
+        "Neither, the delay must come from the network",
+        "Prefill, because the long prompt must be processed before the first token"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Time to first token is mostly prefill and queueing. Decode sets the pace after the first token, so a slow start with a fast stream points to prefill."
     }
   ]

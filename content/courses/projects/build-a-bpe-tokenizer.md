@@ -1,6 +1,6 @@
 ---
 title: "Project: build a BPE tokenizer"
-summary: "Train byte-pair merges on a small corpus, encode new text by replaying the merges in order, then decode it back and test that nothing was lost."
+summary: "Train byte-pair merges on a small corpus, encode text by replaying them, and verify lossless decoding."
 ---
 
 A language model cannot read text. It reads integers, so every string has to be cut into pieces and each piece given an ID. In this project you build the cutting machinery yourself: a trainer that learns merges from a corpus, an encoder that applies them to new text, and a decoder that turns the IDs back into the original string.
@@ -140,6 +140,10 @@ The round-trip test is the one that matters. `lowz` contains a letter that never
 1. Add a `max_vocab` argument that stops training once the number of distinct symbols reaches a limit.
 2. Replace the whitespace split with a regular expression that keeps punctuation as its own word, and check that the round trip still holds.
 3. Save the merge list to a JSON file and load it back, then confirm that a fresh process encodes text to the same IDs.
+
+## Where this shows up in LLMs
+
+Production tokenizers for large language models run this same greedy merge loop at byte level over massive corpora, producing vocabularies of tens or hundreds of thousands of subword tokens. Exact round-trip decoding and merge-order replay are what let a model turn arbitrary text or code into integers and back without losing characters.
 
 ## Check yourself
 

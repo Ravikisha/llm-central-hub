@@ -1,6 +1,6 @@
 ---
 title: "Evaluating retrieval-augmented generation"
-summary: "Score retrieval and generation separately. Use recall@k and MRR for the search, and faithfulness and answer relevance for the answer, with a judge whose labels are checked."
+summary: "Score retrieval with recall@k and MRR, and score generation for faithfulness and relevance with a checked judge."
 ---
 
 A retrieval-augmented system can fail in two places. The search can fail to fetch the right passage, or the model can fail to use the passage it was given. If you score only the final answer, a bad answer tells you that something is wrong without telling you where. Evaluation for RAG therefore splits the system in two and measures each half.

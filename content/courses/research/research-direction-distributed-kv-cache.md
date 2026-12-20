@@ -1,6 +1,6 @@
 ---
 title: "Research direction: distributed KV cache"
-summary: "Long contexts and high traffic push the KV cache past one GPU. This lesson maps the memory math and open systems research problems."
+summary: "Long contexts push the KV cache past one GPU, creating the memory math and systems problems mapped here."
 ---
 
 During autoregressive decoding, a transformer caches the key and value vectors of every earlier token so it does not recompute them at each step. For short prompts that cache is tiny. As contexts stretch to tens of thousands of tokens across many concurrent users, the KV cache grows much larger than the model weights and overflows a single GPU.

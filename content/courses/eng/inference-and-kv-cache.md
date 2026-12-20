@@ -1,6 +1,6 @@
 ---
 title: "Inference and the KV cache"
-summary: "Generating text one token at a time repeats work unless the model stores past attention keys and values. That cache speeds decoding and also sets the memory budget."
+summary: "Caching past attention keys and values speeds up token-by-token generation while setting the GPU memory budget."
 ---
 
 When a chat model replies, the text appears a few tokens at a time. Each new token depends on everything before it. Inference is the cost of producing those tokens. The KV cache is the main reason that cost is manageable, and it is also the main thing that fills GPU memory during a conversation.

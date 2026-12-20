@@ -1,6 +1,6 @@
 ---
 title: "Retrieval-augmented generation, the paper"
-summary: "Lewis and colleagues combined a document retriever with a sequence generator, treating the retrieved document as a hidden variable and summing over it in two different ways."
+summary: "Lewis et al. (2020) combined a document retriever with a sequence generator, marginalising over retrieved documents in two ways."
 ---
 
 *Lewis et al. (2020), "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks."*
@@ -145,7 +145,9 @@ You can rebuild the core of this paper at small scale, in four steps. Each step 
 
 The paper keeps the document index fixed during training and adjusts the query side and the generator, so the index quality sets a ceiling on what the system can do. Top-k truncation is an approximation, because the true sum runs over every document. The retrieval step adds latency and another place where things can fail, and a retrieved document can be wrong or misleading while the generator still repeats it fluently. The paper's experiments are mostly on question answering and generation tasks where a fixed encyclopedia is a good memory, so the lessons do not carry over automatically to every domain.
 
-What came after made retrieval a standard part of many systems. Modern pipelines add reranking, mix keyword and vector search, and manage what gets placed in a long context window. Some systems ask whether retrieval is needed at all for a given question. Much of the current debate is about how to balance a model's own memory against the evidence it retrieves.
+### Where this shows up in LLMs
+
+Modern RAG pipelines extend this idea with reranking, hybrid keyword and vector search, and careful packing of retrieved passages into long context windows. Many systems also decide whether to retrieve at all, balancing model memory against external evidence.
 
 ## Check yourself
 

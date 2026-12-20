@@ -221,11 +221,11 @@ Many production systems avoid choosing a single model altogether. A router sends
       "q": "When is a candidate model Pareto-dominated by another candidate?",
       "options": [
         "When it costs more per output token than the median option",
-        "When another model is at least as good on every criterion and strictly better on at least one",
         "When its quality score is below 4",
-        "When it has a smaller context window"
+        "When it has a smaller context window",
+        "When another model is at least as good on every criterion and strictly better on at least one"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "A dominated model loses under every valid set of positive weights, so you can drop it before deciding how to weight criteria. Losing on price or context alone is still a trade-off."
     },
     {
@@ -248,12 +248,12 @@ Many production systems avoid choosing a single model altogether. A router sends
     {
       "q": "Why should teams usually separate input and output token counts when estimating monthly cost?",
       "options": [
-        "Output tokens are never billed",
         "Output tokens are usually priced several times higher than input tokens because decode is sequential",
+        "Output tokens are never billed",
         "Input tokens cannot be counted in advance",
         "Only output tokens use GPU memory"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Using a single blended price hides the impact of verbose outputs. A prompt that generates 2,000 tokens costs much more than one that generates 200."
     }
   ]

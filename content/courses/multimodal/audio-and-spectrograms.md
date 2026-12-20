@@ -149,6 +149,8 @@ The script prints `frames: 61`, `frequency resolution (Hz): 31.25`, `spectrogram
 
 Speech recognition and text-to-speech models often start from mel spectrogram frames, one vector per frame, and treat them much like patch tokens from an image. Other audio models compress the waveform with a learned neural codec, which produces discrete codes that behave like a vocabulary. A language model can then predict those audio codes the same way it predicts words, so speech and text share one sequence.
 
+## Check yourself
+
 ```quiz
 {
   "questions": [

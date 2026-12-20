@@ -1,6 +1,6 @@
 ---
 title: "Benchmarks and statistics"
-summary: "A benchmark score is a sample, not a fact. Guard the test set, count your comparisons, and report intervals and paired differences so a small gain is not mistaken for a real one."
+summary: "Guard test sets, count comparisons, and report intervals and paired differences so random noise is not mistaken for a gain."
 ---
 
 A leaderboard says model X scores 0.72 and model Y scores 0.71, so X is better. Is it? Both numbers came from a finite test set, one training run each, and a choice of metric. The difference of one hundredth may be real, or it may be the luck of which examples happened to be in the test set. Statistics is the discipline of telling those two cases apart.

@@ -41,7 +41,7 @@ function sketch(p, size) {
       var y = y0 + j * 70;
       p.fill(110, 118, 129);
       p.text("caption " + (j + 1), x0, y + 9);
-      p.fill(230, 232, 236);
+      p.fill(20, 24, 31, 30);
       p.rect(x0 + 100, y, barW, 34);
       if (j === row) { p.fill(255, 79, 31); } else { p.fill(36, 70, 216); }
       p.rect(x0 + 100, y, barW * prob[j], 34);
@@ -144,7 +144,9 @@ The script prints `row losses (image to text): [0.185 0.687 0.028]` and `column 
 
 ## Where this shows up in LLMs
 
-The contrastive recipe was used to train CLIP, introduced in *Learning Transferable Visual Models From Natural Language Supervision* (2021). Many multimodal language models rely on an image encoder trained this way, because its embedding already lines up with text. The same similarity score also powers text-to-image search, where the query is embedded and compared with a stored set of image vectors.
+The contrastive recipe was used to train CLIP, introduced by Radford et al., *Learning Transferable Visual Models From Natural Language Supervision* (2021). Many multimodal language models rely on an image encoder trained this way, because its embedding already lines up with text. The same similarity score also powers text-to-image search, where the query is embedded and compared with a stored set of image vectors.
+
+## Check yourself
 
 ```quiz
 {

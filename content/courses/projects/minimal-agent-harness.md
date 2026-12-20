@@ -28,11 +28,10 @@ flowchart TB
     V -- errors --> O["Error observation"]
     V -- ok --> G{"Dangerous and not approved?"}
     G -- yes --> F["Refusal observation"]
-    G -- no --> X["Run tool function"]
-    X --> K["Success observation"]
+    G -- no --> X["Run tool and record result"]
     O --> L["Append to log"]
     F --> L
-    K --> L
+    X --> L
     L --> B{"Steps left?"}
     B -- yes --> M
     B -- no --> S["Stop: budget exhausted"]
@@ -284,6 +283,10 @@ all tests passed
 1. Add a `max_repeats` check to the loop that refuses the same tool call with the same arguments more than twice in a row, and report that as an observation.
 2. Give the gate a per-tool allowlist read from a file, so approvals can be changed without editing the code.
 3. Log each step as a JSON line with the step number, the action and the observation, so a failed run can be replayed later.
+
+## Where this shows up in LLMs
+
+Tool-calling LLM agents wrap a language model in this same harness loop: parse structured tool calls, validate arguments against a schema, enforce approval checks on risky actions, and feed observations back under a fixed step budget. Treating the harness as untrusted-output control flow keeps mistakes bounded and debuggable.
 
 ## Check yourself
 

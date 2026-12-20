@@ -1,6 +1,6 @@
 ---
 title: "Paged attention and KV memory"
-summary: "Reserving the longest possible cache for every request wastes most GPU memory. Paged attention splits the cache into small blocks and hands them out on demand."
+summary: "Paged attention splits the KV cache into small blocks allocated on demand, avoiding wasted GPU memory."
 ---
 
 A server that reserves one long, unbroken cache for every request runs out of memory long before it runs out of compute. Most of each reservation sits empty, and the empty space cannot be lent to a request that needs it. The fix borrows an old idea from operating systems: cut the memory into small pieces and give out only the pieces in use.

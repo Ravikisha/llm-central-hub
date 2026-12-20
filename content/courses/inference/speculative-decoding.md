@@ -1,6 +1,6 @@
 ---
 title: "Speculative decoding"
-summary: "A small draft model guesses several tokens, and the large model checks them in one pass. A careful accept-or-resample rule keeps the output exactly the large model's distribution."
+summary: "A small draft model guesses tokens and the target checks them together, preserving the target's exact distribution."
 ---
 
 A large model produces one token per forward pass, and each pass reads all of its weights from memory. That is slow when the model is big and the hardware is idle between reads. Speculative decoding gets several tokens out of one large-model pass. A small, cheap **draft model** guesses ahead, and the large **target model** checks the guesses all at once.

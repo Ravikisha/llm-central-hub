@@ -162,12 +162,12 @@ Automatic prefix caching turns multi-turn chat, shared agent system prompts and 
     {
       "q": "Why does prefix caching hash the parent block's hash together with the current block's token IDs?",
       "options": [
-        "To compress the KV vectors by half",
         "Because causal attention makes a block's KV values depend on all earlier tokens",
+        "To compress the KV vectors by half",
         "To sort blocks alphabetically",
         "So partial blocks can share memory with full blocks"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Identical tokens produce different KV vectors if the preceding context differs. Chaining the parent hash guarantees a hit only when the full prefix matches from token zero."
     },
     {
@@ -196,11 +196,11 @@ Automatic prefix caching turns multi-turn chat, shared agent system prompts and 
       "q": "Which prompt change will silently destroy prefix caching hit rate in production?",
       "options": [
         "Moving the user's question to the end of the prompt",
-        "Putting the current timestamp at the very beginning of the system prompt",
         "Keeping tool definitions in a fixed order",
-        "Using a larger KV cache pool"
+        "Using a larger KV cache pool",
+        "Putting the current timestamp at the very beginning of the system prompt"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "A changing timestamp at position 0 alters block 0's hash on every request, invalidating every downstream block in the hash chain."
     }
   ]

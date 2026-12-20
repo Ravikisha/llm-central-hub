@@ -184,6 +184,10 @@ Note that this simulation measures saved target calls rather than wall-clock tim
 2. Vary $\alpha$ by position (for example, harder tokens later in the draft) and compare simulated tokens per call against the constant-$\alpha$ formula.
 3. Implement greedy speculative verification where the target only accepts a token if it equals `argmax(p)` and otherwise emits `argmax(p)`.
 
+## Where this shows up in LLMs
+
+Production inference servers use speculative decoding with a small draft model and a large target model to generate several tokens per expensive target forward pass while keeping the exact target distribution. Acceptance rate and draft overhead determine whether speculation actually speeds up serving.
+
 ## Check yourself
 
 ```quiz

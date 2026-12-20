@@ -1,6 +1,6 @@
 ---
 title: "Reproducing a result"
-summary: "A result you cannot rerun is a story. Fix the seeds, versions and splits, then run the experiment several times and report the spread, not one lucky number."
+summary: "Fix seeds, versions and splits, then run several seeds and report the spread instead of one lucky number."
 ---
 
 You read a paper that reports 74 percent accuracy. You run the released code and get 69. Is the paper wrong, is your code wrong, or did you run something slightly different? Reproduction is the work of answering that question. It is less glamorous than inventing a method, and it is where most hidden mistakes in machine learning are found.
@@ -28,11 +28,7 @@ Many "irreproducible" results come from the data. The paper may say "we use the 
 
 ## Fix the randomness
 
-Randomness enters through the weight initialization, the order of training examples, dropout, data augmentation, and sometimes the hardware itself. Set a seed for each source. In Python with NumPy, use a generator object, not the global state:
-
-```python
-rng = np.random.default_rng(seed)
-```
+Randomness enters through the weight initialization, the order of training examples, dropout, data augmentation, and sometimes the hardware itself. Set a seed for each source. In Python with NumPy, use a generator object such as `rng = np.random.default_rng(seed)` rather than the global state.
 
 A fixed seed makes one run repeatable. It does not make the result true. One seed gives you one sample from a distribution of outcomes.
 

@@ -1,6 +1,6 @@
 ---
 title: "Experiment design and ablations"
-summary: "An experiment answers one question. State a hypothesis, keep everything else fixed, and use an ablation table to show which part of your method is responsible for the gain."
+summary: "State a hypothesis, hold everything else fixed, and use an ablation table to show which component drives the gain."
 ---
 
 You have an idea that you think improves a model. You try it, the number goes up, and you are tempted to write it down. Stop before you do. A number going up tells you the new system scored higher. It does not tell you why. Experiment design is the set of habits that turns "it went up" into a claim you can defend.

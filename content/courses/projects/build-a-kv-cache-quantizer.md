@@ -209,6 +209,10 @@ Note that this simulation stores 4-bit codes inside `int8` arrays for simplicity
 2. Add asymmetric quantization with a zero-point offset $z$ so skewed non-zero-mean activations do not waste half the integer grid.
 3. Pack two signed 4-bit codes into one `uint8` byte and verify that unpacking reproduces the exact original code array.
 
+## Where this shows up in LLMs
+
+Serving engines quantize cached keys and values to lower bit widths so longer contexts and larger batches fit inside GPU memory without recomputing earlier tokens. Measuring reconstruction error against memory savings mirrors the trade-off production inference stacks tune between quality and capacity.
+
 ## Check yourself
 
 ```quiz

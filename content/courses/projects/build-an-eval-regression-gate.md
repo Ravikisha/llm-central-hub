@@ -225,6 +225,10 @@ Notice how `evaluate_gate` is model-agnostic: pass outputs from unit checks, exa
 2. Support continuous scores in `[0, 1]` using the paired bootstrap CI while keeping exact McNemar for binary pass/fail slices.
 3. Print the exact list of regressed item IDs alongside the decision so reviewers can inspect failures immediately without digging through logs.
 
+## Where this shows up in LLMs
+
+Model and prompt updates run inside automated CI/CD gates that compare a candidate against a baseline on frozen eval sets and critical slices before shipping. Pairing absolute floors with regression tolerances stops quiet quality drift while accounting for finite test-set noise.
+
 ## Check yourself
 
 ```quiz

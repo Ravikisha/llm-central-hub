@@ -1,6 +1,6 @@
 ---
 title: "Training compute-optimal models (Chinchilla)"
-summary: "Hoffmann et al. (2022) showed that, for a fixed compute budget, parameters and training tokens should grow together. Work the numbers, then reproduce the split."
+summary: "Hoffmann et al. (2022) showed that parameters and training tokens should scale together for a fixed compute budget."
 ---
 
 Hoffmann, Borgeaud, Mensch and colleagues, "Training Compute-Optimal Large Language Models" (2022). The paper asks a question that sounds simple and was not being answered well: if you have a fixed amount of compute, how big should the model be, and how much data should it see? Earlier large models were built with a large parameter count and a modest amount of training data. This lesson works through the paper's answer, the arithmetic behind it, and a plan to test it on a small budget.
@@ -19,15 +19,7 @@ A useful summary for practitioners is the rule of thumb that the number of train
 
 ## The method
 
-The compute of training a dense transformer is approximately
-
-$$
-C \approx 6\, N\, D
-$$
-
-Here $C$ is the total training compute in floating-point operations, $N$ is the number of parameters, and $D$ is the number of training tokens. The factor of 6 comes from roughly two operations per parameter per token in the forward pass and about four more in the backward pass. This is an approximation, and it ignores some costs such as attention over long contexts.
-
-Now fix $C$ and ask which $N$ and $D$ are best. The picture below holds the budget at $10^{21}$ FLOPs. Drag the point along the blue curve. Each position spends the same compute, because $N$ times $D$ stays fixed. The teal line marks $D = 20 N$. Where the two cross is the balanced split.
+Before writing the equation, picture the trade-off at a fixed budget of $10^{21}$ FLOPs. Drag the point along the blue curve below. Every position spends the same compute because parameter count $N$ times token count $D$ stays fixed. The teal line marks $D = 20 N$, and where the two cross is the balanced split.
 
 ```p5
 // @title Equal compute, different splits
@@ -110,7 +102,13 @@ function sketch(p, size) {
 }
 ```
 
-The sketch is the whole idea in one picture. Every point on the blue curve is a valid way to spend the budget. The orange point shows what happens if you move along it. Moving left gives a model with fewer parameters and many more tokens. Moving right gives a bigger model that sees fewer tokens. The teal dot is where the tokens per parameter equal 20.
+The training compute of a dense transformer is approximately
+
+$$
+C \approx 6\, N\, D
+$$
+
+Here $C$ is the total training compute in floating-point operations, $N$ is the number of parameters, and $D$ is the number of training tokens. The factor of 6 comes from roughly two operations per parameter per token in the forward pass and four in the backward pass, ignoring costs such as long-context attention. Moving left along the curve gives a smaller model with more tokens; moving right gives a bigger model with fewer tokens.
 
 ## The worked example
 
@@ -177,13 +175,13 @@ Use the same tokenizer and dataset for every run, and report the validation loss
 
 ## Where the paper stops
 
-The fits use a limited range of model sizes and budgets, and the conclusion is only as wide as that range. The compute formula $C \approx 6ND$ is an approximation that ignores some costs, so the optimal split depends on the approximation holding. The paper also says little about data quality. Ten trillion good tokens and ten trillion repeated or noisy tokens are not the same training signal.
+The fits cover a limited range of sizes and budgets, rely on the approximation $C \approx 6ND$, and say little about data quality.
 
-Most important, the paper optimises training compute only. A model is trained once but used for every query after that. A smaller model trained on more tokens is cheaper to serve, so many later models were trained well past 20 tokens per parameter for that reason. The rule describes the cheapest way to reach a loss, not the cheapest way to deploy a model.
+Most important, the paper optimises training compute only. Because a model is trained once and served many times, smaller models trained well past 20 tokens per parameter are often cheaper to deploy.
 
 ### Where this shows up in LLMs
 
-Modern pretraining runs are planned with this kind of arithmetic. Teams pick a budget, choose a parameter count, and set the number of tokens from the budget. Later teams often plan runs this way, and the paper gave a clear reason to treat many earlier large models as undertrained for their size.
+Modern pretraining runs are planned with this arithmetic: pick a compute budget, choose a parameter count, and set the token count accordingly.
 
 ## Check yourself
 

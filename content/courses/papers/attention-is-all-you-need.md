@@ -1,21 +1,17 @@
 ---
 title: "Attention Is All You Need"
-summary: "Vaswani et al. (2017) replaced recurrence with stacked attention layers. Read the method, count the parameters of one layer, then rebuild a small version."
+summary: "Vaswani et al. (2017) replaced recurrence with stacked multi-head attention layers that process sequences in parallel."
 ---
 
-Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser and Polosukhin, "Attention Is All You Need" (2017), published at NIPS 2017. It is the paper that introduced the transformer. Before it, the standard way to model a sentence was a recurrent network that read one token at a time. This lesson walks through the paper the way a researcher reads it: the problem, the claim, the method, one hand calculation, a reproduction plan, and the limits.
+Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser and Polosukhin, "Attention Is All You Need" (2017), NIPS 2017, introduced the transformer. Before it, sequence models used recurrence, reading one token at a time.
 
 ## The problem
 
-A recurrent network carries a hidden state from one token to the next. To know what the fifth word means, the network must first process words one to four, in order. Two costs follow. Training cannot run in parallel across the positions of one sentence, which wastes modern hardware. And information from early tokens must survive many steps of compression to reach late ones, so long-range links are hard to learn.
-
-Attention already existed as an add-on. A recurrent encoder-decoder could use attention to look back over its states when translating. The paper asked a sharper question: what if attention is the only mechanism for mixing information between positions?
+A recurrent network carries a hidden state step by step, so training cannot run in parallel across positions and long-range links must survive repeated compression. Attention already existed as an add-on, and the paper asked whether attention alone could mix information between positions.
 
 ## The contribution
 
-The paper proposes the transformer, which has no recurrence and no convolution. Each layer lets every position attend to every other position in one step. Because all positions are computed together, a whole sequence goes through a layer in a few large matrix multiplications. Word order is then supplied separately, by adding a positional signal to each input vector.
-
-The paper makes three concrete choices that became the template for later models. It uses scaled dot-product attention, it runs several attention heads in parallel, and it uses sinusoidal positions. The base configuration has 6 encoder layers and 6 decoder layers, a model width $d_{model} = 512$, 8 heads and a feed-forward width $d_{ff} = 2048$.
+The transformer uses no recurrence or convolution. Every position attends to every other in parallel, and positional vectors supply word order. Its three lasting choices are scaled dot-product attention, multi-head projections, and positional encodings. The base model has 6 encoder and 6 decoder layers, width $d_{model} = 512$, 8 heads, and feed-forward width $d_{ff} = 2048$.
 
 ## The method
 

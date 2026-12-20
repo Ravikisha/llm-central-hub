@@ -1,6 +1,6 @@
 ---
 title: "Interpretability and probing"
-summary: "Looking inside a model means reading its hidden activations and testing them with causal interventions. Probes find what is readable, patching finds what matters, and both can mislead."
+summary: "Probes test what is linearly readable in hidden activations while activation patching tests which components causally affect the output."
 ---
 
 A model answers a question, but nobody wrote down how. Its behaviour comes from billions of numbers in hidden layers. Interpretability is the work of reading those numbers and testing claims about them, so that a statement like "this part of the model tracks the subject of a sentence" is backed by evidence rather than a guess.
@@ -59,7 +59,8 @@ function sketch(p, size) {
 
 ## Why look inside
 
-A model is trained on outcomes, such as the next token, and nothing in that training says which internal part should do which job. Reading the internals serves three goals. It helps you find out what information a model carries at each layer. It lets you test whether a component is responsible for a behaviour. And it gives you a way to catch a model that is right for the wrong reason.
+Models are trained on outcomes, not internals. Reading hidden activations shows what information exists at each layer, tests which components drive behaviour, and catches answers reached for the wrong reason.
+
 ## Linear probes
 
 A probe is a small classifier trained on hidden activations to predict a property of the input. Take a sentence, record the activation at one layer, and train a linear classifier to predict, say, whether the subject is singular or plural. If the classifier does well on held-out sentences, the property is linearly readable at that layer. The probe does not show that the model uses the property. It shows that the information is present in a form a straight line can separate.
@@ -161,7 +162,7 @@ for i, n in enumerate(names):
     print(f"patch {n}: logit diff {round(ld, 2)}, recovered {round(recovered, 3)}")
 ```
 
-Expected output: the probe threshold is 0.85 with accuracy 0.875, the control accuracy is 0.75, and the selectivity is 0.125. The logit lens prints layer 0 with top Paris, layer 1 with top Rome, layer 2 with top Paris and layer 3 with top Paris. The patching lines show a clean logit difference of 2.9 and a corrupted one of -0.58, then recovered shares of 0.575 for attention layer 3, 0.322 for the MLP at layer 5 and 0.103 for attention at layer 7.
+Expected output: probe threshold 0.85 (accuracy 0.875), control 0.75, selectivity 0.125; logit lens tops Paris, Rome, Paris, Paris; patching logit diffs 2.9 clean, -0.58 corrupted, and recovered shares 0.575 (L3 attn), 0.322 (L5 MLP), 0.103 (L7 attn).
 
 ## Limits
 

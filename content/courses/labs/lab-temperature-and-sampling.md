@@ -18,128 +18,65 @@ Drag the horizontal slider bar at the bottom of the sketch to sweep temperature 
 // @height 360
 // @caption Drag the slider at the bottom to change temperature T from 0.2 to 2.5.
 function sketch(p, size) {
-  var temp = 1.0;
-  var topP = 0.85;
-  var dragging = false;
+  var temp = 1.0, topP = 0.85, dragging = false;
   var tokens = ["river", "lake", "pond", "cloud"];
   var logits = [2.0, 1.0, 0.0, -1.0];
-
   p.setup = function () {
     p.createCanvas(size.width(), size.height());
     p.textFont("sans-serif");
   };
-
   function softmax(arr, t) {
-    var scaled = [];
-    var m = -1e9;
-    var i;
-    for (i = 0; i < arr.length; i++) {
-      var v = arr[i] / t;
-      scaled.push(v);
-      if (v > m) m = v;
-    }
-    var exps = [];
-    var sum = 0;
-    for (i = 0; i < scaled.length; i++) {
-      var e = Math.exp(scaled[i] - m);
-      exps.push(e);
-      sum += e;
-    }
-    var probs = [];
-    for (i = 0; i < exps.length; i++) {
-      probs.push(exps[i] / sum);
-    }
+    var scaled = [], m = -1e9, i, exps = [], sum = 0, probs = [];
+    for (i = 0; i < arr.length; i++) { var v = arr[i] / t; scaled.push(v); if (v > m) m = v; }
+    for (i = 0; i < scaled.length; i++) { var e = Math.exp(scaled[i] - m); exps.push(e); sum += e; }
+    for (i = 0; i < exps.length; i++) probs.push(exps[i] / sum);
     return probs;
   }
-
   function updateSlider() {
     var L = 56, R = p.width - 40;
-    var ratio = p.constrain((p.mouseX - L) / (R - L), 0, 1);
-    temp = 0.2 + ratio * 2.3;
+    temp = 0.2 + p.constrain((p.mouseX - L) / (R - L), 0, 1) * 2.3;
   }
-
   p.mousePressed = function () {
-    if (p.mouseY > p.height - 70 && p.mouseY < p.height - 10) {
-      dragging = true;
-      updateSlider();
-    }
+    if (p.mouseY > p.height - 70 && p.mouseY < p.height - 10) { dragging = true; updateSlider(); }
   };
-
-  p.mouseDragged = function () {
-    if (dragging) updateSlider();
-  };
-
-  p.mouseReleased = function () {
-    dragging = false;
-  };
-
+  p.mouseDragged = function () { if (dragging) updateSlider(); };
+  p.mouseReleased = function () { dragging = false; };
   p.draw = function () {
     p.background(250, 250, 251);
-    var probs = softmax(logits, temp);
-    var entropy = 0;
-    var cum = 0;
-    var kept = 0;
-    var i;
+    var probs = softmax(logits, temp), entropy = 0, cum = 0, kept = 0, i;
     for (i = 0; i < probs.length; i++) {
       if (probs[i] > 1e-12) entropy -= probs[i] * Math.log(probs[i]);
       if (cum < topP) kept++;
       cum += probs[i];
     }
-
     var L = 56, R = p.width - 40, T = 44, B = p.height - 96;
-    p.stroke(20, 24, 31, 30);
-    p.strokeWeight(1);
+    p.stroke(20, 24, 31, 30); p.strokeWeight(1);
     for (var g = 0; g <= 4; g++) {
       var gy = B - (g / 4) * (B - T);
       p.line(L, gy, R, gy);
-      p.noStroke();
-      p.fill(110, 118, 129);
-      p.textSize(13);
-      p.textAlign(p.RIGHT, p.CENTER);
+      p.noStroke(); p.fill(110, 118, 129); p.textSize(13); p.textAlign(p.RIGHT, p.CENTER);
       p.text((g * 0.25).toFixed(2), L - 8, gy);
       p.stroke(20, 24, 31, 30);
     }
-
-    p.stroke(20, 24, 31);
-    p.line(L, B, R, B);
-
-    var slot = (R - L) / tokens.length;
-    var barW = slot * 0.52;
+    p.stroke(20, 24, 31); p.line(L, B, R, B);
+    var slot = (R - L) / tokens.length, barW = slot * 0.52;
     for (i = 0; i < tokens.length; i++) {
-      var cx = L + slot * i + slot / 2;
-      var bh = probs[i] * (B - T);
+      var cx = L + slot * i + slot / 2, bh = probs[i] * (B - T);
       p.noStroke();
       p.fill(i < kept ? p.color(36, 70, 216) : p.color(110, 118, 129));
       p.rect(cx - barW / 2, B - bh, barW, bh, 3);
-      p.fill(20, 24, 31);
-      p.textAlign(p.CENTER, p.BOTTOM);
-      p.textSize(13);
+      p.fill(20, 24, 31); p.textAlign(p.CENTER, p.BOTTOM); p.textSize(13);
       p.text(probs[i].toFixed(3), cx, B - bh - 6);
-      p.textAlign(p.CENTER, p.TOP);
-      p.text(tokens[i], cx, B + 8);
+      p.textAlign(p.CENTER, p.TOP); p.text(tokens[i], cx, B + 8);
     }
-
-    p.noStroke();
-    p.fill(20, 24, 31);
-    p.textAlign(p.LEFT, p.TOP);
-    p.textSize(13);
+    p.noStroke(); p.fill(20, 24, 31); p.textAlign(p.LEFT, p.TOP); p.textSize(13);
     p.text("Temperature T = " + temp.toFixed(2) + "   Entropy H = " + entropy.toFixed(3) + " nats   Top-p (0.85) keeps " + kept, L, 16);
-
-    var sy = p.height - 42;
-    var sx = L + ((temp - 0.2) / 2.3) * (R - L);
-    p.stroke(20, 24, 31, 30);
-    p.strokeWeight(4);
-    p.line(L, sy, R, sy);
-    p.stroke(14, 140, 122);
-    p.line(L, sy, sx, sy);
-    p.noStroke();
-    p.fill(255, 79, 31);
-    p.circle(sx, sy, 16);
-    p.fill(110, 118, 129);
-    p.textAlign(p.LEFT, p.TOP);
-    p.text("0.2 (sharp)", L, sy + 14);
-    p.textAlign(p.RIGHT, p.TOP);
-    p.text("2.5 (flat)", R, sy + 14);
+    var sy = p.height - 42, sx = L + ((temp - 0.2) / 2.3) * (R - L);
+    p.stroke(20, 24, 31, 30); p.strokeWeight(4); p.line(L, sy, R, sy);
+    p.stroke(14, 140, 122); p.line(L, sy, sx, sy);
+    p.noStroke(); p.fill(255, 79, 31); p.circle(sx, sy, 16);
+    p.fill(110, 118, 129); p.textAlign(p.LEFT, p.TOP); p.text("0.2 (sharp)", L, sy + 14);
+    p.textAlign(p.RIGHT, p.TOP); p.text("2.5 (flat)", R, sy + 14);
   };
 }
 ```
