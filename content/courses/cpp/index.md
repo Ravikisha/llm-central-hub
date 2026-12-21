@@ -39,4 +39,16 @@ lessons:
   - slug: compiler-flags-and-optimisation-levels
     title: "Compiler flags and optimisation levels"
     minutes: 16
+  - slug: stl-containers-and-iterators
+    title: "STL containers and iterators"
+    minutes: 16
+  - slug: move-semantics-and-rvalue-references
+    title: "Move semantics and rvalue references"
+    minutes: 16
+  - slug: simd-and-autovectorisation
+    title: "SIMD and auto-vectorisation"
+    minutes: 18
+  - slug: assembly-basics-for-performance
+    title: "Assembly basics for performance"
+    minutes: 18
 ---

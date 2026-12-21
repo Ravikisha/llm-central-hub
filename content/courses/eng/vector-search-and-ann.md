@@ -5,12 +5,12 @@ summary: "Approximate vector search methods such as IVF and HNSW inspect a fract
 
 A retrieval system may hold millions of chunk vectors, and each user question must find the closest ones in milliseconds. Comparing the query with every stored vector is simple and correct, but it gets slow as the collection grows. Approximate nearest-neighbour (ANN) search keeps most of the answers and skips most of the comparisons.
 
-Drag the amber point in the sketch below. The eight dots are vectors, and the two shaded groups are cells of a small index. The two rings mark the exact nearest neighbours. Watch what happens when the query sits close to the boundary between cells.
+Drag the orange point in the sketch below. The eight dots are vectors, and the two shaded groups are cells of a small index. The two rings mark the exact nearest neighbours. Watch what happens when the query sits close to the boundary between cells.
 
 ```p5
 // @title Exact search versus one IVF cell
 // @height 360
-// @caption Drag the amber point. Blue dots are in the cell that IVF searches. Rings mark the exact top 2.
+// @caption Drag the orange point. Blue dots are in the cell that IVF searches. Rings mark the exact top 2.
 function sketch(p, size) {
   var pts = [[0.10,0.20],[0.20,0.10],[0.90,0.80],[1.00,0.90],[0.80,0.20],[0.20,0.90],[0.10,0.80],[0.55,0.60]];
   var cellOf = [0,0,1,1,1,0,0,0];

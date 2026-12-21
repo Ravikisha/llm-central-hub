@@ -27,4 +27,16 @@ lessons:
   - slug: capstone-model-router
     title: "Capstone: model router"
     minutes: 25
+  - slug: capstone-distributed-kv-cache
+    title: "Capstone: distributed KV cache"
+    minutes: 25
+  - slug: capstone-multimodal-rag
+    title: "Capstone: multimodal RAG"
+    minutes: 25
+  - slug: capstone-research-reproduction
+    title: "Capstone: research reproduction"
+    minutes: 25
+  - slug: capstone-production-platform
+    title: "Capstone: production platform"
+    minutes: 25
 ---

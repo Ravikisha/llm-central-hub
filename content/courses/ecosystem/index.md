@@ -21,4 +21,16 @@ lessons:
   - slug: ai-security-and-tool-sandboxing
     title: "AI security and tool sandboxing"
     minutes: 18
+  - slug: cloud-gpu-procurement-and-capacity
+    title: "Cloud GPU procurement and capacity"
+    minutes: 16
+  - slug: ai-product-engineering-and-feedback
+    title: "AI product engineering and feedback loops"
+    minutes: 16
+  - slug: ai-privacy-and-compliance
+    title: "AI privacy and compliance"
+    minutes: 17
+  - slug: emerging-ai-technologies-survey
+    title: "Emerging AI technologies survey"
+    minutes: 15
 ---

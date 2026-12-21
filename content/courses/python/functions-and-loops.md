@@ -56,6 +56,8 @@ A `for` loop walks through a sequence. On each pass, the loop variable takes the
 
 A function is a named recipe. You write `def`, a name, the inputs in brackets and then the indented body. Parameters can carry default values such as `scale=1.0` so callers only specify overrides when needed. Variables created inside a function are local to that call, which keeps one function from accidentally overwriting data elsewhere in your script. The `return` line sends a value back to whoever called the function and exits the function immediately. Once written, the function can be called with any inputs, which is the reason to write one.
 
+Beginners often mix up `print` and `return`. A `print` call only displays text on screen and leaves the function returning `None`, which breaks any caller that tries to add or store the result. Use `return` when later code needs the value, and print the returned result at the call site. Also watch boundary cases in loops and helpers: in the `average` function below, passing an empty list `[]` makes `len(values)` zero and triggers a division-by-zero error unless you check `if not values:` first.
+
 ## Formula
 
 The sum of the first $n$ whole numbers is

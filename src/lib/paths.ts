@@ -7,12 +7,12 @@ export const PATHS = [
     id: "researcher",
     title: "Research path: from the maths to a paper",
     summary: "For people who want to read, reproduce and extend LLM research.",
-    courses: ["math", "nlp", "arch", "train", "multimodal", "research", "papers", "projects", "labs"],
+    courses: ["math", "python", "ml", "dl", "nlp", "arch", "train", "multimodal", "research", "papers", "projects", "labs", "roadmap"],
   },
   {
     id: "engineer",
     title: "Engineering path: from the maths to a product",
     summary: "For people who build with models: retrieval, evaluation, serving and agents.",
-    courses: ["math", "nlp", "arch", "cpp", "eng", "agents", "inference", "gpu", "ops", "projects", "labs", "capstones"],
+    courses: ["math", "python", "computer-science", "nlp", "arch", "cpp", "hardware", "eng", "agents", "inference", "gpu", "compilers", "ops", "ecosystem", "projects", "labs", "capstones", "roadmap"],
   },
 ];

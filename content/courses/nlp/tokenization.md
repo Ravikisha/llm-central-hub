@@ -1,6 +1,6 @@
 ---
 title: "Tokenization: text into pieces"
-summary: "A model never sees letters or words. It sees integer IDs for pieces of text, chosen by an algorithm that was trained before the model was."
+summary: "A model sees integer IDs for pieces of text, chosen by an algorithm trained before the model."
 ---
 
 A language model reads a sequence of integers, not letters. Before any learning happens, text has to be cut into **tokens**, and each token is given an integer ID. Everything the model later learns about language is attached to those IDs, so the cutting rule matters a great deal.

@@ -5,7 +5,7 @@ summary: "Rotary embeddings turn each query and key by an angle set by its posit
 
 A model trained on 2,048 tokens is often asked to read 8,000. Position signals learned or built for short inputs can break at the edge of what the model has seen. Rotary position embeddings (RoPE) take a different route: they encode position by rotating the query and key vectors, so the relative distance between two tokens shows up directly in their dot product.
 
-Drag the amber vector's position with the mouse. The orange arrow is a query at position $m$, and the blue arrow is a key at position $m$ plus an offset. Move the mouse left and right, then press the up and down arrow keys to change the offset. Watch the dot product at the bottom.
+Drag the orange vector's position with the mouse. The orange arrow is a query at position $m$, and the blue arrow is a key at position $m$ plus an offset. Move the mouse left and right, then press the up and down arrow keys to change the offset. Watch the dot product at the bottom.
 
 ```p5
 // @title Rotary positions and the dot product

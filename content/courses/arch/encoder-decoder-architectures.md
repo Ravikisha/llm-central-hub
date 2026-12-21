@@ -7,12 +7,12 @@ Some tasks turn one text into a different text. A translation has a source sente
 
 ## The picture
 
-Drag the amber point in the left panel and watch the three encoder states change their share of the weight in the bars on the right. Each bar is one encoder state, and the bars always add up to one.
+Drag the orange point in the left panel and watch the three encoder states change their share of the weight in the bars on the right. Each bar is one encoder state, and the bars always add up to one.
 
 ```p5
 // @title Cross-attention over three encoder states
 // @height 340
-// @caption Drag the amber point to move the decoder query. The bars show how the three encoder states share the weight.
+// @caption Drag the orange point to move the decoder query. The bars show how the three encoder states share the weight.
 function sketch(p, size) {
   var keys = [[1, 0], [0, 1], [1, 1]];
   var names = ["k1", "k2", "k3"];

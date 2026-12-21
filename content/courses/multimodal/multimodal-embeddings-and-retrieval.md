@@ -5,7 +5,7 @@ summary: "Shared embedding spaces let text retrieve images by cosine similarity,
 
 Contrastive training places images and text in one shared vector space. Once both sit there, finding the right picture for a caption becomes nearest-neighbour search instead of matching tags by hand. In real systems, two details decide whether ranking works: how you adjust for the modality gap between encoders, and how you combine image and text signals inside a single query.
 
-Drag left and right in the sketch below to blend from raw unit vectors ($\alpha = 0$) to mean-centered vectors ($\alpha = 1$). The amber arrow is the text query "ocean", and the cobalt dots are three image candidates. Notice how the raw cosine bars rank sunset ahead of ocean because the image and text clusters sit on opposite sides of the circle.
+Drag left and right in the sketch below to blend from raw unit vectors ($\alpha = 0$) to mean-centered vectors ($\alpha = 1$). The orange arrow is the text query "ocean", and the cobalt dots are three image candidates. Notice how the raw cosine bars rank sunset ahead of ocean because the image and text clusters sit on opposite sides of the circle.
 
 ```p5
 // @title Closing the modality gap by centering

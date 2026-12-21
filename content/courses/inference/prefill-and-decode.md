@@ -5,12 +5,12 @@ summary: "A request has two phases with opposite bottlenecks. Prompt processing 
 
 A chat request feels like one job, but the GPU does two different jobs. First it reads your whole prompt. Then it writes the answer one token at a time. The two jobs stress the hardware in opposite ways, and that split explains why the first word can take a moment to arrive while the rest of the reply streams quickly.
 
-Drag the amber handle to change the prompt length. The top bar is the time to do the arithmetic of prefill. The bottom bar is the time to read the model's weights once, which is the floor for every decoded token.
+Drag the orange handle to change the prompt length. The top bar is the time to do the arithmetic of prefill. The bottom bar is the time to read the model's weights once, which is the floor for every decoded token.
 
 ```p5
 // @title Prefill cost against prompt length
 // @height 340
-// @caption Drag the amber handle. Prefill time grows with the prompt. The weight-read floor does not.
+// @caption Drag the orange handle. Prefill time grows with the prompt. The weight-read floor does not.
 function sketch(p, size) {
   var maxTokens = 4000;
   var tokens = 1000;

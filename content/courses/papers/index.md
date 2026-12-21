@@ -78,4 +78,25 @@ lessons:
   - slug: efficient-memory-management-for-llm-serving-pagedattention
     title: "Efficient Memory Management for Large Language Model Serving with PagedAttention"
     minutes: 20
+  - slug: llama-open-foundation-models
+    title: "LLaMA: Open and Efficient Foundation Language Models"
+    minutes: 20
+  - slug: mistral-7b
+    title: "Mistral 7B"
+    minutes: 20
+  - slug: react-synergizing-reasoning-and-acting
+    title: "ReAct: Synergizing Reasoning and Acting in Language Models"
+    minutes: 18
+  - slug: tree-of-thoughts
+    title: "Tree of Thoughts: Deliberate Problem Solving with Large Language Models"
+    minutes: 20
+  - slug: self-rag-learning-to-retrieve-generate-critique
+    title: "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection"
+    minutes: 20
+  - slug: medusa-multiple-decoding-heads
+    title: "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads"
+    minutes: 18
+  - slug: eagle-speculative-sampling-with-features
+    title: "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty"
+    minutes: 20
 ---

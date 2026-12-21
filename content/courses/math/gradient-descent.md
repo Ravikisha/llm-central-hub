@@ -1,6 +1,6 @@
 ---
 title: "Gradients and gradient descent"
-summary: "A model is a function with millions of knobs. The gradient says which way each knob should turn, and descent turns them a little at a time."
+summary: "The gradient shows which way each parameter should move to lower the loss, and descent updates them step by step."
 ---
 
 Training a model means choosing its parameters so that a **loss** is small. The loss is one number that says how wrong the model is on its examples. Nobody can guess millions of good parameters by hand, so training searches for them. The search uses the slope of the loss, and this lesson shows how.

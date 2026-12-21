@@ -1,6 +1,6 @@
 ---
 title: "Word embeddings"
-summary: "A word becomes a short list of numbers chosen so that words used in similar contexts get similar lists. Cosine similarity measures how close two lists point."
+summary: "Words become short lists of learned numbers where similar contexts yield similar vectors, compared with cosine similarity."
 ---
 
 A model cannot do arithmetic on the word "cat". It needs numbers, and the numbers need to carry meaning, so that "cat" and "dog" are treated as related and "cat" and "car" are not. An **embedding** is a vector, a list of numbers, assigned to each word so that the geometry of the vectors reflects the meaning of the words.
@@ -10,7 +10,7 @@ Drag the words below. Each word is an arrow from the origin. The readout tells y
 ```p5
 // @title Drag words, read the cosine
 // @height 360
-// @caption Drag any word. The readout compares each arrow with the amber arrow for "cat". Pointing the same way gives values near 1.
+// @caption Drag any word. The readout compares each arrow with the orange arrow for "cat". Pointing the same way gives values near 1.
 function sketch(p, size) {
   var words = [
     { w: "cat", x: 0.9, y: 0.6 },

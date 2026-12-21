@@ -37,7 +37,8 @@ function sketch(p, size) {
   };
   p.mouseReleased = function () { drag = null; };
   p.keyPressed = function () {
-    if (p.key === "b" || p.key === "B") { yL = 1.5; yR = 5.5; }
+    if (p.mouseX < 0 || p.mouseX > p.width || p.mouseY < 0 || p.mouseY > p.height) return;
+    if (p.key === "b" || p.key === "B") { yL = 1.5; yR = 5.5; return false; }
   };
   p.draw = function () {
     p.background(250, 250, 251);
@@ -74,11 +75,15 @@ $$
 L(w, b) = \sum_{i=1}^{n} \bigl(y_i - (w x_i + b)\bigr)^2
 $$
 
-Here $n$ is the number of points, and the sum runs over all of them. **Least squares** means choosing $w$ and $b$ to make $L$ as small as possible. Calculus gives a closed form for the answer, with $\bar{x}$ and $\bar{y}$ the means of the $x$ and $y$ values:
+Here $n$ is the number of points, and the sum runs over all of them. **Least squares** means choosing $w$ and $b$ to make $L$ as small as possible. Taking the partial derivatives of $L$ with respect to $w$ and $b$ and setting both to zero gives a closed form for the answer, with $\bar{x}$ and $\bar{y}$ the means of the $x$ and $y$ values:
 
 $$
 w = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sum_i (x_i - \bar{x})^2}, \qquad b = \bar{y} - w\,\bar{x}
 $$
+
+Read the slope formula as a ratio of two summaries. The numerator measures whether $x$ and $y$ rise together relative to their averages: positive when high $x$ pairs with high $y$, negative when they move in opposite directions, and zero when there is no linear trend. The denominator measures how spread out the $x$ values are. Dividing scales the trend into units of $y$ per unit of $x$. Notice also that when you plug $x = \bar{x}$ into the fitted line, you get $\hat{y} = b + w\bar{x} = \bar{y}$, so the least-squares line always passes through the centre of the data, $(\bar{x}, \bar{y})$.
+
+When a model has many input features instead of one, the same least-squares rule still has an exact matrix solution, though inverting a large matrix becomes expensive. In those cases, fitting the line by stepping downhill against the gradient of $L$ reaches the same minimum without solving the matrix equation directly.
 
 ## Worked example
 

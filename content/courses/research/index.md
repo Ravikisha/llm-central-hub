@@ -48,4 +48,22 @@ lessons:
   - slug: statistical-testing-for-ml-papers
     title: "Statistical testing for ML papers"
     minutes: 18
+  - slug: sparse-models-research-direction
+    title: "Research direction: sparse models and conditional computation"
+    minutes: 20
+  - slug: long-context-memory-research-direction
+    title: "Research direction: long-context memory and KV-cache compression"
+    minutes: 20
+  - slug: cpu-gpu-cooperative-inference-direction
+    title: "Research direction: CPU-GPU cooperative inference"
+    minutes: 18
+  - slug: energy-efficient-serving-direction
+    title: "Research direction: energy-efficient LLM serving"
+    minutes: 18
+  - slug: agentic-workload-optimisation-direction
+    title: "Research direction: agentic workload optimisation"
+    minutes: 18
+  - slug: inference-cost-prediction-direction
+    title: "Research direction: inference cost prediction"
+    minutes: 18
 ---

@@ -120,6 +120,8 @@ print(Y.round(3))
 
 Decoder-only language models are a stack of identical blocks like this one, with a different set of weights in each block. The residual path is what allows very deep stacks to train, and the feedforward layers hold a large share of a model's parameters. Some recent designs replace the feedforward layer with a mixture of experts, which the last lesson covers.
 
+## Check yourself
+
 ```quiz
 {
   "questions": [

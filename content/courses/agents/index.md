@@ -48,4 +48,13 @@ lessons:
   - slug: human-in-the-loop-approvals
     title: "Human-in-the-loop approvals"
     minutes: 14
+  - slug: state-graph-agent-walkthrough
+    title: "State-graph agent walkthrough"
+    minutes: 16
+  - slug: agent-eval-harness-walkthrough
+    title: "Agent evaluation harness walkthrough"
+    minutes: 18
+  - slug: mcp-server-walkthrough
+    title: "MCP server walkthrough"
+    minutes: 16
 ---

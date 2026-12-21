@@ -7,12 +7,12 @@ Apply a matrix to an arbitrary vector and you get a vector pointing somewhere ne
 
 ## Turn the direction
 
-Drag around the centre of the canvas to turn the amber arrow $\mathbf{v}$. The blue arrow is $A\mathbf{v}$, where it lands after the matrix $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$. Watch the angle between them. The two grey lines are the special directions.
+Drag around the centre of the canvas to turn the orange arrow $\mathbf{v}$. The blue arrow is $A\mathbf{v}$, where it lands after the matrix $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$. Watch the angle between them. The two grey lines are the special directions.
 
 ```p5
 // @title Eigenvector direction under the matrix [[2, 1], [1, 2]]
 // @height 360
-// @caption Drag around the centre to turn the amber vector. The blue arrow lines up with it only along the two grey lines.
+// @caption Drag around the centre to turn the orange vector. The blue arrow lines up with it only along the two grey lines.
 function sketch(p, size) {
   var t = 0.3;
   var S = 36;
