@@ -108,4 +108,13 @@ lessons:
   - slug: switch-transformers
     title: "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity"
     minutes: 8
+  - slug: gpt-series-scaling-to-gpt-4-walkthrough
+    title: "From GPT-2 to GPT-4: Scaling, In-Context Learning and Technical Opacity"
+    minutes: 18
+  - slug: deepseek-v3-technical-report-walkthrough
+    title: "DeepSeek-V3 Technical Report: MLA, Auxiliary-Loss-Free MoE and FP8 Training"
+    minutes: 20
+  - slug: deepseek-r1-reasoning-via-rl-walkthrough
+    title: "DeepSeek-R1: Incentivizing Reasoning Capability via Reinforcement Learning"
+    minutes: 20
 ---

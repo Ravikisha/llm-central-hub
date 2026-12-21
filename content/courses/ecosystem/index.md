@@ -39,4 +39,13 @@ lessons:
   - slug: model-governance-and-audit-trails
     title: "Model governance and audit trails"
     minutes: 16
+  - slug: vector-database-selection-guide
+    title: "Vector database selection guide"
+    minutes: 16
+  - slug: open-model-licences-and-compliance
+    title: "Open model licences and compliance"
+    minutes: 15
+  - slug: edge-and-on-device-llm-deployment
+    title: "Edge and on-device LLM deployment"
+    minutes: 16
 ---

@@ -66,4 +66,13 @@ lessons:
   - slug: prompt-versioning-and-regression-tests
     title: "Prompt versioning and regression tests"
     minutes: 8
+  - slug: mlflow-experiment-tracking-walkthrough
+    title: "MLflow experiment tracking walkthrough"
+    minutes: 14
+  - slug: dvc-data-versioning-walkthrough
+    title: "DVC data versioning walkthrough"
+    minutes: 14
+  - slug: opentelemetry-tracing-for-llm-walkthrough
+    title: "OpenTelemetry tracing for LLM walkthrough"
+    minutes: 15
 ---
