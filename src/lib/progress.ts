@@ -8,6 +8,8 @@ import { useMemo, useSyncExternalStore } from "react";
  * Shape (v2):
  *   completed: lesson key ("course/lesson") -> time it was marked done (ms)
  *   quizzes:   quiz key ("course/lesson#hash") -> best score and attempt count
+ *   bookmarks: lesson key ("course/lesson") -> true when bookmarked
+ *   notes:     lesson key ("course/lesson") -> plain text note (max 2000 chars)
  *   last:      the lesson most recently opened, for "pick up where you left off"
  *
  * No account and no server. Export and import let a learner move the notebook
@@ -18,6 +20,7 @@ const KEY = "aihub:progress:v2";
 const LEGACY_KEY = "aihub:progress:v1";
 const EVENT = "aihub:progress";
 const FORMAT = "llm-central-hub/progress";
+export const MAX_NOTE_LENGTH = 2000;
 
 export interface QuizRecord {
   best: number;
@@ -29,10 +32,12 @@ export interface QuizRecord {
 export interface Progress {
   completed: Record<string, number>;
   quizzes: Record<string, QuizRecord>;
+  bookmarks?: Record<string, boolean>;
+  notes?: Record<string, string>;
   last?: string;
 }
 
-const EMPTY: Progress = { completed: {}, quizzes: {} };
+const EMPTY: Progress = { completed: {}, quizzes: {}, bookmarks: {}, notes: {} };
 
 function safeGet(key: string): string | null {
   try {
@@ -61,9 +66,29 @@ function normalise(input: unknown): Progress {
       };
     }
   }
+  const bookmarks: Record<string, boolean> = {};
+  const rawBookmarks =
+    p.bookmarks && typeof p.bookmarks === "object" && !Array.isArray(p.bookmarks)
+      ? (p.bookmarks as Record<string, unknown>)
+      : {};
+  for (const [k, v] of Object.entries(rawBookmarks)) {
+    if (v === true) bookmarks[k] = true;
+  }
+  const notes: Record<string, string> = {};
+  const rawNotes =
+    p.notes && typeof p.notes === "object" && !Array.isArray(p.notes)
+      ? (p.notes as Record<string, unknown>)
+      : {};
+  for (const [k, v] of Object.entries(rawNotes)) {
+    if (typeof v === "string" && v.trim().length > 0) {
+      notes[k] = v.slice(0, MAX_NOTE_LENGTH);
+    }
+  }
   return {
     completed,
     quizzes,
+    bookmarks,
+    notes,
     last: typeof p.last === "string" ? p.last : undefined,
   };
 }
@@ -134,6 +159,23 @@ export function setLessonDone(key: string, done: boolean) {
   write({ ...p, completed });
 }
 
+export function setBookmark(key: string, value: boolean) {
+  const p = read();
+  const bookmarks = { ...p.bookmarks };
+  if (value) bookmarks[key] = true;
+  else delete bookmarks[key];
+  write({ ...p, bookmarks });
+}
+
+export function setNote(key: string, text: string) {
+  const p = read();
+  const notes = { ...p.notes };
+  const clamped = text.slice(0, MAX_NOTE_LENGTH);
+  if (clamped.trim().length > 0) notes[key] = clamped;
+  else delete notes[key];
+  write({ ...p, notes });
+}
+
 export function markLastOpened(key: string) {
   const p = read();
   if (p.last !== key) write({ ...p, last: key });
@@ -197,6 +239,14 @@ export function importProgress(text: string): { ok: true; added: number } | { ok
       ? { best: Math.max(prev.best, q.best), total: q.total, attempts: prev.attempts + q.attempts, at: Math.max(prev.at, q.at) }
       : q;
   }
-  write({ completed, quizzes, last: current.last ?? incoming.last });
+  const bookmarks = { ...current.bookmarks };
+  for (const [k, v] of Object.entries(incoming.bookmarks ?? {})) {
+    if (v) bookmarks[k] = true;
+  }
+  const notes = { ...current.notes };
+  for (const [k, v] of Object.entries(incoming.notes ?? {})) {
+    if (!(k in notes) && v.trim().length > 0) notes[k] = v.slice(0, MAX_NOTE_LENGTH);
+  }
+  write({ completed, quizzes, bookmarks, notes, last: current.last ?? incoming.last });
   return { ok: true, added };
 }

@@ -222,3 +222,155 @@
   display: grid;
   gap: 8px;
 }
+
+/* ---------- Lesson bookmark and notes ---------- */
+
+.lesson-tools {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.lesson-tools__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lesson-tools__bookmark {
+  flex: 0 0 auto;
+}
+
+.lesson-tools__notes {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--md-shape-md);
+}
+
+.lesson-tools__notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lesson-tools__label {
+  color: var(--md-on-surface);
+}
+
+.lesson-tools__status {
+  color: var(--md-primary);
+  opacity: 0;
+  transition: opacity var(--md-duration-short) var(--md-easing-standard);
+}
+
+.lesson-tools__status.is-visible {
+  opacity: 1;
+}
+
+.lesson-tools__textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  resize: vertical;
+  border: 1px solid var(--md-outline);
+  border-radius: var(--md-shape-sm);
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+  font: 400 0.875rem/1.5 var(--md-font);
+  transition: border-color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.lesson-tools__textarea::placeholder {
+  color: var(--md-on-surface-variant);
+}
+
+.lesson-tools__textarea:focus-visible {
+  outline: none;
+  border-color: var(--md-primary);
+  box-shadow: var(--md-focus-ring);
+}
+
+.lesson-tools__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lesson-tools__count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Progress bookmarks section ---------- */
+
+.pg-bookmarks {
+  margin-top: 40px;
+}
+
+.pg-bookmarks__empty {
+  margin: 0;
+}
+
+.pg-bookmark-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.pg-bookmark {
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px;
+  margin: 0;
+  border-radius: var(--md-shape-lg);
+}
+
+.pg-bookmark__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pg-bookmark__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pg-bookmark__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pg-bookmark__title {
+  color: var(--md-on-surface);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.pg-bookmark__title:hover {
+  text-decoration: underline;
+}
+
+.pg-bookmark__note {
+  margin: 0;
+  padding-left: 24px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pg-bookmark__remove {
+  flex: 0 0 auto;
+}

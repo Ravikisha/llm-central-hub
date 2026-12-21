@@ -6,6 +6,7 @@ import { SITE_NAME } from "@/lib/site";
 const NAV_LINKS = [
   { href: "/courses", label: "Courses" },
   { href: "/#paths", label: "Paths" },
+  { href: "/map", label: "Map" },
   { href: "/progress", label: "Progress" },
   { href: "/about", label: "About" },
 ];

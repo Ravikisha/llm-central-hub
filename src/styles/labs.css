@@ -1,0 +1,164 @@
+/* Interactive labs hub (/labs).
+   Built on base.css primitives (md-card, md-btn, md-*) and tokens.css roles.
+   Accent colour arrives as --labs-accent and is used only for the subject marker. */
+
+.labs-page {
+  padding-top: 24px;
+  padding-bottom: 64px;
+}
+
+.labs-nav {
+  margin-bottom: 16px;
+}
+
+.labs-back {
+  margin-left: -12px;
+}
+
+.labs-back:focus-visible,
+.labs-card__link:focus-visible {
+  outline: none;
+  box-shadow: var(--md-focus-ring);
+  border-radius: var(--md-shape-full);
+}
+
+.labs-head {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.labs-head__eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  color: var(--md-on-surface-variant);
+}
+
+.labs-head__marker {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--md-shape-xs);
+  background: var(--labs-accent, var(--subject-eng));
+}
+
+.labs-head__code {
+  font-family: var(--md-font-mono);
+  color: var(--md-on-surface);
+}
+
+.labs-head__title,
+.labs-head__lede,
+.labs-head__meta {
+  margin: 0;
+}
+
+.labs-head__title {
+  color: var(--md-on-surface);
+}
+
+.labs-head__lede {
+  max-width: 65ch;
+  color: var(--md-on-surface-variant);
+}
+
+.labs-head__meta {
+  margin-top: 4px;
+  color: var(--md-on-surface-variant);
+}
+
+.labs-empty {
+  margin: 0;
+  color: var(--md-on-surface-variant);
+}
+
+.labs-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+
+.labs-grid > li {
+  min-width: 0;
+}
+
+.labs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  transition: box-shadow var(--md-duration-short) var(--md-easing-standard),
+    background-color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.labs-card:hover {
+  background: var(--md-surface-container-highest);
+  box-shadow: var(--md-elevation-1);
+}
+
+.labs-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--md-on-surface-variant);
+}
+
+.labs-card__index {
+  font-family: var(--md-font-mono);
+  color: var(--md-on-surface);
+}
+
+.labs-card__minutes {
+  color: var(--md-on-surface-variant);
+}
+
+.labs-card__title,
+.labs-card__summary {
+  margin: 0;
+}
+
+.labs-card__title {
+  color: var(--md-on-surface);
+}
+
+.labs-card__summary {
+  flex: 1;
+  color: var(--md-on-surface-variant);
+}
+
+.labs-card__actions {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.labs-card__badge {
+  padding: 4px 12px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+@media (max-width: 600px) {
+  .labs-page {
+    padding-top: 16px;
+    padding-bottom: 48px;
+  }
+
+  .labs-head {
+    margin-bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .labs-card {
+    transition: none;
+  }
+}

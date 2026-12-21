@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getCourses } from "@/lib/content";
 import { ProgressPanel } from "@/components/learn/ProgressPanel";
+import { BookmarksSection } from "@/components/learn/LessonTools";
 
 export const metadata: Metadata = {
   title: "Progress",
@@ -25,6 +26,7 @@ export default function ProgressPage() {
         </p>
       </header>
       <ProgressPanel courses={courses} />
+      <BookmarksSection courses={courses} />
     </main>
   );
 }

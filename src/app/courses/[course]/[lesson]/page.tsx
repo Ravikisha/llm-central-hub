@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { getCourses, getLesson, SUBJECTS } from "@/lib/content";
 import { Markdown } from "@/components/learn/Markdown";
 import { CompleteButton } from "@/components/learn/CompleteButton";
+import { LessonTools } from "@/components/learn/LessonTools";
 import { LessonSidebar } from "@/components/learn/LessonSidebar";
 import { LessonToc } from "@/components/learn/LessonToc";
 
@@ -59,6 +60,8 @@ export default async function LessonPage({ params }: { params: Params }) {
           </div>
           {lesson.available ? <CompleteButton lessonKey={key} /> : null}
         </div>
+
+        {lesson.available ? <LessonTools key={key} lessonKey={key} /> : null}
 
         <div className="lesson__progress-row">
           <span className="lesson__progress-label">
