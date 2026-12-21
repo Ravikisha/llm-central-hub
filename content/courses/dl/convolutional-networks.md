@@ -56,6 +56,7 @@ function sketch(p, size) {
     return false;
   };
   p.draw = function () {
+    ox = p.width - 30 - N * CELL;
     p.background(250, 250, 251);
     p.textSize(13);
     p.textAlign(p.LEFT, p.TOP);

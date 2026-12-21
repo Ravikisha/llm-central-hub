@@ -18,9 +18,10 @@ function sketch(p, size) {
              [6, 3, 0], [7, 2, 0], [8, 4, 0], [5, 2, 0], [8, 7, 0]];
   var P = { x: 1, y: 3 }, Q = { x: 9, y: 6 }, drag = null;
   function S() { return (Math.min(p.width, p.height) - 60) / 10; }
-  function X(x) { return 30 + x * S(); }
+  function ox() { return (p.width - 10 * S()) / 2; }
+  function X(x) { return ox() + x * S(); }
   function Y(y) { return p.height - 30 - y * S(); }
-  function wx(mx) { return (mx - 30) / S(); }
+  function wx(mx) { return (mx - ox()) / S(); }
   function wy(my) { return (p.height - 30 - my) / S(); }
   function dist(x, y) {
     var dx = Q.x - P.x, dy = Q.y - P.y, L = Math.hypot(dx, dy);

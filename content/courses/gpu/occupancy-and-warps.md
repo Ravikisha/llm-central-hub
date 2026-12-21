@@ -61,7 +61,7 @@ function sketch(p, size) {
     // Grid of 8 block rows x 8 warp columns
     var gy = 72;
     var gw = R - L;
-    var cellW = (gw - 70) / 8;
+    var cellW = (gw - 66 - 7 * gapX) / 8;
     var cellH = 16;
     var gapX = 4;
     var gapY = 4;

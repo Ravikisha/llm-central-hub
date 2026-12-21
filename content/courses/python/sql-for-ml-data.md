@@ -56,8 +56,8 @@ function sketch(p, size) {
   p.draw = function () {
     p.background(250, 250, 251);
     layoutButtons();
-    var L = 36, R = p.width - 36;
-    var cols = [L + 12, L + 96, L + 188, L + 286];
+    var L = 36, R = p.width - 36, TW = R - L;
+    var cols = [L + TW * 0.03, L + TW * 0.22, L + TW * 0.43, L + TW * 0.64];
     p.noStroke();
     p.fill(110, 118, 129);
     p.textSize(13);

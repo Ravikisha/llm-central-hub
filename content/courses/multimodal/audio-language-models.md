@@ -33,7 +33,8 @@ function sketch(p, size) {
   p.draw = function () {
     p.background(250, 250, 251);
     var W = p.width, H = p.height;
-    var left = 42, top = 46, plotW = Math.min(W * 0.48, 300), plotH = H - 108;
+    var plotW = Math.min(W * 0.48, 300), plotH = H - 108;
+    var left = Math.max(24, (W - (plotW + 30 + 140)) / 2), top = 46;
     function X(v) { return left + ((v + 0.2) / 1.8) * plotW; }
     function Y(v) { return top + ((0.2 - v) / 1.4) * plotH; }
     p.stroke(20, 24, 31, 30); p.strokeWeight(1);
@@ -92,16 +93,16 @@ function sketch(p, size) {
     p.fill(20, 24, 31);
     p.text(tps + " tokens/sec", px, top + 186);
     // Stage selector bar
-    var sy = H - 28;
+    var sy = H - 28, sL = 42, sR = W - 42;
     p.stroke(20, 24, 31, 30); p.strokeWeight(4);
-    p.line(left, sy, W - 24, sy);
-    var kx = left + ((stages - 1) / 2) * (W - 24 - left);
+    p.line(sL, sy, sR, sy);
+    var kx = sL + ((stages - 1) / 2) * (sR - sL);
     p.noStroke(); p.fill(255, 79, 31);
     p.circle(kx, sy, 12);
     p.fill(110, 118, 129); p.textAlign(p.LEFT, p.BOTTOM);
-    p.text("1 stage", left, sy - 8);
+    p.text("1 stage", sL, sy - 8);
     p.textAlign(p.RIGHT, p.BOTTOM);
-    p.text("3 stages", W - 24, sy - 8);
+    p.text("3 stages", sR, sy - 8);
   };
 }
 ```

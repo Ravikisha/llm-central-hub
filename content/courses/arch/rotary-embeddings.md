@@ -52,7 +52,7 @@ function sketch(p, size) {
     arrow(cx, cy, cx + qr[0] * s, cy - qr[1] * s, [255, 79, 31]);
     arrow(cx, cy, cx + kr[0] * s, cy - kr[1] * s, [36, 70, 216]);
     var d = qr[0] * kr[0] + qr[1] * kr[1];
-    var tx = p.width * 0.62, ty = p.height * 0.28;
+    var tx = p.width * 0.56, ty = p.height * 0.28;
     p.noStroke(); p.fill(20, 24, 31); p.textSize(13);
     p.textAlign(p.LEFT, p.TOP);
     p.text("query position m = " + m, tx, ty);
@@ -60,7 +60,7 @@ function sketch(p, size) {
     p.text("offset = " + off, tx, ty + 48);
     p.text("q . k = " + d.toFixed(3), tx, ty + 84);
     p.fill(110, 118, 129);
-    p.text("Mouse moves m. Up and down change the offset.", tx, ty + 120);
+    p.text("Mouse moves m. Up and down change the offset.", tx, ty + 120, p.width - tx - 20);
   };
 }
 ```

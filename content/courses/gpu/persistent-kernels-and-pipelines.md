@@ -54,7 +54,7 @@ function sketch(p, size) {
       p.text(t, X(t), p.height - 46);
       p.stroke(20, 24, 31, 30);
     }
-    var rowH = 30, y0 = 56;
+    var rowH = 30, y0 = 48 + (p.height - 102 - ((nK - 1) * rowH + 22)) / 2 - 2;
     for (var k = 0; k < nK; k++) {
       var y = y0 + k * rowH;
       p.noStroke();

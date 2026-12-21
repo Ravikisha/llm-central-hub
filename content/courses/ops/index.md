@@ -51,38 +51,14 @@ lessons:
   - slug: feature-flags-for-model-releases
     title: "Feature flags for model releases"
     minutes: 16
-  - slug: canary-releases-for-models
-    title: "Canary releases for models"
-    minutes: 8
-  - slug: ci-cd-for-models
-    title: "CI/CD for models"
-    minutes: 8
-  - slug: cost-and-capacity-planning
-    title: "Cost and capacity planning"
-    minutes: 8
-  - slug: data-versioning-and-lineage
-    title: "Data versioning and lineage"
-    minutes: 8
-  - slug: feature-stores-and-data-contracts
-    title: "Feature stores and data contracts"
-    minutes: 8
   - slug: gpu-cost-and-autoscaling
     title: "GPU cost and autoscaling"
-    minutes: 8
-  - slug: incident-response-for-llm-apps
-    title: "Incident response for LLM apps"
     minutes: 8
   - slug: load-testing-and-capacity
     title: "Load testing and capacity"
     minutes: 8
-  - slug: mlops-tool-landscape
-    title: "MLOps tool categories"
-    minutes: 8
   - slug: model-rollback-and-governance
     title: "Model rollback and governance"
-    minutes: 8
-  - slug: monitoring-llm-applications
-    title: "Monitoring LLM applications"
     minutes: 8
   - slug: observability-and-tracing
     title: "Observability and tracing"

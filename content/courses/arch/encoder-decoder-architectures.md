@@ -21,7 +21,7 @@ function sketch(p, size) {
   function layout() {
     cx = p.width * 0.25;
     cy = p.height * 0.5;
-    s = Math.min(p.width * 0.2, p.height * 0.3);
+    s = Math.min(p.width * 0.14, p.height * 0.3);
   }
   p.setup = function () {
     p.createCanvas(size.width(), size.height());

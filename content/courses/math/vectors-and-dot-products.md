@@ -19,11 +19,11 @@ function sketch(p, size) {
   var a = { x: 0.8, y: -0.5 };
   var b = { x: 1.0, y: 0.25 };
   var drag = false;
-  function unit() { return Math.min(p.width, p.height) * 0.24; }
-  function X(v) { return p.width * 0.32 + v.x * unit(); }
-  function Y(v) { return p.height * 0.55 - v.y * unit(); }
+  function unit() { return Math.min(p.width, p.height) * 0.21; }
+  function X(v) { return p.width * 0.5 + v.x * unit(); }
+  function Y(v) { return p.height * 0.52 - v.y * unit(); }
   function toWorld(mx, my) {
-    return { x: (mx - p.width * 0.32) / unit(), y: (p.height * 0.55 - my) / unit() };
+    return { x: (mx - p.width * 0.5) / unit(), y: (p.height * 0.52 - my) / unit() };
   }
   function arrow(x1, y1, x2, y2, r, g, b, w) {
     p.stroke(r, g, b); p.strokeWeight(w);

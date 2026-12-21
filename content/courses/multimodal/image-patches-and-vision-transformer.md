@@ -35,7 +35,11 @@ function sketch(p, size) {
     p.background(250, 250, 251);
     var P = sizes[k];
     var side = Math.min(p.width * 0.45, p.height - 90);
-    var x0 = 30, y0 = 40, cell = side / N;
+    var g = N / P, gap = 50;
+    var tc = Math.min(40, (p.height - 80) / g, (p.width - side - gap - 40) / g);
+    var tokW = g * tc;
+    var x0 = Math.max(20, (p.width - (side + gap + tokW)) / 2);
+    var y0 = 40, cell = side / N;
     p.noStroke();
     for (var r = 0; r < N; r++) {
       for (var c = 0; c < N; c++) {
@@ -50,12 +54,11 @@ function sketch(p, size) {
       }
     }
     // tokens: one teal square per patch, laid out in the patch grid
-    var g = N / P, tx0 = x0 + side + 50;
-    var tc = Math.min(40, (p.width - tx0 - 20) / g);
+    var tx0 = x0 + side + gap, ty0 = y0 + (side - tokW) / 2;
     p.noStroke(); p.fill(14, 140, 122);
     for (var a = 0; a < g; a++) {
       for (var b = 0; b < g; b++) {
-        p.rect(tx0 + b * tc, y0 + a * tc, tc - 3, tc - 3);
+        p.rect(tx0 + b * tc, ty0 + a * tc, tc - 3, tc - 3);
       }
     }
     p.fill(20, 24, 31); p.textSize(13); p.textAlign(p.LEFT, p.TOP);

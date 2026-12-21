@@ -63,25 +63,4 @@ lessons:
   - slug: warp-shuffles-and-reductions
     title: "Warp shuffles and register reductions"
     minutes: 18
-  - slug: cuda-graphs-and-launch-overhead
-    title: "CUDA graphs and launch overhead"
-    minutes: 8
-  - slug: custom-attention-kernel-walkthrough
-    title: "Walking through a custom attention kernel"
-    minutes: 8
-  - slug: memory-hierarchy-and-bandwidth
-    title: "Memory hierarchy and bandwidth"
-    minutes: 8
-  - slug: mixed-precision-on-gpus
-    title: "Mixed precision on GPUs"
-    minutes: 8
-  - slug: nccl-and-collective-communication
-    title: "NCCL and collective communication"
-    minutes: 8
-  - slug: occupancy-and-warps
-    title: "Occupancy and warps"
-    minutes: 8
-  - slug: profiling-gpu-kernels
-    title: "Profiling GPU kernels"
-    minutes: 8
 ---

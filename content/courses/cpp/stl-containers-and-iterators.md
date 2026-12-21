@@ -20,7 +20,10 @@ function sketch(p, size) {
     "One node per element: 12 heap allocations, prev/next pointers add 16 B per float."
   ];
 
-  function btnRect(i) { return { x: 24 + i * 126, y: 20, w: 114, h: 32 }; }
+  function btnRect(i) {
+    var sx = (p.width - (3 * 114 + 2 * 12)) / 2;
+    return { x: sx + i * 126, y: 20, w: 114, h: 32 };
+  }
   function inR(mx, my, r) { return mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h; }
 
   p.setup = function () {
@@ -52,7 +55,7 @@ function sketch(p, size) {
     var L = 24, R = p.width - 24, W = R - L;
     if (mode === 0) {
       var cw = Math.min(44, (W - 20) / 12);
-      var bx = L + 10, by = 118;
+      var bx = (p.width - cw * 12) / 2, by = 118;
       p.stroke(14, 140, 122); p.strokeWeight(2); p.fill(14, 140, 122, 20);
       p.rect(bx - 6, by - 10, cw * 12 + 12, 62, 6);
       p.noStroke(); p.fill(14, 140, 122); p.textAlign(p.LEFT, p.BOTTOM);
@@ -67,13 +70,14 @@ function sketch(p, size) {
       p.text("Contiguous iterator: pointer arithmetic jumps straight to element k.", bx - 6, by + 64);
     } else if (mode === 1) {
       var mapY = 92, chunkY = 170;
-      p.noStroke(); p.fill(110, 118, 129); p.textAlign(p.LEFT, p.CENTER);
-      p.text("Map of chunk pointers", L, mapY - 12);
       var chunkGap = 18;
       var chunkW = Math.min(180, (W - chunkGap * 2) / 3);
+      var dx0 = (p.width - (3 * chunkW + 2 * chunkGap)) / 2;
+      p.noStroke(); p.fill(110, 118, 129); p.textAlign(p.LEFT, p.CENTER);
+      p.text("Map of chunk pointers", dx0, mapY - 12);
       for (var c = 0; c < 3; c++) {
-        var mx = L + c * 92;
-        var cx = L + c * (chunkW + chunkGap);
+        var cx = dx0 + c * (chunkW + chunkGap);
+        var mx = cx + (chunkW - 76) / 2;
         p.stroke(255, 79, 31); p.strokeWeight(1.5); p.fill(255, 79, 31, 20);
         p.rect(mx, mapY, 76, 26, 4);
         p.noStroke(); p.fill(20, 24, 31); p.textAlign(p.CENTER, p.CENTER);
@@ -91,13 +95,14 @@ function sketch(p, size) {
         }
       }
       p.noStroke(); p.fill(110, 118, 129); p.textAlign(p.LEFT, p.TOP);
-      p.text("Random-access iterator: fast push_front/back, illustrative 4-float chunks.", L, chunkY + 60);
+      p.text("Random-access iterator: fast push_front/back, illustrative 4-float chunks.", dx0, chunkY + 60);
     } else {
       var cols = 4, cellNw = Math.min(118, (W - 3 * 22) / 4);
+      var lx0 = (p.width - (cols * cellNw + (cols - 1) * 22)) / 2;
       var rows = 3, rh = 56;
       for (var n = 0; n < 12; n++) {
         var row = Math.floor(n / cols), col = n % cols;
-        var nx = L + col * (cellNw + 22);
+        var nx = lx0 + col * (cellNw + 22);
         var ny = 82 + row * rh;
         p.stroke(255, 79, 31); p.strokeWeight(1.5); p.fill(255, 79, 31, 18);
         p.rect(nx, ny, cellNw, 36, 4);
@@ -113,7 +118,7 @@ function sketch(p, size) {
         }
       }
       p.noStroke(); p.fill(110, 118, 129); p.textAlign(p.LEFT, p.TOP);
-      p.text("Bidirectional iterator: scattered heap nodes, up to 12 cache lines.", L, 250);
+      p.text("Bidirectional iterator: scattered heap nodes, up to 12 cache lines.", lx0, 250);
     }
 
     p.noStroke(); p.fill(20, 24, 31); p.textAlign(p.LEFT, p.CENTER);

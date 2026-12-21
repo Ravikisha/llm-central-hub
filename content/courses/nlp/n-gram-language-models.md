@@ -22,18 +22,20 @@ function sketch(p, size) {
     [0, 0, 0, 0, 0, 2],
     [0, 0, 0, 0, 0, 1]
   ];
-  var sel = 1, ch = 26, y0 = 50, x0 = 100;
+  var sel = 1, ch = 26, y0 = 50;
   var barMax = 0;
   function cellW() { return Math.min(44, (p.width - 130) / 6); }
+  function getX0() { return (p.width - (cellW() * cols.length + 50)) / 2 + 50; }
   p.setup = function () { p.createCanvas(size.width(), size.height()); p.textFont("sans-serif"); };
   p.mousePressed = function () {
+    var x0 = getX0();
     var r = Math.floor((p.mouseY - y0) / ch);
-    if (r >= 0 && r < rows.length && p.mouseX > 10 && p.mouseX < x0 + cellW() * cols.length) sel = r;
+    if (r >= 0 && r < rows.length && p.mouseX > x0 - 54 && p.mouseX < x0 + cellW() * cols.length) sel = r;
   };
   p.draw = function () {
     p.background(250, 250, 251);
-    var cw = cellW();
-    barMax = p.width * 0.45;
+    var cw = cellW(), x0 = getX0();
+    barMax = Math.min(p.width * 0.45, p.width - x0 - 64);
     p.noStroke(); p.textSize(13);
     p.fill(110, 118, 129); p.textAlign(p.CENTER, p.CENTER);
     for (var c = 0; c < cols.length; c++) {
@@ -44,7 +46,7 @@ function sketch(p, size) {
     for (var r = 0; r < rows.length; r++) {
       p.noStroke();
       p.fill(255, 79, 31, r === sel ? 40 : 0);
-      p.rect(10, y0 + ch * r, x0 + cw * cols.length - 10, ch);
+      p.rect(x0 - 54, y0 + ch * r, cw * cols.length + 54, ch);
       p.fill(20, 24, 31); p.textAlign(p.RIGHT, p.CENTER);
       p.text(rows[r], x0 - 10, y0 + ch * r + ch / 2);
       for (var c2 = 0; c2 < cols.length; c2++) {
@@ -57,7 +59,7 @@ function sketch(p, size) {
     }
     var yb = y0 + ch * rows.length + 40;
     p.noStroke(); p.fill(20, 24, 31); p.textAlign(p.LEFT, p.TOP);
-    p.text("Probability of the next word after \"" + rows[sel] + "\"", 14, yb - 26);
+    p.text("Probability of the next word after \"" + rows[sel] + "\"", x0 - 54, yb - 26);
     for (var k = 0; k < cols.length; k++) {
       var prob = total > 0 ? counts[sel][k] / total : 0;
       var yy = yb + 22 * k;

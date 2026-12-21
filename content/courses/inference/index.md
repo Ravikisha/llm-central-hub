@@ -69,16 +69,4 @@ lessons:
   - slug: latency-slos-ttft-and-tpot
     title: "Latency SLOs: TTFT and TPOT"
     minutes: 16
-  - slug: continuous-batching-internals
-    title: "Continuous batching internals"
-    minutes: 8
-  - slug: prefix-caching-and-kv-reuse
-    title: "Prefix caching and KV reuse"
-    minutes: 8
-  - slug: speculative-decoding-math
-    title: "Speculative decoding math"
-    minutes: 8
-  - slug: tensor-and-pipeline-parallel-inference
-    title: "Tensor and pipeline parallel inference"
-    minutes: 8
 ---

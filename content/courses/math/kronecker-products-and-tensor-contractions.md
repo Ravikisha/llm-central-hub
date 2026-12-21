@@ -16,8 +16,11 @@ function sketch(p, size) {
   var selR = 0, selC = 1, cellA = 54, cellB = 40, cellK = 44;
   p.setup = function () { p.createCanvas(size.width(), size.height()); p.textFont("sans-serif"); };
   function layout() {
-    var ax = 28, ay = 86;
-    return { ax: ax, ay: ay, bx: ax + cellA * 2 + 34, by: 100, kx: p.width - cellK * 4 - 30, ky: 68 };
+    var gapOp = 34, gapEq = 46;
+    var totalW = cellA * 2 + gapOp + cellB * 2 + gapEq + cellK * 4;
+    var ax = (p.width - totalW) / 2, ay = 86;
+    var bx = ax + cellA * 2 + gapOp;
+    return { ax: ax, ay: ay, bx: bx, by: 100, kx: bx + cellB * 2 + gapEq, ky: 68 };
   }
   p.mousePressed = function () {
     var L = layout();

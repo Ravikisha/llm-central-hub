@@ -78,6 +78,14 @@ for (const d of dirs) {
     if (!interactive.some((b) => b.lang === "p5" || b.lang === "mermaid")) warn(f, "no diagram or sketch");
     blocks.forEach((b) => checkBlock(f, b));
   }
+  const listed = (c.lessons ?? []).map((l) => l.slug);
+  const dupes = listed.filter((s, i) => listed.indexOf(s) !== i);
+  for (const s of new Set(dupes)) err(cf, `slug listed twice: ${s}`);
+  for (const file of fs.readdirSync(path.join(ROOT, d.name))) {
+    if (!file.endsWith(".md") || file === "index.md") continue;
+    const slug = file.slice(0, -3);
+    if (!listed.includes(slug)) err(`${d.name}/${file}`, "lesson file not listed in index.md (would not be served)");
+  }
 }
 
 console.log(`Checked ${dirs.length} courses, ${lessons} written lessons (${interactiveLessons} with interactive blocks).`);

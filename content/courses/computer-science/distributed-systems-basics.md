@@ -20,12 +20,17 @@ function sketch(p, size) {
     p.createCanvas(size.width(), size.height());
     p.textFont("sans-serif");
   };
+  function ctrlX() {
+    var cw = p.width > 420 ? 420 : 192;
+    return Math.max(24, (p.width - cw) / 2);
+  }
   function buttons() {
+    var bx = ctrlX();
     return [
-      { id: "w-", x: 120, y: 205 },
-      { id: "w+", x: 174, y: 205 },
-      { id: "r-", x: 120, y: 245 },
-      { id: "r+", x: 174, y: 245 }
+      { id: "w-", x: bx + 114, y: 205 },
+      { id: "w+", x: bx + 166, y: 205 },
+      { id: "r-", x: bx + 114, y: 245 },
+      { id: "r+", x: bx + 166, y: 245 }
     ];
   }
   p.mousePressed = function () {
@@ -78,13 +83,14 @@ function sketch(p, size) {
       p.text(tag, x + boxW / 2, by + bh / 2 + 12);
     }
 
+    var baseX = ctrlX();
     p.fill(20, 24, 31);
     p.textAlign(p.LEFT, p.CENTER);
-    p.text("Write quorum W", L, 218);
-    p.text("Read quorum R", L, 258);
+    p.text("Write quorum W", baseX, 218);
+    p.text("Read quorum R", baseX, 258);
     p.textAlign(p.CENTER, p.CENTER);
-    p.text(W, 160, 218);
-    p.text(R, 160, 258);
+    p.text(W, baseX + 153, 218);
+    p.text(R, baseX + 153, 258);
 
     var bs = buttons();
     for (var j = 0; j < bs.length; j++) {
@@ -98,7 +104,7 @@ function sketch(p, size) {
       p.text(b.id.charAt(1), b.x + btnSize / 2, b.y + btnSize / 2);
     }
 
-    var tx = 230;
+    var tx = baseX + 210;
     if (p.width > 420) {
       p.fill(110, 118, 129);
       p.textAlign(p.LEFT, p.CENTER);

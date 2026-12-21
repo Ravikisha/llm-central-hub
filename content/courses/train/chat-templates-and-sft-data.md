@@ -38,7 +38,8 @@ function sketch(p, size) {
   }
   function btnRect(i) {
     var gap = 10, bw = Math.min(165, (p.width - 40 - 2 * gap) / 3);
-    return { x: 20 + i * (bw + gap), y: 20, w: bw, h: 32 };
+    var sx = (p.width - (bw * 3 + 2 * gap)) / 2;
+    return { x: sx + i * (bw + gap), y: 20, w: bw, h: 32 };
   }
   p.mousePressed = function () {
     for (var i = 0; i < 3; i++) {
@@ -98,10 +99,12 @@ function sketch(p, size) {
     p.textAlign(p.LEFT, p.TOP);
     p.fill(14, 140, 122);
     p.text("Start token (context only)", 20, barY + 28);
+    p.textAlign(p.CENTER, p.TOP);
     p.fill(255, 79, 31);
-    p.text("Loss active", 210, barY + 28);
+    p.text("Loss active", p.width / 2, barY + 28);
+    p.textAlign(p.RIGHT, p.TOP);
     p.fill(110, 118, 129);
-    p.text("Masked (-100)", 320, barY + 28);
+    p.text("Masked (-100)", p.width - 20, barY + 28);
   };
 }
 ```

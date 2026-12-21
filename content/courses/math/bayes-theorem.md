@@ -26,7 +26,9 @@ function sketch(p, size) {
     var sp = Math.round(sens * sick);
     var hp = Math.round(fpr * (N - sick));
     var cs = Math.min((p.height - 60) / COLS, (p.width * 0.55) / COLS);
-    var x0 = 30, y0 = 30;
+    var gridW = COLS * cs;
+    var x0 = Math.max(20, (p.width - (gridW + 24 + 190)) / 2);
+    var y0 = (p.height - gridW) / 2;
     p.noStroke();
     for (var i = 0; i < N; i++) {
       var col = i % COLS, row = Math.floor(i / COLS);

@@ -20,9 +20,10 @@ function sketch(p, size) {
   p.setup = function () { p.createCanvas(size.width(), size.height()); p.textFont("sans-serif"); };
   function btnRect(i) {
     var gap = 8, bw = Math.min(150, (p.width - 40 - 2 * gap) / 3);
-    return { x: 20 + i * (bw + gap), y: 18, w: bw, h: 30 };
+    var sx = (p.width - (bw * 3 + 2 * gap)) / 2;
+    return { x: sx + i * (bw + gap), y: 18, w: bw, h: 30 };
   }
-  function sliderRect() { return { x: 170, y: 64, w: Math.min(220, p.width - 240), h: 16 }; }
+  function sliderRect() { return { x: 170, y: 64, w: Math.max(120, p.width - 194), h: 16 }; }
   function updateL() {
     var s = sliderRect();
     L = Math.round(8 + p.constrain((p.mouseX - s.x) / s.w, 0, 1) * 8);
@@ -103,8 +104,10 @@ function sketch(p, size) {
     p.textAlign(p.LEFT, p.TOP);
     p.text("Rows: " + rows.length + "   Slots: " + slots + "   Padding waste: " + waste.toFixed(1) + "%   Row 1 leaked pairs: " + leaked, 20, p.height - 46);
     p.fill(14, 140, 122); p.text("Valid same-doc", 20, p.height - 24);
-    p.fill(255, 79, 31); p.text("Cross-doc leak", 140, p.height - 24);
-    p.fill(110, 118, 129); p.text("Blocked / pad", 260, p.height - 24);
+    p.textAlign(p.CENTER, p.TOP);
+    p.fill(255, 79, 31); p.text("Cross-doc leak", p.width / 2, p.height - 24);
+    p.textAlign(p.RIGHT, p.TOP);
+    p.fill(110, 118, 129); p.text("Blocked / pad", p.width - 20, p.height - 24);
   };
 }
 ```

@@ -48,8 +48,10 @@ function sketch(p, size) {
   }
   p.draw = function () {
     p.background(250, 250, 251);
-    var cell = Math.min(p.width * 0.55, p.height - 70) / n;
-    var gx = 30, gy = 40;
+    var cell = Math.min(p.width * 0.48, p.height - 70) / n;
+    var gridW = n * cell;
+    var gx = Math.max(20, (p.width - (gridW + 30 + 250)) / 2);
+    var gy = (p.height - gridW) / 2;
     for (var i = 0; i < n; i++) {
       for (var j = 0; j < n; j++) {
         var t = val(i, j) / scale;

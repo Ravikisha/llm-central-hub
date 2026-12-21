@@ -86,14 +86,16 @@ function sketch(p, size) {
       p.textAlign(p.CENTER, p.TOP);
       p.text("W" + (i + 1), x + w / 2, B + 6);
     }
-    var lx = L;
+    var legW = 0;
+    for (k = 0; k < 4; k++) { legW += 14 + p.textWidth(names[k]) + (k < 3 ? 18 : 0); }
+    var lx = Math.max(16, (p.width - legW) / 2);
     p.textAlign(p.LEFT, p.CENTER);
     for (k = 0; k < 4; k++) {
       p.fill(cols[k][0], cols[k][1], cols[k][2]);
       p.rect(lx, 18, 10, 10);
       p.fill(20, 24, 31);
       p.text(names[k], lx + 14, 23);
-      lx += Math.max(130, p.textWidth(names[k]) + 28);
+      lx += 14 + p.textWidth(names[k]) + 18;
     }
     var cur = weeks[sel];
     p.stroke(20, 24, 31, 30);

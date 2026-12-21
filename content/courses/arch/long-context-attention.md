@@ -28,7 +28,9 @@ function sketch(p, size) {
     p.background(250, 250, 251);
     var pad = 40;
     var cell = Math.min((p.height - 2 * pad) / N, (p.width * 0.5 - pad) / N);
-    var gx = pad, gy = pad;
+    var gridW = N * cell;
+    var gx = Math.max(pad, (p.width - (gridW + 30 + 200)) / 2);
+    var gy = (p.height - gridW) / 2;
     var pairs = 0;
     p.textSize(13);
     p.textAlign(p.CENTER, p.CENTER);
