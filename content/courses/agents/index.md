@@ -57,4 +57,19 @@ lessons:
   - slug: mcp-server-walkthrough
     title: "MCP server walkthrough"
     minutes: 16
+  - slug: agent-security-and-prompt-injection
+    title: "Agent security and prompt injection"
+    minutes: 8
+  - slug: multi-agent-coordination-and-consensus
+    title: "Multi-agent coordination and consensus"
+    minutes: 8
+  - slug: planning-mdps-and-tree-search
+    title: "Planning, MDPs and tree search"
+    minutes: 8
+  - slug: reasoning-architectures-cot-and-tot
+    title: "Reasoning architectures: chain of thought and tree of thoughts"
+    minutes: 8
+  - slug: self-consistency-and-reflection
+    title: "Self-consistency and reflection"
+    minutes: 8
 ---

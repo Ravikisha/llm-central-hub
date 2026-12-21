@@ -39,4 +39,10 @@ lessons:
   - slug: capstone-production-platform
     title: "Capstone: production platform"
     minutes: 25
+  - slug: capstone-agent-with-evals
+    title: "Capstone: agent with evals"
+    minutes: 8
+  - slug: capstone-multimodal-search
+    title: "Capstone: multimodal search"
+    minutes: 8
 ---

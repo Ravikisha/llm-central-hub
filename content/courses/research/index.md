@@ -84,4 +84,37 @@ lessons:
   - slug: research-direction-continual-learning
     title: "Research direction: continual learning"
     minutes: 20
+  - slug: ai-systems-research-lab
+    title: "AI systems research lab: measuring attention scaling"
+    minutes: 8
+  - slug: curriculum-map-and-knowledge-graph
+    title: "Curriculum map and knowledge graph"
+    minutes: 8
+  - slug: experimental-design-and-baselines
+    title: "Experimental design and baselines"
+    minutes: 8
+  - slug: how-to-read-an-ml-paper
+    title: "How to read an ML paper"
+    minutes: 8
+  - slug: induction-heads-and-circuits
+    title: "Induction heads and circuits"
+    minutes: 8
+  - slug: peer-review-and-rebuttals
+    title: "Peer review and rebuttals"
+    minutes: 8
+  - slug: research-direction-adaptive-computation
+    title: "Research direction: adaptive computation"
+    minutes: 8
+  - slug: research-direction-distributed-kv-cache
+    title: "Research direction: distributed KV cache"
+    minutes: 8
+  - slug: research-direction-memory-efficient-attention
+    title: "Research direction: memory-efficient attention"
+    minutes: 8
+  - slug: sparse-autoencoders-and-superposition
+    title: "Sparse autoencoders and superposition"
+    minutes: 8
+  - slug: writing-a-research-note
+    title: "Writing a research note"
+    minutes: 8
 ---

@@ -57,4 +57,31 @@ lessons:
   - slug: build-a-minimal-inference-engine
     title: "Project: build a minimal inference engine"
     minutes: 25
+  - slug: build-a-chat-token-budget-manager
+    title: "Project: build a chat token budget manager"
+    minutes: 8
+  - slug: build-a-diffusion-toy
+    title: "Project: build a diffusion toy"
+    minutes: 8
+  - slug: build-a-kv-cache-quantizer
+    title: "Project: build a KV cache quantizer"
+    minutes: 8
+  - slug: build-a-lora-adapter-from-scratch
+    title: "Project: build a LoRA adapter from scratch"
+    minutes: 8
+  - slug: build-a-multimodal-embedding-search
+    title: "Project: build a multimodal embedding search"
+    minutes: 8
+  - slug: build-a-sparse-autoencoder-probe
+    title: "Project: build a sparse autoencoder probe"
+    minutes: 8
+  - slug: build-a-speculative-decoder-simulator
+    title: "Project: build a speculative decoder simulator"
+    minutes: 8
+  - slug: build-a-tiny-retrieval-benchmark
+    title: "Project: build a tiny retrieval benchmark"
+    minutes: 8
+  - slug: build-an-eval-regression-gate
+    title: "Project: build an eval regression gate"
+    minutes: 8
 ---

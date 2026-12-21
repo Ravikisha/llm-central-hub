@@ -99,4 +99,58 @@ lessons:
   - slug: eagle-speculative-sampling-with-features
     title: "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty"
     minutes: 20
+  - slug: adam-a-method-for-stochastic-optimization
+    title: "Adam: A Method for Stochastic Optimization"
+    minutes: 8
+  - slug: an-image-is-worth-16x16-words
+    title: "An Image is Worth 16x16 Words (ViT)"
+    minutes: 8
+  - slug: batch-normalization
+    title: "Batch Normalization"
+    minutes: 8
+  - slug: bert-pretraining-deep-bidirectional
+    title: "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+    minutes: 8
+  - slug: chain-of-thought-prompting
+    title: "Chain-of-Thought Prompting"
+    minutes: 8
+  - slug: deep-residual-learning
+    title: "Deep Residual Learning (ResNet)"
+    minutes: 8
+  - slug: efficient-estimation-of-word-representations
+    title: "Efficient Estimation of Word Representations (Word2Vec)"
+    minutes: 8
+  - slug: flashattention-io-aware-exact-attention
+    title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+    minutes: 8
+  - slug: language-models-are-few-shot-learners
+    title: "Language Models are Few-Shot Learners (GPT-3)"
+    minutes: 8
+  - slug: lora-low-rank-adaptation
+    title: "LoRA: Low-Rank Adaptation of Large Language Models"
+    minutes: 8
+  - slug: reproduce-adam-on-a-toy-problem
+    title: "Reproduce Adam on a toy quadratic"
+    minutes: 8
+  - slug: reproduce-attention-scaling
+    title: "Reproduce attention scaling measurements"
+    minutes: 8
+  - slug: reproduce-batchnorm-statistics
+    title: "Reproduce BatchNorm training and inference statistics"
+    minutes: 8
+  - slug: reproduce-chinchilla-fit
+    title: "Reproduce a Chinchilla power-law fit"
+    minutes: 8
+  - slug: reproduce-lora-rank-math
+    title: "Reproduce LoRA rank arithmetic"
+    minutes: 8
+  - slug: scaling-laws-for-neural-language-models
+    title: "Scaling Laws for Neural Language Models"
+    minutes: 8
+  - slug: sentence-bert
+    title: "Sentence-BERT"
+    minutes: 8
+  - slug: switch-transformers
+    title: "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity"
+    minutes: 8
 ---

@@ -57,4 +57,13 @@ lessons:
   - slug: evaluation-pipelines-in-ci
     title: "Evaluation pipelines in CI"
     minutes: 16
+  - slug: building-evals-that-matter
+    title: "Building evals that matter"
+    minutes: 8
+  - slug: choosing-a-model-for-a-task
+    title: "Choosing a model for a task"
+    minutes: 8
+  - slug: llm-application-architecture
+    title: "LLM application architecture"
+    minutes: 8
 ---

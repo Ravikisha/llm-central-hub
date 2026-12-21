@@ -99,4 +99,19 @@ lessons:
   - slug: causal-inference-intro
     title: "Causal inference and do-calculus"
     minutes: 20
+  - slug: ab-testing-and-experimental-power
+    title: "A/B testing and experimental power"
+    minutes: 8
+  - slug: bayesian-estimation-and-map
+    title: "Bayesian estimation and MAP"
+    minutes: 8
+  - slug: bootstrap-and-permutation-tests
+    title: "Bootstrap and permutation tests"
+    minutes: 8
+  - slug: hypothesis-testing-and-p-values
+    title: "Hypothesis testing and p-values"
+    minutes: 8
+  - slug: statistical-learning-theory
+    title: "Statistical learning theory"
+    minutes: 8
 ---
