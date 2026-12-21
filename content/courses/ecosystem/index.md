@@ -33,4 +33,10 @@ lessons:
   - slug: emerging-ai-technologies-survey
     title: "Emerging AI technologies survey"
     minutes: 15
+  - slug: data-labelling-and-synthetic-pipelines
+    title: "Data labelling and synthetic pipelines"
+    minutes: 16
+  - slug: model-governance-and-audit-trails
+    title: "Model governance and audit trails"
+    minutes: 16
 ---

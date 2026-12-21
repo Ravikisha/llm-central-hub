@@ -3,7 +3,7 @@ title: "FlashAttention and IO-aware attention"
 summary: "FlashAttention computes exact attention in tiles with a running softmax, keeping the score matrix inside fast on-chip memory."
 ---
 
-Attention is exact arithmetic, but on a GPU the bottleneck is often not arithmetic at all. It is moving numbers. For a long prompt, the naive algorithm writes a score matrix that is much larger than the inputs, reads it back, and writes it again. FlashAttention, from the 2022 paper *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness*, reorders the same computation so that most of that traffic never happens.
+Attention is exact arithmetic, but on a GPU the bottleneck is often not arithmetic at all. It is moving numbers. For a long prompt, the naive algorithm writes a score matrix that is much larger than the inputs, reads it back, and writes it again. FlashAttention, from Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra and Christopher Ré's 2022 paper *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness*, reorders the same computation so that most of that traffic never happens.
 
 The picture below shows the idea. The score matrix is split into tiles, and each tile is handled while it sits in fast on-chip memory.
 
@@ -40,9 +40,9 @@ Take one query with four scores, $[1.0,\ 2.0,\ 3.0,\ 0.5]$, and four one-dimensi
 
 Block A has scores $[1.0, 2.0]$. Its maximum is $m_A = 2.0$. Its sum is $l_A = e^{-1} + 1 = 1.367879$. Its unnormalised output is $o_A = 1 \cdot e^{-1} + 2 \cdot 1 = 2.367879$.
 
-Block B has scores $[3.0, 0.5]$. Its maximum is $m_B = 3.0$, so $l_B = 1 + e^{-2.5} = 1.082085$ and $o_B = 3 + 4 e^{-2.5} = 3.328339$.
+Block B has scores $[3.0, 0.5]$. Its maximum is $m_B = 3.0$, so $l_B = 1 + e^{-2.5} = 1.082085$ and $o_B = 3 + 4 e^{-2.5} = 3.328340$.
 
-Now merge. The new maximum is $3.0$. Block A's numbers must be rescaled by $e^{2.0 - 3.0} = 0.367879$. So $l = 1.367879 \times 0.367879 + 1.082085 = 1.585300$, and $o = 2.367879 \times 0.367879 + 3.328339 = 4.199434$. The output is $4.199434 / 1.585300 = 2.648984$.
+Now merge. The new maximum is $3.0$. Block A's numbers must be rescaled by $e^{2.0 - 3.0} = 0.367879$. So $l = 1.367879 \times 0.367879 + 1.082085 = 1.585300$, and $o = 2.367879 \times 0.367879 + 3.328340 = 4.199434$. The output is $4.199434 / 1.585300 = 2.648984$.
 
 The full softmax over all four scores gives the same answer, $2.648984$. Block B needed no correction because it held the maximum. If the blocks were fed in the other order, the correction would fall on the newer block instead, and the result would still match. Adding $l_A + l_B$ without the correction gives $2.449964$, which is wrong, and that is the mistake the correction prevents.
 

@@ -158,7 +158,7 @@ for feature, name in [(0, "hours studied"), (1, "hours slept")]:
 print("best split:", best[1], "<=", best[2], "with weighted gini", round(best[0], 3))
 ```
 
-The output matches the worked example. It starts with `root gini: 0.5` and `root entropy: 1.0`. The line for `hours studied <= 2.5` shows a weighted Gini of `0.25`, and the final line reads `best split: hours studied <= 2.5 with weighted gini 0.25`. The printed `0.444` and `0.5` values are the same ones the table in the worked example gives for the other questions.
+The output matches the worked example. It starts with `root gini: 0.5` and `root entropy: 1.0`. The line for `hours studied <= 2.5` shows a weighted Gini of `0.25`, and the final line reads `best split: hours studied <= 2.5 with weighted gini 0.25`. The printed `0.444` and `0.5` values are the same ones the worked example gives for the other questions.
 
 ## Where this shows up in LLMs
 

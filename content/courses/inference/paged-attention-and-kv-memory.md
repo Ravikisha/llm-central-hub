@@ -28,7 +28,7 @@ Servers do not know how long an answer will be, so the simple allocator reserves
 
 Paged allocation cuts the cache into fixed-size **blocks**, each holding a set number of tokens, such as 16. A request receives blocks only as it grows. Token number $t$ lives in logical block $\lfloor t / 16 \rfloor$, at offset $t \bmod 16$ inside that block. The **block table** maps each logical block index to a physical block somewhere in GPU memory. The physical blocks do not need to sit next to each other, and the attention kernel reads through the table to find them.
 
-This is the central idea of *Efficient Memory Management for Large Language Model Serving with PagedAttention* (2023), the paper that introduced paged attention in the vLLM serving system. The name borrows from virtual memory in operating systems, where a page table does the same job for programs.
+This is the central idea of *Efficient Memory Management for Large Language Model Serving with PagedAttention* (2023) by Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang and Ion Stoica, the paper that introduced paged attention in the vLLM serving system. The name borrows from virtual memory in operating systems, where a page table does the same job for programs.
 
 ## Internal fragmentation, now small
 

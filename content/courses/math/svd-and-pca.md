@@ -48,7 +48,7 @@ function sketch(p, size) {
       p.line(0, Y(i), p.width, Y(i));
     }
     p.noFill(); p.strokeWeight(1.5);
-    curve(function (t) { return [Math.cos(t), Math.sin(t)]; }, [150, 156, 166]);
+    curve(function (t) { return [Math.cos(t), Math.sin(t)]; }, [110, 118, 129]);
     curve(function (t) { return apply([Math.cos(t), Math.sin(t)]); }, [36, 70, 216]);
     // The longest and shortest images of unit vectors are the two axes.
     var big = null, small = null, bigN = -1, smallN = 1e9;

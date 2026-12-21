@@ -66,4 +66,22 @@ lessons:
   - slug: inference-cost-prediction-direction
     title: "Research direction: inference cost prediction"
     minutes: 18
+  - slug: research-direction-hardware-aware-architecture
+    title: "Research direction: hardware-aware architecture"
+    minutes: 20
+  - slug: research-direction-moe-routing
+    title: "Research direction: MoE routing"
+    minutes: 20
+  - slug: research-direction-energy-aware-scheduling
+    title: "Research direction: energy-aware scheduling"
+    minutes: 18
+  - slug: research-direction-reasoning-model-inference
+    title: "Research direction: reasoning-model inference"
+    minutes: 20
+  - slug: research-direction-model-compression
+    title: "Research direction: model compression"
+    minutes: 20
+  - slug: research-direction-continual-learning
+    title: "Research direction: continual learning"
+    minutes: 20
 ---

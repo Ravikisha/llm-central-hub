@@ -1,6 +1,6 @@
 ---
 title: "Prefill and decode"
-summary: "A request has two phases with opposite bottlenecks. Prompt processing is limited by arithmetic, token generation by memory reads. Knowing which is which explains latency."
+summary: "A request has two phases: prompt processing is compute-bound, while token generation is memory-bound. Knowing which dominates explains latency."
 ---
 
 A chat request feels like one job, but the GPU does two different jobs. First it reads your whole prompt. Then it writes the answer one token at a time. The two jobs stress the hardware in opposite ways, and that split explains why the first word can take a moment to arrive while the rest of the reply streams quickly.

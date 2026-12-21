@@ -183,6 +183,7 @@ Choosing $k$ is harder. $J$ always drops as $k$ grows (with $k = n$ every point 
 ## Where this shows up in LLMs
 
 Modern retrieval systems turn text into **embeddings**, which are lists of numbers where nearby vectors mean similar text (the word embeddings lesson in the NLP course covers how they are learned). Clustering those vectors with k-means is a quick way to group a large set of documents by topic, or to pick a small set of representative examples to review.
+
 ## Check yourself
 
 ```quiz
