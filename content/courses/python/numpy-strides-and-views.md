@@ -65,8 +65,12 @@ function sketch(p, size) {
     }
 
     var R = m.shape[0], C = m.shape[1];
-    var cs = Math.min(44, (p.width - 80) / C, 160 / R);
-    var gx = (p.width - cs * C) / 2, gy = 76;
+    var slotW = Math.min(42, (p.width - 48) / 12);
+    var bx = (p.width - slotW * 12) / 2, by = p.height - 86;
+    var gridTop = 74, gridBot = by - 26;
+    var cs = Math.min(44, (p.width - 80) / C, 160 / R, (gridBot - gridTop) / R);
+    var gx = (p.width - cs * C) / 2;
+    var gy = Math.round(gridTop + (gridBot - gridTop - cs * R) / 2);
     var hr = -1, hc = -1, hOff = -1;
     for (var r = 0; r < R; r++) {
       for (var c = 0; c < C; c++) {
@@ -80,9 +84,6 @@ function sketch(p, size) {
     p.fill(110, 118, 129);
     p.textAlign(p.CENTER, p.CENTER);
     p.text("shape (" + R + ", " + C + ")   strides (" + m.strides[0] + ", " + m.strides[1] + ") bytes", p.width / 2, 60);
-
-    var slotW = Math.min(42, (p.width - 48) / 12);
-    var bx = (p.width - slotW * 12) / 2, by = p.height - 86;
     for (r = 0; r < R; r++) {
       for (c = 0; c < C; c++) {
         var off = m.base + r * m.strides[0] + c * m.strides[1];

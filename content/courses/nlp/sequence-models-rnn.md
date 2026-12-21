@@ -73,8 +73,8 @@ function sketch(p, size) {
   p.mouseDragged = setW;
   p.draw = function () {
     p.background(250, 250, 251);
-    var h = 0, left = 50, base = p.height - 60, top = 90;
-    var cellW = (p.width - 80) / steps, barMax = base - top;
+    var h = 0, left = 40, base = p.height - 60, top = 90;
+    var cellW = (p.width - 2 * left) / steps, barMax = base - top;
     p.noStroke();
     for (var t = 0; t < steps; t++) {
       var x = t === 0 ? 1 : 0;

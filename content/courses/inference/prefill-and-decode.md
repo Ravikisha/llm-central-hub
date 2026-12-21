@@ -35,22 +35,26 @@ function sketch(p, size) {
     var prefillMs = 2 * params * tokens / (peak * 1000) * 1000;   // ms
     var readMs = params * 2 / bwGBs * 1000;                       // ms, 14 GB at 1000 GB/s
     var scale = 200;                                              // ms across the full bar
+    var barH = 26;
+    var gap = Math.min(90, Math.max(56, p.height * 0.27));
+    var y1 = Math.round(p.height / 2 - (gap + barH) / 2);
+    var y2 = y1 + gap;
     p.noStroke();
     p.fill(20, 24, 31);
     p.textSize(13);
     p.text("Prompt length: " + tokens + " tokens", left, 30);
     p.fill(20, 24, 31, 30);
-    p.rect(left, 80, barW, 26);
+    p.rect(left, y1, barW, barH);
     p.fill(255, 79, 31);
-    p.rect(left, 80, barW * p.constrain(prefillMs / scale, 0, 1), 26);
+    p.rect(left, y1, barW * p.constrain(prefillMs / scale, 0, 1), barH);
     p.fill(20, 24, 31);
-    p.text("Prefill arithmetic: " + prefillMs.toFixed(1) + " ms", left, 74);
+    p.text("Prefill arithmetic: " + prefillMs.toFixed(1) + " ms", left, y1 - 6);
     p.fill(20, 24, 31, 30);
-    p.rect(left, 170, barW, 26);
+    p.rect(left, y2, barW, barH);
     p.fill(36, 70, 216);
-    p.rect(left, 170, barW * p.constrain(readMs / scale, 0, 1), 26);
+    p.rect(left, y2, barW * p.constrain(readMs / scale, 0, 1), barH);
     p.fill(20, 24, 31);
-    p.text("Reading all weights once (one decode step): " + readMs.toFixed(1) + " ms", left, 164);
+    p.text("Reading all weights once (one decode step): " + readMs.toFixed(1) + " ms", left, y2 - 6);
     p.fill(110, 118, 129);
     p.text("Bars share one scale, 0 to 200 ms. Prefill becomes compute-bound at about 300 tokens.", left, p.height - 40);
   };

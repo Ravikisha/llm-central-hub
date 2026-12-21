@@ -46,11 +46,12 @@ function sketch(p, size) {
     p.background(250, 250, 251);
     var r = sim(4, numStreams);
     var L = 76, R = p.width - 20, maxT = 25;
+    var topY = 52, botY = p.height - 62;
     function X(t) { return L + (t / maxT) * (R - L); }
     p.stroke(20, 24, 31, 30);
     p.strokeWeight(1);
     for (var t = 0; t <= 24; t += 4) {
-      p.line(X(t), 52, X(t), p.height - 62);
+      p.line(X(t), topY, X(t), botY);
       p.noStroke();
       p.fill(110, 118, 129);
       p.textSize(13);
@@ -59,30 +60,32 @@ function sketch(p, size) {
       p.stroke(20, 24, 31, 30);
     }
     var rows = ["H2D copy", "Compute", "D2H copy"];
-    var ys = [76, 134, 192];
+    var rowH = 30, rowStep = Math.min(58, Math.max(36, (botY - topY - rowH) / 2));
+    var y0 = Math.round((topY + botY - (2 * rowStep + rowH)) / 2);
+    var ys = [y0, y0 + rowStep, y0 + 2 * rowStep];
     for (var i = 0; i < 3; i++) {
       p.noStroke();
       p.fill(20, 24, 31);
       p.textAlign(p.RIGHT, p.CENTER);
-      p.text(rows[i], L - 10, ys[i] + 15);
+      p.text(rows[i], L - 10, ys[i] + rowH / 2);
     }
     for (var j = 0; j < r.items.length; j++) {
       var it = r.items[j];
       p.noStroke();
       p.fill(255, 79, 31);
-      p.rect(X(it.hs), ys[0], X(it.he) - X(it.hs) - 1, 30, 3);
+      p.rect(X(it.hs), ys[0], X(it.he) - X(it.hs) - 1, rowH, 3);
       p.fill(36, 70, 216);
-      p.rect(X(it.ks), ys[1], X(it.ke) - X(it.ks) - 1, 30, 3);
+      p.rect(X(it.ks), ys[1], X(it.ke) - X(it.ks) - 1, rowH, 3);
       p.fill(14, 140, 122);
-      p.rect(X(it.ds), ys[2], X(it.de) - X(it.ds) - 1, 30, 3);
+      p.rect(X(it.ds), ys[2], X(it.de) - X(it.ds) - 1, rowH, 3);
       p.fill(250, 250, 251);
       p.textAlign(p.CENTER, p.CENTER);
-      p.text("c" + it.c, (X(it.hs) + X(it.he)) / 2, ys[0] + 15);
-      p.text("c" + it.c, (X(it.ks) + X(it.ke)) / 2, ys[1] + 15);
-      p.text("c" + it.c, (X(it.ds) + X(it.de)) / 2, ys[2] + 15);
+      p.text("c" + it.c, (X(it.hs) + X(it.he)) / 2, ys[0] + rowH / 2);
+      p.text("c" + it.c, (X(it.ks) + X(it.ke)) / 2, ys[1] + rowH / 2);
+      p.text("c" + it.c, (X(it.ds) + X(it.de)) / 2, ys[2] + rowH / 2);
     }
     p.stroke(20, 24, 31);
-    p.line(X(r.total), 52, X(r.total), p.height - 62);
+    p.line(X(r.total), topY, X(r.total), botY);
     p.noStroke();
     p.fill(20, 24, 31);
     p.textAlign(p.LEFT, p.TOP);

@@ -31,15 +31,18 @@ function sketch(p, size) {
   };
   p.draw = function () {
     p.background(250, 250, 251);
-    var scale = Math.min(p.width, p.height) / 7.5;
-    var cx = p.width * 0.42;
-    var cy = p.height * 0.62;
+    var topPad = 36;
+    var botPad = 34;
+    var sidePad = 24;
+    var scale = Math.min((p.width - 2 * sidePad) / 7.5, (p.height - topPad - botPad) / 7.0);
+    var cx = p.width / 2 - 0.45 * scale;
+    var cy = topPad + (p.height - topPad - botPad) / 2 + 0.2 * scale;
     function sx(x) { return cx + x * scale; }
     function sy(y) { return cy - y * scale; }
     p.stroke(20, 24, 31, 30);
     p.strokeWeight(1);
     p.line(20, cy, p.width - 20, cy);
-    p.line(cx, 20, cx, p.height - 20);
+    p.line(cx, topPad, cx, p.height - botPad);
     p.noFill();
     p.stroke(14, 140, 122);
     p.strokeWeight(2.5);

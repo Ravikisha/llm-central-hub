@@ -43,13 +43,14 @@ function sketch(p, size) {
     var q = temper();
     var kept = keptByTopP(q);
     var base_y = p.height - 60, sc = p.height - 150;
-    var slot = (p.width - 100) / 5;
+    var margin = 50;
+    var slot = (p.width - 2 * margin) / 5;
     p.stroke(20, 24, 31, 60); p.strokeWeight(1);
-    p.line(50, base_y, p.width - 50, base_y);
+    p.line(margin, base_y, p.width - margin, base_y);
     p.noStroke();
     var mass = 0, entropy = 0;
     for (var i = 0; i < 5; i++) {
-      var x = 60 + i * slot + 14, h = q[i] * sc;
+      var x = margin + i * slot + 14, h = q[i] * sc;
       if (kept[i]) p.fill(255, 79, 31, 230); else p.fill(110, 118, 129, 180);
       p.rect(x, base_y - h, slot - 28, h);
       if (kept[i]) mass += q[i];
