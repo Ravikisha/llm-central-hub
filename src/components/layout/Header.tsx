@@ -1,3 +1,4 @@
+import { Logo } from "@/components/brand/Logo";
 import Link from "next/link";
 import { getSearchIndex } from "@/lib/content";
 import { NavMenu, Search } from "./Search";
@@ -22,7 +23,7 @@ export function Header() {
     <header className="top-bar">
       <div className="top-bar__inner">
         <Link href="/" className="wordmark" aria-label={`${SITE_NAME} home`}>
-          <span className="wordmark__mark" aria-hidden="true" />
+          <Logo className="wordmark__mark" />
           <span className="wordmark__text">{SITE_NAME}</span>
         </Link>
         <nav className="top-bar__nav" aria-label="Main">

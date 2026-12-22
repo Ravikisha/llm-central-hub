@@ -1,11 +1,16 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getCourses } from "@/lib/content";
 import { ProgressPanel } from "@/components/learn/ProgressPanel";
 import { BookmarksSection } from "@/components/learn/LessonTools";
 
 export const metadata: Metadata = {
-  title: "Progress",
-  description: "Your completed lessons and quiz scores, kept in this browser.",
+  ...pageMeta({
+    title: "Progress",
+    description: "Your completed lessons and quiz scores, kept in this browser.",
+    path: "/progress",
+  }),
+  robots: { index: false },
 };
 
 export default function ProgressPage() {

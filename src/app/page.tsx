@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/brand/JsonLd";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import type { CSSProperties } from "react";
 import { getCourses, getSearchIndex, SUBJECTS } from "@/lib/content";
 import { PATHS } from "@/lib/paths";
@@ -6,6 +9,8 @@ import { HERO_SKETCH } from "@/lib/sketches/hero";
 import { P5Sketch } from "@/components/blocks/P5Sketch";
 import { ContinueCard } from "@/components/learn/ContinueCard";
 import { CourseList } from "@/components/learn/CourseList";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const courses = getCourses();
@@ -16,6 +21,16 @@ export default function Home() {
 
   return (
     <main id="main" className="home">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: SITE_NAME,
+          url: SITE_URL,
+          description: SITE_DESCRIPTION,
+          inLanguage: "en",
+        }}
+      />
       <section className="home__hero" aria-labelledby="home-title">
         <div className="home__intro">
           <h1 id="home-title" className="md-display-medium home__title">

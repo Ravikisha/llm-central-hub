@@ -36,12 +36,9 @@
 }
 
 .wordmark__mark {
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
-  border-radius: var(--md-shape-sm);
-  background: radial-gradient(circle, var(--md-primary) 0 38%, transparent 40%),
-    var(--md-primary-container);
 }
 
 .wordmark__text {

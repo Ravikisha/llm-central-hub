@@ -1,12 +1,14 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { getCourse, getLesson, SUBJECTS } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Labs",
-  description: "Guided experiments with interactive sketches and Python.",
-};
+export const metadata: Metadata = pageMeta({
+    title: "Interactive AI and machine learning labs",
+    description: "Guided experiments with interactive sketches and Python.",
+    path: "/labs",
+  });
 
 export default function LabsPage() {
   const course = getCourse("labs");

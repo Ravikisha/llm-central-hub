@@ -1,11 +1,13 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getCourses, SUBJECTS, type Subject } from "@/lib/content";
 import { CourseList, type SubjectOption } from "@/components/learn/CourseList";
 
-export const metadata: Metadata = {
-  title: "Courses",
-  description: "Every course, in order, with its lessons and how far you have got.",
-};
+export const metadata: Metadata = pageMeta({
+    title: "All AI, ML and LLM courses",
+    description: "Every course, in order, with its lessons and how far you have got.",
+    path: "/courses",
+  });
 
 export default function CoursesPage() {
   const courses = getCourses();

@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/brand/JsonLd";
+import { absoluteUrl, breadcrumbs, pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,10 +23,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { course, lesson } = await params;
   const page = getLesson(course, lesson);
   if (!page) return {};
-  return {
+  return pageMeta({
     title: page.lesson.title,
     description: page.summary || page.course.summary,
-  };
+    path: `/courses/${course}/${lesson}`,
+    image: `/courses/${course}/opengraph-image`,
+    type: "article",
+  });
 }
 
 export default async function LessonPage({ params }: { params: Params }) {
@@ -47,6 +52,28 @@ export default async function LessonPage({ params }: { params: Params }) {
       />
 
       <article id="main" className="lesson__main">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "LearningResource",
+            name: lesson.title,
+            headline: lesson.title,
+            description: summary || course.summary,
+            url: absoluteUrl(`/courses/${key}`),
+            inLanguage: "en",
+            isAccessibleForFree: true,
+            timeRequired: `PT${lesson.minutes}M`,
+            educationalLevel: course.level,
+            isPartOf: { "@type": "Course", name: course.title, url: absoluteUrl(`/courses/${course.slug}`) },
+          }}
+        />
+        <JsonLd
+          data={breadcrumbs([
+            ["Courses", "/courses"],
+            [course.title, `/courses/${course.slug}`],
+            [lesson.title, `/courses/${key}`],
+          ])}
+        />
         <p className="lesson__crumb">
           <Link href="/courses">Courses</Link> / <Link href={`/courses/${course.slug}`}>{course.code}</Link>
         </p>

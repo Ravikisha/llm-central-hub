@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -9,11 +10,11 @@ import {
   PREREQUISITES,
 } from "@/lib/graph";
 
-export const metadata: Metadata = {
-  title: "Knowledge map",
-  description:
-    "How every course builds on the ones before it, from Python and maths to compilers and capstones.",
-};
+export const metadata: Metadata = pageMeta({
+    title: "AI learning roadmap: course knowledge map",
+    description: "How every course builds on the ones before it, from Python and maths to compilers and capstones.",
+    path: "/map",
+  });
 
 const NODE_W = 208;
 const NODE_H = 76;

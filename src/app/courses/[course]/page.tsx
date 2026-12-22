@@ -1,3 +1,6 @@
+import { JsonLd } from "@/components/brand/JsonLd";
+import { absoluteUrl, breadcrumbs, pageMeta } from "@/lib/seo";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
@@ -12,7 +15,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ course: string }> }): Promise<Metadata> {
   const { course } = await params;
   const c = getCourse(course);
-  return c ? { title: c.title, description: c.summary } : {};
+  return c
+    ? pageMeta({
+        title: c.title,
+        description: c.summary,
+        path: `/courses/${c.slug}`,
+        image: `/courses/${c.slug}/opengraph-image`,
+      })
+    : {};
 }
 
 export default async function CoursePage({ params }: { params: Promise<{ course: string }> }) {
@@ -26,6 +36,25 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
 
   return (
     <main id="main" className="wide course-page">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Course",
+          name: course.title,
+          description: course.summary,
+          url: absoluteUrl(`/courses/${course.slug}`),
+          inLanguage: "en",
+          isAccessibleForFree: true,
+          educationalLevel: course.level,
+          provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+        }}
+      />
+      <JsonLd
+        data={breadcrumbs([
+          ["Courses", "/courses"],
+          [course.title, `/courses/${course.slug}`],
+        ])}
+      />
       <header
         className="md-card course-head"
         style={{ "--course-accent": `var(--subject-${course.subject})` } as CSSProperties}

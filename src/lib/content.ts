@@ -137,7 +137,8 @@ export function getLesson(courseSlug: string, lessonSlug: string): LessonPage | 
   let summary = "";
   if (lesson.available) {
     const parsed = matter(
-      fs.readFileSync(path.join(ROOT, courseSlug, `${lessonSlug}.md`), "utf8"),
+      // A Windows checkout has CRLF endings, which the block metadata parser does not expect.
+      fs.readFileSync(path.join(ROOT, courseSlug, `${lessonSlug}.md`), "utf8").replace(/\r\n/g, "\n"),
     );
     body = parsed.content;
     summary = parsed.data.summary ?? "";

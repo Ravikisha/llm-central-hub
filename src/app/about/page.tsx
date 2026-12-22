@@ -1,10 +1,12 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: `What ${SITE_NAME} teaches, and how it is built.`,
-};
+export const metadata: Metadata = pageMeta({
+    title: "About",
+    description: `What ${SITE_NAME} teaches, and how it is built.`,
+    path: "/about",
+  });
 
 export default function About() {
   return (
