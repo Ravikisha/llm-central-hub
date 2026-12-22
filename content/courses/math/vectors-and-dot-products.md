@@ -9,12 +9,12 @@ A **vector** is an ordered list of numbers. Read it as an arrow from the origin 
 
 ## Two arrows, one number
 
-Drag the orange arrow below. The blue arrow stays put. The green segment is the shadow the orange arrow casts onto the blue one: the **projection**. Watch the number in the corner.
+Drag the orange arrow below. The blue arrow stays put. The thick teal segment is the shadow the orange arrow casts onto the blue one: the **projection**. Watch the number in the corner.
 
 ```p5
 // @title Dot product as projection
 // @height 340
-// @caption Drag the orange vector. The green segment is the shadow of a on b. Its length times the length of b is the dot product.
+// @caption Drag the orange vector. The thick teal segment is the shadow of a on b. Its length times the length of b is the dot product.
 function sketch(p, size) {
   var a = { x: 0.8, y: -0.5 };
   var b = { x: 1.0, y: 0.25 };
@@ -60,12 +60,12 @@ function sketch(p, size) {
     p.fill(20, 24, 31); p.textSize(14); p.textAlign(p.LEFT, p.TOP);
     p.text("a · b = " + dot.toFixed(2), 14, 12);
     p.fill(110, 118, 129); p.textSize(12);
-    p.text("orange a, blue b, green shadow of a on b", 14, 34);
+    p.text("orange a, blue b, teal shadow of a on b", 14, 34);
   };
 }
 ```
 
-Dragging the orange arrow shows the key fact. When it points close to blue, the green shadow is nearly as long as the arrow itself, and the dot product is large. When it points at right angles to blue, the shadow shrinks to a point and the dot product is zero.
+Dragging the orange arrow shows the key fact. When it points close to blue, the teal shadow is nearly as long as the arrow itself, and the dot product is large. When it points at right angles to blue, the shadow shrinks to a point and the dot product is zero.
 
 ## The idea
 

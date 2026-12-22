@@ -279,7 +279,7 @@ print(
 
 ## Where this shows up in LLMs
 
-The general [KL divergence](/courses/math/kl-divergence-and-mle) is $D_{\mathrm{KL}}(P \| Q) = \int \ln \frac{dP}{dQ}\,dP$ when $P \ll Q$ (else $+\infty$). When generative models occupy disjoint manifolds, $P \not\ll Q$ so KL saturates, motivating [Optimal transport and Wasserstein distance](/courses/math/optimal-transport-and-wasserstein). In RLHF and off-policy reinforcement learning, importance ratios are discrete Radon-Nikodym derivatives $\pi_\theta(a \mid s) / \pi_{\text{old}}(a \mid s)$.
+The general [KL divergence](/courses/math/kl-divergence-and-mle) is $D_{\mathrm{KL}}(P \| Q) = \int \ln \frac{dP}{dQ}\,dP$ when $P \ll Q$ (else $+\infty$). When generative models occupy disjoint manifolds, $P \not\ll Q$, so KL is infinite (and [Jensen-Shannon divergence](/courses/math/jensen-shannon-divergence-and-perplexity) saturates), motivating [Optimal transport and Wasserstein distance](/courses/math/optimal-transport-and-wasserstein). In RLHF and off-policy reinforcement learning, importance ratios are discrete Radon-Nikodym derivatives $\pi_\theta(a \mid s) / \pi_{\text{old}}(a \mid s)$.
 
 ## Check yourself
 

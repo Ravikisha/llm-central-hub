@@ -17,7 +17,7 @@ The curve below is a toy loss with two valleys. Where you start decides which on
 // @caption Too large a learning rate and the ball overshoots between the valleys. Too small and it crawls. Click to restart from another point.
 function sketch(p, size) {
   var lr = 0.08, w = -2.1, trail = [];
-  var X0 = -2.5, X1 = 2.5, Y0 = -2.6, Y1 = 2.2;
+  var X0 = -2.5, X1 = 2.5, Y0 = -3.6, Y1 = 2.2;
   function f(x) { return 0.25 * x * x * x * x - 1.5 * x * x + 0.5 * x; }
   function df(x) { return x * x * x - 3 * x + 0.5; }
   function sx(x) { return (x - X0) / (X1 - X0) * p.width; }

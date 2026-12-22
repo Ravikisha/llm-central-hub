@@ -110,7 +110,7 @@ function sketch(p, size) {
     }
     p.fill(110, 118, 129); p.textAlign(p.CENTER, p.TOP);
     for (var t = -2; t <= 3; t++) { p.text(t, X(t), B + 6); }
-    p.text("x (blue: mixture target, black line: envelope M q(x))", (L + R) / 2, B + 24);
+    p.text("x (blue: mixture target, flat line: envelope M q(x))", (L + R) / 2, B + 24);
   };
 }
 ```

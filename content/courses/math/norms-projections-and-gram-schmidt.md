@@ -7,12 +7,12 @@ Many machine learning questions ask two things: how big is a vector, and what is
 
 ## See the shadow of a point
 
-Drag anywhere on the canvas to move the black point $p$. The blue line passes through the origin. The orange dot is the point on that line closest to $p$, which is the shadow $p$ casts on the line when light falls straight down onto it. The orange segment joining $p$ to its shadow is perpendicular to the line. Watch how the number $t$ changes.
+Drag anywhere on the canvas to move the point $p$. The blue line passes through the origin. The orange dot is the point on that line closest to $p$, which is the shadow $p$ casts on the line when light falls straight down onto it. The orange segment joining $p$ to its shadow is perpendicular to the line. Watch how the number $t$ changes.
 
 ```p5
 // @title The closest point on a line is the shadow
 // @height 340
-// @caption Drag the black point. The orange dot is its closest point on the blue line, and the orange segment meets the line at a right angle.
+// @caption Drag the point p. The orange dot is its closest point on the blue line, and the orange segment meets the line at a right angle.
 function sketch(p, size) {
   var S = 60;                       // pixels per unit
   var ux = 0.894, uy = 0.447;       // unit vector along the line
