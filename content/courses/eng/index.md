@@ -57,4 +57,13 @@ lessons:
   - slug: evaluation-pipelines-in-ci
     title: "Evaluation pipelines in CI"
     minutes: 16
+  - slug: structured-output-validation-walkthrough
+    title: "Structured output validation walkthrough"
+    minutes: 16
+  - slug: llm-cost-and-latency-budgeting
+    title: "LLM cost and latency budgeting"
+    minutes: 16
+  - slug: human-in-the-loop-review-design
+    title: "Human-in-the-loop review design"
+    minutes: 16
 ---

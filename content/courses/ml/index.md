@@ -54,4 +54,13 @@ lessons:
   - slug: calibration-and-uncertainty
     title: "Calibration and uncertainty"
     minutes: 16
+  - slug: bagging-and-random-forests-walkthrough
+    title: "Bagging and random forests walkthrough"
+    minutes: 20
+  - slug: principal-component-regression-walkthrough
+    title: "Principal component regression walkthrough"
+    minutes: 18
+  - slug: hyperparameter-search-and-bayesian-optimisation
+    title: "Hyperparameter search and Bayesian optimisation"
+    minutes: 20
 ---

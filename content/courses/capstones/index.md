@@ -45,4 +45,7 @@ lessons:
   - slug: capstone-document-intelligence-pipeline
     title: "Capstone: document intelligence pipeline"
     minutes: 25
+  - slug: capstone-research-assistant-with-citations
+    title: "Capstone: research assistant with citations"
+    minutes: 25
 ---

@@ -45,4 +45,13 @@ lessons:
   - slug: neural-tangent-kernel-and-double-descent
     title: "Neural tangent kernel and double descent"
     minutes: 20
+  - slug: dropout-and-stochastic-regularisation
+    title: "Dropout and stochastic regularisation"
+    minutes: 18
+  - slug: learning-rate-schedules-and-warmup
+    title: "Learning rate schedules and warmup"
+    minutes: 16
+  - slug: mixed-precision-training-basics
+    title: "Mixed precision training basics"
+    minutes: 18
 ---
