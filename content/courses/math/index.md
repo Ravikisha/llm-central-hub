@@ -120,6 +120,9 @@ lessons:
   - slug: analysis-of-variance
     title: "Analysis of variance"
     minutes: 20
+  - slug: bias-variance-decomposition
+    title: "Bias-variance decomposition"
+    minutes: 20
   - slug: ab-testing-and-experimental-power
     title: "A/B testing and experimental power"
     minutes: 8
@@ -168,6 +171,12 @@ lessons:
   - slug: lagrange-and-kkt
     title: "Lagrange multipliers and KKT conditions"
     minutes: 20
+  - slug: floating-point-and-numerical-stability
+    title: "Floating-point arithmetic and numerical stability"
+    minutes: 20
+  - slug: vanishing-and-exploding-gradients
+    title: "Vanishing and exploding gradients"
+    minutes: 22
   - slug: combinatorics-and-recurrences
     title: "Combinatorics and recurrence relations"
     minutes: 18
@@ -179,6 +188,9 @@ lessons:
     minutes: 20
   - slug: fourier-transform-and-fft
     title: "Fourier transform and the FFT"
+    minutes: 20
+  - slug: signal-processing-essentials
+    title: "Signal processing essentials: sampling, convolution, and the STFT"
     minutes: 20
   - slug: differential-equations-intro
     title: "Differential equations from first principles"
