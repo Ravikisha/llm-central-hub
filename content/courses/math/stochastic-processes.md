@@ -1,9 +1,9 @@
 ---
 title: "Stochastic processes"
-summary: "Random variables indexed by time model sequential uncertainty, from random walks and Poisson arrivals to martingales and Brownian motion."
+summary: "Random variables indexed by time model sequential uncertainty, from random walks and the Markov property to Poisson arrivals."
 ---
 
-A single random variable describes one uncertain outcome, such as a sampled token. Real systems unfold over time: errors drift across training steps, requests arrive at random intervals, and noise corrupts data in diffusion models. A stochastic process indexes those outcomes by time, building on [Markov chains and MCMC](/courses/math/markov-chains-and-mcmc).
+A single random variable describes one uncertain outcome, such as a sampled token. Real systems unfold over time: errors drift across training steps, requests arrive at random intervals, and noise corrupts data in diffusion models. A stochastic process indexes those outcomes by time, building on [Markov chains and MCMC](/courses/math/markov-chains-and-mcmc). This lesson covers random walks, the Markov property and Poisson processes; [Martingales and Brownian motion](/courses/math/martingales-and-brownian-motion) continues with fair-game processes and continuous-time paths.
 
 Drag left and right in the sketch below to increase the step count $N$ from 10 to 200. The cobalt path shows a symmetric random walk rescaled vertically by $1/\sqrt{N}$ on the time interval $[0, 1]$. The teal dashed curves mark $\pm 2\sqrt{t}$, the two-standard-deviation envelope. Click "New path" at top right to sample another sequence of coin flips.
 
@@ -157,7 +157,7 @@ $$
 P(X_{t+s} \in A \mid \mathcal{F}_t) = P(X_{t+s} \in A \mid X_t)
 $$
 
-Here $X_t$ is the present state and $X_{t+s}$ is the state $s$ units later, with equality almost surely. Transition matrices and MCMC were covered in [Markov chains and MCMC](/courses/math/markov-chains-and-mcmc). Any process starting at a known value with **independent increments** is Markov, because $X_{t+s} = X_t + (X_{t+s} - X_t)$ adds a fresh shock independent of $\mathcal{F}_t$. Random walks, Poisson processes, and Brownian motion are all Markov processes.
+Here $X_t$ is the present state and $X_{t+s}$ is the state $s$ units later, with equality almost surely. Transition matrices and MCMC were covered in [Markov chains and MCMC](/courses/math/markov-chains-and-mcmc). Any process starting at a known value with **independent increments** is Markov, because $X_{t+s} = X_t + (X_{t+s} - X_t)$ adds a fresh shock independent of $\mathcal{F}_t$. Random walks, Poisson processes, and Brownian motion (covered in the next lesson) are all Markov processes.
 
 ## The Poisson process
 
@@ -183,60 +183,12 @@ $$
 
 Here $s, t \ge 0$. Having waited $s$ minutes without an arrival gives no clue that an arrival is "due" soon.
 
-## Martingales
-
-A **martingale** models a fair game: given everything known so far, the expected future value equals the present value. Formally, a discrete-time process $\{M_n\}$ is a martingale with respect to a filtration $\{\mathcal{F}_n\}$ if it satisfies three conditions:
-
-1. **Adapted:** $M_n$ is determined by the information in $\mathcal{F}_n$.
-2. **Integrable:** $\mathbb{E}[|M_n|] < \infty$ for every $n$.
-3. **Fair expectation:** $\mathbb{E}[M_{n+1} \mid \mathcal{F}_n] = M_n$ almost surely.
-
-Three standard examples connect directly to the processes above:
-
-- The symmetric random walk $S_n$ is a martingale because $\mathbb{E}[S_{n+1} \mid \mathcal{F}_n] = S_n + \mathbb{E}[X_{n+1}] = S_n$.
-- The quadratic process $M_n = S_n^2 - n$ is a martingale because $\mathbb{E}[(S_n + X_{n+1})^2 - (n+1) \mid \mathcal{F}_n] = S_n^2 + 2S_n\cdot 0 + 1 - n - 1 = S_n^2 - n$.
-- The compensated Poisson process $N(t) - \lambda t$ is a continuous-time martingale because subtracting the expected drift $\lambda t$ makes future increments mean-zero.
-
-A **stopping time** $\tau$ is a random time whose occurrence depends only on information up to that step (the event $\{\tau \le n\}$ belongs to $\mathcal{F}_n$). Stopping when you hit a profit target is a stopping time; stopping one step before the peak is not.
-
-> **Optional stopping theorem.** Let $(M_n)$ be a martingale with respect to $(\mathcal{F}_n)$ and let $\tau$ be a stopping time. Then $\mathbb{E}[M_\tau] = \mathbb{E}[M_0]$ if **any** of these sufficient conditions holds:
-> 1. $\tau$ is bounded almost surely ($\tau \le K$ for some constant $K$).
-> 2. $\tau < \infty$ almost surely and the stopped process is uniformly bounded ($|M_{\min(n,\tau)}| \le C$ for some constant $C$).
-> 3. $\mathbb{E}[\tau] < \infty$ and $\mathbb{E}[|M_{n+1} - M_n| \mid \mathcal{F}_n] \le C$ for all $n$ and some constant $C$.
-
-Those conditions matter. For a symmetric random walk starting at $0$, the first time $\tau$ it hits $+1$ is finite almost surely, yet $\mathbb{E}[S_\tau] = 1 \neq 0 = \mathbb{E}[S_0]$. No contradiction occurs because the walk can drift arbitrarily far below $0$ first, and $\mathbb{E}[\tau] = \infty$, so none of the three conditions holds.
-
-## Brownian motion
-
-**Standard Brownian motion** (also called the Wiener process) $\{B_t : t \ge 0\}$ is the continuous-time limit of a rescaled symmetric random walk. By the Central Limit Theorem (see [Gaussian distributions](/courses/math/gaussian-distributions)), the finite-dimensional distributions of $S_{\lfloor nt \rfloor}/\sqrt{n}$ converge to Gaussian distributions as $n \to \infty$, and Donsker's invariance principle strengthens that to convergence of entire sample paths. Formally, $\{B_t : t \ge 0\}$ satisfies:
-
-1. $B_0 = 0$.
-2. **Independent increments:** for $0 \le t_0 < t_1 < \dots < t_m$, the increments $B_{t_k} - B_{t_{k-1}}$ are independent.
-3. **Gaussian increments:** for $0 \le s < t$, $B_t - B_s \sim \mathcal{N}(0, t - s)$.
-4. **Continuous paths:** $t \mapsto B_t$ is continuous almost surely.
-
-Because $B_t - B_s$ is independent of $B_s$ and has mean $0$, the mean, variance, and covariance follow immediately:
-
-$$
-\mathbb{E}[B_t] = 0, \qquad \operatorname{Var}(B_t) = t, \qquad \operatorname{Cov}(B_s, B_t) = \min(s, t)
-$$
-
-Here $s, t \ge 0$. Brownian paths are continuous everywhere almost surely, yet nowhere differentiable almost surely: zooming into a time interval of width $\Delta t$ shrinks the vertical moves only like $\sqrt{\Delta t}$, so the ratio $\Delta B / \Delta t$ blows up like $1/\sqrt{\Delta t}$. For the same reason, the **quadratic variation** over a partition $0 = t_0 < t_1 < \dots < t_m = t$ converges in probability to $t$ rather than $0$:
-
-$$
-\sum_{i=1}^{m} (B_{t_i} - B_{t_{i-1}})^2 \xrightarrow{\,P\,} t \quad \text{as the mesh size} \to 0
-$$
-
-Here $m$ is the number of subintervals, and the limit is the exact reason stochastic calculus writes $(dB_t)^2 = dt$ heuristically.
-
 ## The worked example
 
-The numbers below check every process against exact formulas (all values are illustrative parameters verified in Python):
+The numbers below check both processes against exact formulas (all values are illustrative parameters verified in Python):
 
 1. **Symmetric random walk ($n = 400$ steps).** Exact $\mathbb{E}[S_{400}] = 0$ and $\operatorname{SD}(S_{400}) = \sqrt{400} = 20.0$. Across 2,000 simulated paths, the empirical mean is $0.129$, the standard deviation is $19.973$, and the rescaled variance $\operatorname{Var}(S_{400}/\sqrt{400})$ is $0.997$. For a biased walk with $p = 0.6$ and $n = 100$, the exact mean is $(1.2 - 1)\cdot 100 = 20.0$ and the variance is $4(0.6)(0.4)(100) = 96.0$.
 2. **Poisson process ($\lambda = 3.0$ events/min, $t = 2.0$ min).** The expected count is $\lambda t = 6.0$. The exact probability of five events is $e^{-6} 6^5 / 5! = 0.1606$, and the probability of at most four events is $0.2851$. The mean interarrival time is $1/3 = 0.333$ min. For memorylessness, $P(T > 1.0 \mid T > 0.5) = e^{-3(1.0)} / e^{-3(0.5)} = 0.2231$, matching $P(T > 0.5) = 0.2231$.
-3. **Martingale and optional stopping (barriers $-2$ and $+3$ from $S_0 = 0$).** Here $\tau < \infty$ almost surely and $|S_{\min(n,\tau)}| \le 3$ is uniformly bounded, so condition 2 of optional stopping applies. Writing $p$ for the probability of hitting $+3$ first: $3p + (-2)(1 - p) = 0$, so $p = 2/5 = 0.4$. Applying condition 1 to $S_n^2 - n$ at $\min(n, \tau)$ gives $\mathbb{E}[S_{\min(n,\tau)}^2] = \mathbb{E}[\min(n,\tau)]$; letting $n \to \infty$ (by bounded and monotone convergence, since $S_{\min(n,\tau)}^2 \le 9$) yields $\mathbb{E}[\tau] = \mathbb{E}[S_\tau^2] = 0.4(9) + 0.6(4) = 6$. Over 5,000 simulated trials, the hit rate is $0.398$ and the average stopping time is $5.962$.
-4. **Brownian motion ($s = 1.0, t = 4.0$).** $\operatorname{Var}(B_4) = 4.0$, $\operatorname{SD}(B_4) = 2.0$, $\operatorname{Cov}(B_1, B_4) = \min(1, 4) = 1.0$, and the correlation is $1/(1 \cdot 2) = 0.5$. For a single simulated path on $[0, 1]$ with $m = 1000$ increments, the quadratic variation $\sum (\Delta B_i)^2$ is $1.0891$, close to the theoretical limit $1.0$.
 
 ## Try it in Python
 
@@ -274,37 +226,11 @@ print("Exp interarrival mean:", round(1.0 / lam, 3))
 p_mem = math.exp(-lam * 1.0) / math.exp(-lam * 0.5)
 p_half = math.exp(-lam * 0.5)
 print("Memoryless P(T>1.0|T>0.5):", round(p_mem, 4), "P(T>0.5):", round(p_half, 4))
-
-# 3. Martingale and optional stopping: barriers at -2 and +3 from 0
-a, b = -2, 3
-print("OST exact P(hit +3):", round(abs(a) / (b - a), 3), "E[tau]:", abs(a) * b)
-trials = 5000
-hit_b, tau_sum = 0, 0
-for _ in range(trials):
-    pos, k = 0, 0
-    while a < pos < b:
-        pos += 1 if rng.random() < 0.5 else -1
-        k += 1
-    if pos == b:
-        hit_b += 1
-    tau_sum += k
-print("OST sim P(hit +3):", round(hit_b / trials, 3), "mean tau:", round(tau_sum / trials, 3))
-
-# 4. Brownian motion covariance and quadratic variation
-s_t, t_b = 1.0, 4.0
-cov_st = min(s_t, t_b)
-corr_st = cov_st / math.sqrt(s_t * t_b)
-print("BM Var(B_4):", round(t_b, 3), "SD(B_4):", round(math.sqrt(t_b), 3))
-print("BM Cov(B_1, B_4):", round(cov_st, 3), "Corr(B_1, B_4):", round(corr_st, 3))
-
-m = 1000
-increments = rng.normal(0.0, math.sqrt(1.0 / m), size=m)
-print("BM quadratic variation on [0,1] (m=1000):", round(float(np.sum(increments ** 2)), 4))
 ```
 
 ## Where this shows up in AI and LLMs
 
-Diffusion models corrupt data via Brownian-driven stochastic differential equations and learn a score network to reverse the path. LLM serving systems model user requests as Poisson arrivals to size batching windows and latency budgets. Mini-batch SGD adds mean-zero noise at each step, creating random-walk fluctuations around flat minima. In reinforcement learning, calibrated temporal-difference errors act like martingale differences because expected future value shifts stay unpredictable given the current state.
+LLM serving systems model user requests as Poisson arrivals to size batching windows and latency budgets. Mini-batch SGD adds mean-zero noise at each step, creating random-walk fluctuations around flat minima. Next, [Martingales and Brownian motion](/courses/math/martingales-and-brownian-motion) builds on these independent increments to explain fair-game stopping rules and the continuous noise behind diffusion models.
 
 ## Check yourself
 
@@ -334,26 +260,15 @@ Diffusion models corrupt data via Brownian-driven stochastic differential equati
       "explain": "Exponential interarrival times are memoryless: P(T > 1.0 | T > 0.5) = P(T > 0.5) = exp(-3 * 0.5) = 0.2231. Elapsed quiet time does not change the remaining wait."
     },
     {
-      "q": "For a symmetric random walk starting at 0 with absorbing barriers at -2 and +3, why can we apply optional stopping to get P(hit +3) = 0.4?",
+      "q": "For a biased simple random walk with p = 0.6 and n = 100 steps, how do the mean and variance grow with n?",
       "options": [
-        "The stopping time is almost surely finite and the stopped walk is bounded between -2 and +3",
-        "Optional stopping holds for every martingale and every stopping time with no conditions",
-        "The barriers change the walk into a biased random walk",
-        "The expected stopping time is infinite"
+        "Both grow linearly with n, giving mean 20.0 and variance 96.0",
+        "Mean is 0 and variance is 100.0",
+        "Mean grows like sqrt(n) while variance grows linearly",
+        "Both grow like sqrt(n), keeping the drift constant"
       ],
       "answer": 0,
-      "explain": "Condition 2 of optional stopping requires that tau < infinity almost surely and |M_{min(n, tau)}| <= C. Here |S| never exceeds 3, unlike the single-barrier problem where the walk is unbounded."
-    },
-    {
-      "q": "For standard Brownian motion B_t, what is the correlation between B_1 and B_4?",
-      "options": [
-        "0.25",
-        "1.0",
-        "0.5",
-        "0.0"
-      ],
-      "answer": 2,
-      "explain": "Cov(B_1, B_4) = min(1, 4) = 1, SD(B_1) = 1, and SD(B_4) = 2. Dividing gives 1 / (1 * 2) = 0.5, not 0.25."
+      "explain": "E[S_n] = (2p - 1)n = 0.2 * 100 = 20.0 and Var(S_n) = 4p(1 - p)n = 0.96 * 100 = 96.0. Both scale linearly with n, so the standard deviation still scales like sqrt(n)."
     }
   ]
 }

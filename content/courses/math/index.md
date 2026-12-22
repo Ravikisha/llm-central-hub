@@ -123,6 +123,9 @@ lessons:
   - slug: bias-variance-decomposition
     title: "Bias-variance decomposition"
     minutes: 20
+  - slug: ensembles-and-double-descent
+    title: "Ensembles, averaging, and double descent"
+    minutes: 14
   - slug: ab-testing-and-experimental-power
     title: "A/B testing and experimental power"
     minutes: 8
@@ -153,9 +156,15 @@ lessons:
   - slug: convexity-and-conditioning
     title: "Convexity and conditioning"
     minutes: 20
+  - slug: strong-convexity-and-gd-convergence
+    title: "Strong convexity and gradient descent convergence"
+    minutes: 14
   - slug: adaptive-optimisers-and-stochastic-gradients
     title: "Adaptive optimisers and stochastic gradients"
     minutes: 20
+  - slug: adagrad-and-rmsprop
+    title: "AdaGrad and RMSProp"
+    minutes: 14
   - slug: momentum-and-nesterov
     title: "Momentum and Nesterov acceleration"
     minutes: 18
@@ -174,9 +183,15 @@ lessons:
   - slug: floating-point-and-numerical-stability
     title: "Floating-point arithmetic and numerical stability"
     minutes: 20
+  - slug: log-sum-exp-quantisation-and-gradient-scaling
+    title: "Log-sum-exp, quantisation error, and gradient scaling"
+    minutes: 16
   - slug: vanishing-and-exploding-gradients
     title: "Vanishing and exploding gradients"
     minutes: 22
+  - slug: residuals-normalisation-and-clipping
+    title: "Residuals, normalisation, and gradient clipping"
+    minutes: 16
   - slug: combinatorics-and-recurrences
     title: "Combinatorics and recurrence relations"
     minutes: 18
@@ -192,15 +207,24 @@ lessons:
   - slug: signal-processing-essentials
     title: "Signal processing essentials: sampling, convolution, and the STFT"
     minutes: 20
+  - slug: filters-and-stft
+    title: "Filters, windowing, and the short-time Fourier transform"
+    minutes: 16
   - slug: differential-equations-intro
     title: "Differential equations from first principles"
     minutes: 18
   - slug: dynamical-systems
     title: "Dynamical systems"
     minutes: 24
+  - slug: limit-cycles-chaos-and-neural-odes
+    title: "Limit cycles, chaos and neural ODEs"
+    minutes: 16
   - slug: stochastic-processes
     title: "Stochastic processes"
     minutes: 22
+  - slug: martingales-and-brownian-motion
+    title: "Martingales and Brownian motion"
+    minutes: 16
   - slug: optimal-transport-and-wasserstein
     title: "Optimal transport and Wasserstein distance"
     minutes: 18

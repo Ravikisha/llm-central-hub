@@ -1,9 +1,9 @@
 ---
 title: "Dynamical systems"
-summary: "State spaces, flows, fixed points, stability, limit cycles, and chaos explain how rules evolve over time in RNNs and neural ODEs."
+summary: "State spaces, flows, fixed points, linearisation, and eigenvalues explain when continuous and discrete rules settle, oscillate, or diverge."
 ---
 
-A dynamical system maps the current state to the next state. It can tick discretely, like a recurrent network, or continuously, as in [Differential equations from first principles](/courses/math/differential-equations-intro). Trajectory geometry reveals when systems settle, oscillate, or diverge unpredictably.
+A dynamical system maps the current state to the next state. It can tick discretely, like a recurrent network, or continuously, as in [Differential equations from first principles](/courses/math/differential-equations-intro). Trajectory geometry reveals when systems settle, oscillate, or diverge. This lesson covers state spaces, fixed points and linearisation; [Limit cycles, chaos and neural ODEs](/courses/math/limit-cycles-chaos-and-neural-odes) continues with periodic loops, sensitivity to initial conditions and deep-learning connections.
 
 Drag left and right in the sketch below to vary the damping parameter $\gamma$ from $-0.6$ to $2.4$ for the damped oscillator $\dot{x} = y$, $\dot{y} = -x - \gamma y$. The faint grey dashes show the vector field, the cobalt curve traces a trajectory from the orange starting point, and the origin changes colour from orange (unstable) to teal (stable) as $\gamma$ crosses zero. Watch the eigenvalues flip sign as the spiral turns inward, then stops oscillating at $\gamma = 2$.
 
@@ -175,49 +175,21 @@ In two continuous dimensions, the eigenvalue pattern classifies every generic eq
 
 When an eigenvalue lies on the boundary ($\operatorname{Re}(\lambda) = 0$, such as the center at $\gamma = 0$), linearisation is inconclusive: higher-order nonlinear terms can turn a linear center into a slow inward or outward spiral.
 
-## Limit cycles
-
-A **limit cycle** is an *isolated* closed periodic trajectory. Unlike a linear center (where every radius forms a closed loop), a nearby trajectory approaching a stable limit cycle spirals onto that single loop from both inside and outside.
-
-A clean model is the polar Hopf normal form with bifurcation parameter $\mu \in \mathbb{R}$:
-
-$$
-\dot{r} = r(\mu - r^2), \qquad \dot{\theta} = 1
-$$
-
-Here $r \ge 0$ is the radius and $\theta$ is the angle rotating at unit speed. When $\mu \le 0$, $\dot{r} < 0$ for all $r > 0$, so every trajectory decays to the origin. When $\mu > 0$, the origin becomes unstable and an attracting limit cycle appears at radius $r^* = \sqrt{\mu}$: inside ($r < \sqrt{\mu}$), $\dot{r} > 0$ pushes outward; outside ($r > \sqrt{\mu}$), $\dot{r} < 0$ pulls inward.
-
-## Chaos and sensitivity
-
-A deterministic system exhibits **chaos** when bounded trajectories stay aperiodic and display **sensitive dependence on initial conditions**: tiny differences between two starting points amplify exponentially until the trajectories look unrelated.
-
-For a one-dimensional discrete map $x_{n+1} = F(x_n)$, the **Lyapunov exponent** $\lambda_L$ measures the average exponential rate at which infinitesimal perturbations separate:
-
-$$
-\lambda_L = \lim_{N \to \infty} \frac{1}{N} \sum_{n=0}^{N-1} \ln |F'(x_n)|
-$$
-
-Here $F'(x_n)$ is the local derivative along the orbit. If $\lambda_L < 0$, nearby trajectories converge (stable fixed point or cycle). If $\lambda_L > 0$, perturbations grow roughly like $|\delta x_n| \approx |\delta x_0| e^{\lambda_L n}$, signaling chaos.
-
-The **logistic map** $x_{n+1} = r x_n (1 - x_n)$ on $[0, 1]$ shows every regime as the parameter $r$ rises: a stable fixed point for $1 < r < 3$, a period-2 cycle above $r = 3$, further period doublings, and full chaos at $r = 4.0$, where $\lambda_L = \ln 2 \approx 0.693$.
-
 ## The worked example
 
-Three small calculations (verified in Python) illustrate these regimes:
+One small calculation (verified in Python) illustrates these stability regimes:
 
-1. **Damped oscillator ($\dot{x} = y$, $\dot{y} = -x - \gamma y$).** Here $J = \begin{pmatrix} 0 & 1 \\ -1 & -\gamma \end{pmatrix}$ has trace $-\gamma$ and determinant $1$. At $\gamma = 0.6$, eigenvalues $-0.3000 \pm 0.9539i$ form a stable focus; RK4 from $(1, 0)$ to $t = 5$ gives $x = -0.0573$, $y = 0.2335$, $r = 0.2404$ (near the decay factor $e^{-1.5} = 0.2231$). At $\gamma = -0.6$, eigenvalues $+0.3000 \pm 0.9539i$ form an unstable focus and $r$ grows to $4.9767$.
-2. **Hopf limit cycle ($\mu = 1$, $r(0) = 0.2$).** Solving $\dot{r} = r(1 - r^2)$ gives $r(t) = (1 + (r_0^{-2} - 1)e^{-2t})^{-1/2}$. At $t = 2$, exact and RK4 both yield $0.8335$; by $t = 5$, $r = 0.9995$ hugs $r^* = 1$.
-3. **Logistic map ($x_0 = 0.2$).** At $r = 2.5$, $x_{20}$ converges to $x^* = 0.6$ with $F'(0.6) = -0.5$ and $\lambda_L = \ln(0.5) = -0.693$. At $r = 3.2$, the orbit alternates between $0.513$ and $0.7995$. At $r = 4.0$, shifting $x_0$ by $10^{-6}$ grows to $0.00091$ at step 10 and $0.7886$ at step 20; the 5,000-step Lyapunov estimate is $0.694$, matching $\ln 2 = 0.693$.
+**Damped oscillator ($\dot{x} = y$, $\dot{y} = -x - \gamma y$).** Here $J = \begin{pmatrix} 0 & 1 \\ -1 & -\gamma \end{pmatrix}$ has trace $-\gamma$ and determinant $1$. At $\gamma = 0.6$, eigenvalues $-0.3000 \pm 0.9539i$ form a stable focus; RK4 from $(1, 0)$ to $t = 5$ gives $x = -0.0573$, $y = 0.2335$, $r = 0.2404$ (near the decay factor $e^{-1.5} = 0.2231$). At $\gamma = -0.6$, eigenvalues $+0.3000 \pm 0.9539i$ form an unstable focus and $r$ grows to $4.9767$.
 
 ## Try it in Python
 
-This script checks the oscillator eigenvalues, RK4 integration, Hopf limit cycle, and logistic map chaos.
+This script checks the oscillator eigenvalues and RK4 integration.
 
 ```python
 import math
 import numpy as np
 
-# 1. Damped linear oscillator: x' = y, y' = -x - gamma * y
+# Damped linear oscillator: x' = y, y' = -x - gamma * y
 for gamma in (0.6, -0.6):
     J = np.array([[0.0, 1.0], [-1.0, -gamma]])
     eigs = np.linalg.eigvals(J)
@@ -241,63 +213,11 @@ print("Damped (gamma=0.6) at t=5: x=", round(x5, 4), "y=", round(y5, 4), "r=", r
 print("Envelope exp(-1.5):", round(math.exp(-1.5), 4))
 xu, yu = rk4_osc(1.0, 0.0, -0.6, 0.05, 100)
 print("Growing (gamma=-0.6) at t=5: r=", round(math.hypot(xu, yu), 4))
-
-# 2. Hopf normal form limit cycle: r' = r(mu - r^2)
-mu, r0 = 1.0, 0.2
-r_exact = math.sqrt(mu / (1.0 + (mu / (r0 ** 2) - 1.0) * math.exp(-2.0 * mu * 2.0)))
-r = r0
-h = 0.01
-for _ in range(200):
-    def fr(rv): return rv * (mu - rv * rv)
-    k1 = fr(r)
-    k2 = fr(r + 0.5 * h * k1)
-    k3 = fr(r + 0.5 * h * k2)
-    k4 = fr(r + h * k3)
-    r += (h / 6.0) * (k1 + 2 * k2 + 2 * k3 + k4)
-r5_hopf = math.sqrt(mu / (1.0 + (mu / (r0 ** 2) - 1.0) * math.exp(-2.0 * mu * 5.0)))
-print("Hopf exact r(2):", round(r_exact, 4), "RK4 r(2):", round(r, 4), "exact r(5):", round(r5_hopf, 4))
-
-# 3. Logistic map x_{n+1} = r x_n (1 - x_n)
-def logistic_run(r_val, x0, steps):
-    x = x0
-    xs = [x]
-    for _ in range(steps):
-        x = r_val * x * (1.0 - x)
-        xs.append(x)
-    return xs
-
-print("Logistic r=2.5 x_20:", round(logistic_run(2.5, 0.2, 20)[-1], 6),
-      "f'(0.6):", round(2.5 - 5.0 * 0.6, 3),
-      "Lyap:", round(math.log(0.5), 3))
-print("Logistic r=3.2 last 4:", [round(v, 4) for v in logistic_run(3.2, 0.2, 100)[-4:]])
-
-xa = logistic_run(4.0, 0.2, 25)
-xb = logistic_run(4.0, 0.2 + 1e-6, 25)
-print("Logistic r=4.0 diff n=10:", round(abs(xa[10] - xb[10]), 6),
-      "n=20:", round(abs(xa[20] - xb[20]), 4))
-
-x = 0.2
-for _ in range(200):
-    x = 4.0 * x * (1.0 - x)
-lyap_sum = 0.0
-for _ in range(5000):
-    lyap_sum += math.log(max(abs(4.0 * (1.0 - 2.0 * x)), 1e-15))
-    x = 4.0 * x * (1.0 - x)
-print("Logistic r=4.0 Lyapunov est:", round(lyap_sum / 5000, 3), "ln(2):", round(math.log(2.0), 3))
-print("0.8^20:", round(0.8 ** 20, 4), "1.2^20:", round(1.2 ** 20, 3))
 ```
-
-## Connection to RNNs, gradient flow, and neural ODEs
-
-Three pillars of deep learning are dynamical systems written in parameterised form:
-
-- **Recurrent neural networks (RNNs).** A vanilla RNN updates its hidden state as a discrete-time map $\mathbf{h}_{t+1} = \tanh(W_h \mathbf{h}_t + W_x \mathbf{x}_t + \mathbf{b})$. Backpropagating gradients through $T$ steps multiplies the step Jacobians $J_t = \operatorname{diag}(1 - \mathbf{h}_{t+1}^2) W_h$. Even for a scalar factor, $0.8^{20} = 0.0115$ shrinks to near zero (vanishing gradients) while $1.2^{20} = 38.338$ blows up (exploding gradients).
-- **Gradient flow.** Taking the learning rate to zero turns gradient descent (see [Gradients and gradient descent](/courses/math/gradient-descent)) into the continuous ODE $\dot{\theta} = -\nabla L(\theta)$. Along any trajectory, $\frac{d}{dt} L(\theta(t)) = -\|\nabla L(\theta)\|^2 \le 0$, so loss strictly decreases away from critical points. The Jacobian at a critical point $\theta^*$ is $-H(\theta^*)$, the negative Hessian: local minima with all positive Hessian eigenvalues have negative Jacobian eigenvalues (stable fixed points), while saddle points have mixed signs.
-- **Neural ODEs.** A residual block computes $\mathbf{h}_{k+1} = \mathbf{h}_k + f(\mathbf{h}_k, \theta_k)$, which matches one Euler step of size $h = 1$. Chen, Rubanova, Bettencourt, and Duvenaud (2018), *Neural Ordinary Differential Equations*, replace discrete layers with $\dot{\mathbf{h}}(t) = f_\theta(\mathbf{h}(t), t)$ integrated from $t_0$ to $t_1$ by an adaptive ODE solver, using the adjoint sensitivity method to compute parameter gradients in constant memory with respect to solver depth.
 
 ## Where this shows up in AI and LLMs
 
-Linear-time state-space models keep transition eigenvalues inside the unit circle (discrete) or left half-plane (continuous) to preserve memory without exploding activations. Flow-matching and diffusion samplers integrate learned vector fields from noise to data. Stability eigenvalues also explain training loss spikes: large learning rates push Euler steps past the stability boundary even when continuous gradient flow descends smoothly.
+Linear-time state-space models keep transition eigenvalues inside the unit circle (discrete) or left half-plane (continuous) to preserve memory without exploding activations. Stability eigenvalues also explain training loss spikes: large learning rates push Euler steps past the stability boundary even when continuous gradient flow descends smoothly. Next, [Limit cycles, chaos and neural ODEs](/courses/math/limit-cycles-chaos-and-neural-odes) extends these tools to nonlinear oscillations, chaos, RNNs and neural ODEs.
 
 ## Check yourself
 
@@ -336,17 +256,6 @@ Linear-time state-space models keep transition eigenvalues inside the unit circl
       ],
       "answer": 3,
       "explain": "Discrete iterations multiply each eigenmode by lambda^k, so decay requires |lambda| < 1. The condition Re(lambda) < 0 applies to continuous-time ODEs, not discrete maps."
-    },
-    {
-      "q": "In the logistic map at r = 4.0, what does the estimated Lyapunov exponent of about 0.694 indicate?",
-      "options": [
-        "The orbit settles onto a period-2 limit cycle",
-        "Nearby trajectories separate exponentially, indicating chaos",
-        "All trajectories converge to x* = 0.6",
-        "The map has no fixed points anywhere in [0, 1]"
-      ],
-      "answer": 1,
-      "explain": "A positive Lyapunov exponent means infinitesimal perturbations amplify like exp(lambda_L * n). At r = 4.0 the exact value is ln(2) = 0.693, whereas the stable fixed point at r = 2.5 has negative Lyapunov exponent -0.693."
     }
   ]
 }

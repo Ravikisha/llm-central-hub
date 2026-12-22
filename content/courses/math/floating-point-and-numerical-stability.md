@@ -1,9 +1,9 @@
 ---
 title: "Floating-point arithmetic and numerical stability"
-summary: "IEEE 754 rounding, machine epsilon, cancellation, log-sum-exp, quantisation error, and gradient scaling explain why finite-precision ML math succeeds or fails."
+summary: "IEEE 754 representation, machine epsilon, FP32/FP16/BF16 ranges, overflow, underflow, and catastrophic cancellation govern finite-precision math."
 ---
 
-Every neural network runs on finite bit strings rather than exact real numbers. Two formulas that are identical on paper can return either an accurate result or complete nonsense in 32-bit or 16-bit arithmetic. Knowing how IEEE 754 floats round, amplify error, overflow, and underflow lets you spot numerical failures before they corrupt gradients or logits.
+Every neural network runs on finite bit strings rather than exact real numbers. Two formulas that are identical on paper can return either an accurate result or complete nonsense in 32-bit or 16-bit arithmetic. Knowing how IEEE 754 floats round, amplify error, overflow, and underflow lets you spot numerical failures before they corrupt gradients or logits. For log-sum-exp, quantisation error, and mixed-precision gradient scaling, continue to [Log-sum-exp, quantisation error, and gradient scaling](/courses/math/log-sum-exp-quantisation-and-gradient-scaling).
 
 Drag left and right across the sketch below to move a real value $x$ along a toy positive floating-point format with 3 mantissa bits (subnormals on $[0, 0.5)$ and normals on $[0.5, 4)$). The top line marks every representable number; watch the gap between neighbouring ticks double at $x = 0.5$, $1.0$, and $2.0$. The bottom curve plots the relative rounding error $|\hat{x} - x| / x$, staying below the unit roundoff $u = 2^{-4} = 0.0625$ everywhere in the normal range.
 
@@ -154,56 +154,9 @@ Here $\kappa = (|a| + |b|)/|a - b|$ is the **condition number** of subtraction. 
 - Replace $\sqrt{x^2 + 1} - x$ (for large $x > 0$) with $1 / (\sqrt{x^2 + 1} + x)$, eliminating the subtraction.
 - Replace the one-pass variance formula $\frac{1}{n}\sum x_i^2 - \bar{x}^2$ with the centered form $\frac{1}{n}\sum (x_i - \bar{x})^2$, where $\bar{x} = \frac{1}{n}\sum x_i$ is the sample mean.
 
-## Log-sum-exp
-
-Evaluating $\operatorname{LSE}(x) = \log \sum_{j=1}^{n} e^{x_j}$ directly overflows whenever any $x_j$ exceeds roughly $88.7$ in FP32 ($e^{88.72} \approx 3.4 \times 10^{38}$) or underflows every term to $0$ when all $x_j$ are strongly negative, returning $\log 0 = -\infty$. Factor out $m = \max_j x_j$:
-
-$$
-\operatorname{LSE}(x) = m + \log \sum_{j=1}^{n} e^{x_j - m}
-$$
-
-Here $x \in \mathbb{R}^n$ is the input vector and $m$ is its maximum entry. Because every shifted exponent satisfies $x_j - m \le 0$, each term $e^{x_j - m}$ lies in $(0, 1]$ and at least one term equals $1$. Therefore $1 \le \sum_j e^{x_j - m} \le n$, which proves both numerical safety (no overflow, no $\log 0$) and the exact analytical sandwich bound:
-
-$$
-m \le \operatorname{LSE}(x) \le m + \log n
-$$
-
-Differentiating gives $\nabla_x \operatorname{LSE}(x) = \operatorname{softmax}(x)$, and subtracting $\operatorname{LSE}(x)$ from $x_i$ yields the stable log-softmax used in cross-entropy loss. For GPU implementations of this trick, see [Reductions and softmax kernels](/courses/gpu/reductions-and-softmax-kernels) and [FlashAttention and IO-aware attention](/courses/inference/flash-attention).
-
-## Quantisation error
-
-A uniform symmetric quantiser with step size $\Delta > 0$ and integer range $[-q_{\max}, q_{\max}]$ maps a real value $x$ to $Q(x) = \Delta \cdot \operatorname{clip}(\operatorname{round}(x / \Delta), -q_{\max}, q_{\max})$. Inside the non-clipping interval $[-q_{\max}\Delta, q_{\max}\Delta]$, the deterministic error bound is $|Q(x) - x| \le \Delta / 2$. Outside it, **clipping (overload) error** grows linearly with excess magnitude.
-
-When $\Delta$ is small compared with the signal spread and clipping is negligible, the quantisation error $e = Q(x) - x$ is commonly modelled as independent $\operatorname{Uniform}[-\Delta/2, \Delta/2]$ noise:
-
-$$
-\mathbb{E}[e] = 0, \qquad \operatorname{Var}(e) = \int_{-\Delta/2}^{\Delta/2} \frac{e^2}{\Delta}\,de = \frac{\Delta^2}{12}
-$$
-
-Here $\mathbb{E}$ and $\operatorname{Var}$ denote expectation and variance. Halving $\Delta$ (adding 1 bit of precision) cuts error variance by a factor of $4$, raising the signal-to-quantisation-noise ratio (SQNR) by $10\log_{10}(4) \approx 6.02$ dB per bit. See [Quantization formats](/courses/inference/quantization-formats) for scale/zero-point layouts in model serving.
-
-## Gradient scaling in mixed precision
-
-In FP16, the positive normal range spans $[2^{-14}, 65{,}504]$, a ratio of $65{,}504 / 2^{-14} \approx 1.073 \times 10^9$ (about $30.00$ powers of two). Multiplying a scalar loss $L$ by a power-of-two scale factor $S = 2^k$ scales every gradient linearly by the chain rule, $\nabla_w (S L) = S \nabla_w L$. A gradient component $g$ stays inside FP16's normal range if and only if:
-
-$$
-\frac{2^{-14}}{S} \le |g| \le \frac{65{,}504}{S}
-$$
-
-Here $S$ slides the fixed 30-bit window downward along the log-magnitude axis without changing its width. Because $S = 2^k$ is a power of two, both multiplying and unscaling ($\tilde{g} / S$ in FP32) only adjust the binary exponent field and introduce zero mantissa rounding error for normal values (Micikevicius et al., "Mixed Precision Training", 2018).
-
 ## Worked example
 
-1. **Catastrophic cancellation in FP32.** For $x = 10^4$, the exact value of $\sqrt{x^2 + 1} - x$ is $5.000000 \times 10^{-5}$. Because $\kappa = (|a| + |b|)/|a - b| \approx 4.000 \times 10^8$ exceeds $1 / u_{\text{FP32}}$, naive subtraction in FP32 returns `0.0` (relative error $1.000$), while the rationalised formula $1/(\sqrt{x^2 + 1} + x)$ returns $5.000000 \times 10^{-5}$ (relative error $2.28 \times 10^{-8}$). Similarly, for $[10000, 10001, 10002]$ (true variance $2/3 \approx 0.666667$), the one-pass formula gives `0.000000` in FP32 while the centered formula gives `0.666667`.
-2. **Log-sum-exp in FP32.** On logits $[100, 101, 99]$, naive $\log \sum e^{x_j}$ overflows to `inf`. Shifting by $m = 101$ gives $101.407608$, matching the FP64 reference $101.407606$ and lying strictly inside $[101.000, 102.099]$.
-3. **Uniform quantisation error.** Sampling $20{,}000$ points uniformly on $[-1, 1]$ with symmetric step $\Delta = 1/q_{\max}$:
-
-| Bits | $q_{\max}$ | Step $\Delta$ | Observed max $\|e\|$ | $\Delta/2$ | Empirical $\operatorname{Var}(e)$ | Theory $\Delta^2/12$ | SQNR |
-|---|---|---|---|---|---|---|---|
-| 4 | 7 | $0.142857$ | $0.071425$ | $0.071429$ | $1.701 \times 10^{-3}$ | $1.701 \times 10^{-3}$ | $22.89$ dB |
-| 8 | 127 | $0.007874$ | $0.003937$ | $0.003937$ | $5.217 \times 10^{-6}$ | $5.167 \times 10^{-6}$ | $48.03$ dB |
-
-4. **FP16 gradient scaling window.** With $S = 4096 = 2^{12}$, the normal window shifts from $[6.104 \times 10^{-5}, 65{,}504]$ to $[1.490 \times 10^{-8}, 15.99]$. A gradient $g = 2^{-26}$ underflows to `0.0` unscaled, but scaled to $2^{-14}$ fits cleanly in FP16 and unscales in FP32 back to $1.490 \times 10^{-8}$ with zero rounding error.
+**Catastrophic cancellation in FP32.** For $x = 10^4$, the exact value of $\sqrt{x^2 + 1} - x$ is $5.000000 \times 10^{-5}$. Because $\kappa = (|a| + |b|)/|a - b| \approx 4.000 \times 10^8$ exceeds $1 / u_{\text{FP32}}$, naive subtraction in FP32 returns `0.0` (relative error $1.000$), while the rationalised formula $1/(\sqrt{x^2 + 1} + x)$ returns $5.000000 \times 10^{-5}$ (relative error $2.28 \times 10^{-8}$). Similarly, for $[10000, 10001, 10002]$ (true variance $2/3 \approx 0.666667$), the one-pass formula gives `0.000000` in FP32 while the centered formula gives `0.666667`.
 
 ## Code
 
@@ -258,61 +211,11 @@ print(f"var center32:   {var_center32:.6f}, abs_err={abs(var_center32 - var_exac
 a64 = math.sqrt(x64 * x64 + 1.0)
 cond = (abs(a64) + abs(x64)) / abs(a64 - x64)
 print(f"subtraction condition number at x=1e4: {cond:.3e}")
-
-print("\n=== 3. Log-sum-exp stability ===")
-logits32 = np.array([100.0, 101.0, 99.0], dtype=np.float32)
-with np.errstate(over="ignore"):
-    lse_naive = float(np.log(np.sum(np.exp(logits32))))
-m = np.max(logits32)
-lse_stable = float(m + np.log(np.sum(np.exp(logits32 - m))))
-lse_ref = float(101.0 + math.log(math.exp(-1.0) + 1.0 + math.exp(-2.0)))
-print("logits:", logits32.tolist())
-print("naive LSE (float32):", lse_naive)
-print("stable LSE (float32):", round(lse_stable, 6))
-print("reference LSE:       ", round(lse_ref, 6))
-print("bounds [m, m+ln(n)]:", f"[{float(m):.3f}, {float(m) + math.log(len(logits32)):.3f}]")
-
-print("\n=== 4. Uniform quantisation error ===")
-rng = np.random.default_rng(0)
-samples = rng.uniform(-1.0, 1.0, size=20000)
-for bits in (4, 8):
-    qmax = 2 ** (bits - 1) - 1
-    delta = 1.0 / qmax
-    q = np.clip(np.round(samples / delta), -qmax, qmax)
-    err = q * delta - samples
-    var_emp = float(np.mean(err ** 2))
-    var_theory = (delta ** 2) / 12.0
-    max_emp = float(np.max(np.abs(err)))
-    sqnr = 10.0 * math.log10(float(np.mean(samples ** 2)) / var_emp)
-    print(
-        f"bits={bits}: qmax={qmax:3d}, delta={delta:.6f}, "
-        f"max_err={max_emp:.6f} (delta/2={delta/2:.6f}), "
-        f"var_emp={var_emp:.3e}, var_theory={var_theory:.3e}, SQNR={sqnr:.2f} dB"
-    )
-
-print("\n=== 5. Gradient scaling window in FP16 ===")
-fp16_min_norm = 2.0 ** -14
-fp16_max = 65504.0
-span_ratio = fp16_max / fp16_min_norm
-print(f"FP16 normal range: [{fp16_min_norm:.3e}, {fp16_max:.1f}]")
-print(f"span ratio: {span_ratio:.3e} ({math.log2(span_ratio):.2f} powers of two)")
-for S in (1.0, 1024.0, 4096.0):
-    print(f"S={S:6.1f}: safe |g| in [{fp16_min_norm / S:.3e}, {fp16_max / S:.3e}]")
-g_tiny = np.float32(2.0 ** -24)
-g_raw_fp16 = float(np.float16(g_tiny))
-g_sub_check = float(np.float16(np.float32(2.0 ** -26)))
-S = np.float32(4096.0)
-g_scaled = np.float16(np.float32(2.0 ** -26) * S)
-g_recovered = float(np.float32(g_scaled) / S)
-print(f"2^-24 in FP16 (min subnormal): {g_raw_fp16:.3e}")
-print(f"2^-26 in FP16 (unscaled):      {g_sub_check:.3e}")
-print(f"2^-26 * 4096 in FP16:          {float(g_scaled):.3e}")
-print(f"unscaled back in FP32:         {g_recovered:.3e} (exact={g_recovered == 2.0 ** -26})")
 ```
 
 ## Where this shows up in AI systems
 
-Every modern LLM training loop keeps softmax, layer normalisation, cross-entropy loss, and optimiser accumulators in FP32 while running matrix multiplies in BF16, FP16, or FP8 to prevent cancellation and overflow. Inference engines use log-sum-exp online rescaling inside fused attention kernels so long-context logits never overflow, and post-training quantisation analyses rely on the $\Delta^2 / 12$ error variance model to allocate bit widths across weights and KV caches.
+Modern LLM training loops keep layer normalisation, cross-entropy loss, and optimiser accumulators in FP32 while running matrix multiplies in BF16 or FP16 to prevent cancellation and overflow. BF16 shares FP32's 8-bit exponent so large activations rarely overflow, while FP16 offers finer mantissa precision at the cost of a narrow exponent range. Continue to [Log-sum-exp, quantisation error, and gradient scaling](/courses/math/log-sum-exp-quantisation-and-gradient-scaling) for the three main stabilization techniques built on these bit layouts.
 
 ## Check yourself
 
@@ -342,26 +245,15 @@ Every modern LLM training loop keeps softmax, layer normalisation, cross-entropy
       "explain": "At x = 1e4, x^2 = 1e8, so adding 1 changes the value relatively by only 1e-8, which is smaller than the unit roundoff u = 5.960e-8 (half of eps = 1.192e-7; at 1e8, half an ulp is 4.0). Rationalising to 1 / (sqrt(x^2 + 1) + x) removes the subtraction and achieves relative error 2.28e-8."
     },
     {
-      "q": "Why does the shifted log-sum-exp identity m + log(sum(exp(x_j - m))) with m = max_j x_j prevent both overflow and log(0)?",
+      "q": "Why does BF16 overflow much less often than FP16 during neural network training?",
       "options": [
-        "It replaces all exponentials with linear functions",
-        "Every exponent is at most 0 and at least one is exactly 0, so the inner sum always lies in [1, n]",
-        "It clamps every logit to the interval [-1, 1]",
-        "It converts all inputs from FP32 to FP64"
+        "BF16 uses 32 bits instead of 16",
+        "BF16 uses 8 exponent bits like FP32, giving a max finite value around 3.390e38 instead of 65,504",
+        "BF16 has more mantissa bits than FP16",
+        "BF16 disables rounding entirely"
       ],
       "answer": 1,
-      "explain": "Because x_j - m <= 0, each exp(x_j - m) lies in (0, 1], preventing overflow. Because at least one entry satisfies x_j = m, that term equals 1, so the sum is at least 1 and log(sum) lies in [0, log n]."
-    },
-    {
-      "q": "In the uniform quantisation model with error uniform on [-delta/2, delta/2], how does variance change when step size delta is halved (adding 1 bit)?",
-      "options": [
-        "It stays constant",
-        "It drops by half (+3.01 dB SQNR)",
-        "It drops to zero",
-        "It drops by a factor of four (+6.02 dB SQNR)"
-      ],
-      "answer": 3,
-      "explain": "Because Var(e) = delta^2 / 12, halving delta divides variance by 2^2 = 4, increasing SQNR by 10 * log10(4) = 6.02 dB per added bit."
+      "explain": "BF16 trades mantissa bits (7 vs FP16's 10) for exponent bits (8 vs FP16's 5). That matches FP32's dynamic range while using fewer bits of relative precision."
     }
   ]
 }

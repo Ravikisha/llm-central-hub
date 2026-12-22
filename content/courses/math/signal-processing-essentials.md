@@ -1,9 +1,9 @@
 ---
 title: "Signal processing essentials: sampling, convolution, and the STFT"
-summary: "Nyquist sampling, aliasing, LTI convolution, filters, and windowed short-time Fourier transforms connect continuous waves to discrete sequences."
+summary: "Nyquist sampling, aliasing, and LTI convolution connect continuous waves to discrete sequences, setting up filters and the STFT."
 ---
 
-Audio waveforms, sensor streams, and pixel rows begin as continuous functions of time or space. Before a neural network or a discrete algorithm can process them, they must be sampled into finite sequences, filtered to remove unwanted frequencies, and sliced into local windows. Signal processing provides the theorems that tell you when sampling loses no information, how convolution acts in frequency space, and why time and frequency resolution trade off against each other.
+Audio waveforms, sensor streams, and pixel rows begin as continuous functions of time or space. Before a neural network or a discrete algorithm can process them, they must be sampled into finite sequences and combined with linear operators. Signal processing provides the theorems that tell you when sampling loses no information and how convolution acts in frequency space. For filtering, windowing, and time-frequency spectrograms, continue to [Filters, windowing, and the short-time Fourier transform](/courses/math/filters-and-stft).
 
 Drag left and right across the sketch below to change the true frequency $f_0$ of a continuous cosine wave from 0 to 10 Hz while the sample rate stays fixed at $f_s = 8$ Hz. The cobalt curve is the true wave, the dark dots are the eight samples taken each second, and the orange dashed curve is the lowest-frequency cosine that fits those exact same samples. Watch the orange wave separate from the cobalt wave once $f_0$ crosses the Nyquist limit of 4 Hz.
 
@@ -181,49 +181,10 @@ $$
 
 Here multiplication is element-wise across frequency bins $k$. To compute **linear** convolution using the FFT without wrap-around errors, zero-pad both $x$ and $h$ to length $N \ge L_x + L_h - 1$ before transforming, then take the inverse FFT. That cuts cost from $O(L_x L_h)$ to $O(N \log N)$. Note that layers in [Convolutional networks](/courses/dl/convolutional-networks) usually compute cross-correlation, $\sum_k x[n + k] w[k]$, which equals convolution with a time-reversed kernel $h[m] = w[-m]$.
 
-## Filters
-
-Applying a complex exponential $x[n] = e^{i\omega n}$ (where $\omega \in [-\pi, \pi]$ is normalised angular frequency in radians per sample, related to hertz by $\omega = 2\pi f / f_s$) to an LTI system gives $y[n] = H(e^{i\omega}) e^{i\omega n}$. Complex exponentials are eigenfunctions of LTI systems, with eigenvalue equal to the **frequency response**:
-
-$$
-H(e^{i\omega}) = \sum_{n=-\infty}^{\infty} h[n]\,e^{-i\omega n}
-$$
-
-Here $|H(e^{i\omega})|$ is the gain (magnitude response) and $\arg H(e^{i\omega})$ is the phase shift. Filters fall into two families:
-
-- **Finite impulse response (FIR):** $h[n]$ has finite support. Every FIR filter is bounded-input bounded-output (BIBO) stable because $\sum |h[n]| < \infty$. A causal $M$-point moving average $h[n] = 1/M$ for $0 \le n < M$ is a simple low-pass FIR filter.
-- **Infinite impulse response (IIR):** $y[n]$ feeds back past outputs, creating an infinite tail. A causal IIR filter is BIBO stable if all poles of its transfer function lie strictly inside the unit circle $|z| < 1$.
-
-A **low-pass** filter keeps small $|\omega|$ and suppresses large $|\omega|$; a **high-pass** filter does the opposite; a **band-pass** filter preserves a middle interval of frequencies.
-
-## Windowing and the short-time Fourier transform
-
-A single global DFT over an entire recording tells you which frequencies occurred, not *when* they occurred. The **short-time Fourier transform (STFT)** slices the signal into overlapping frames of length $M$ spaced by hop size $H$, multiplies each frame by a smooth **window function** $w[m]$, and takes the DFT of each frame:
-
-$$
-X[r, k] = \sum_{m=0}^{M-1} x[rH + m]\,w[m]\,e^{-i 2\pi k m / M}
-$$
-
-Here $r$ is the frame index, $k \in \{0, \dots, M-1\}$ is the frequency bin (representing $f_k = k f_s / M$ for $k \le M/2$), and $w[m]$ tapers frame edges toward zero.
-
-Truncating a signal abruptly corresponds to a rectangular window $w[m] = 1$, which creates discontinuities at the edges and causes **spectral leakage**: energy from a tone sitting between DFT bins spreads into distant bins. A smooth taper such as the periodic **Hann window**, $w[m] = 0.5(1 - \cos(2\pi m / M))$, suppresses distant sidelobes sharply at the cost of a slightly wider main peak.
-
-Window length sets a fundamental **time-frequency trade-off**: increasing $M$ narrows the frequency bin spacing $\Delta f = f_s / M$ (better frequency resolution) while widening the frame duration $\Delta t = M / f_s$ (coarser time localization). See [Audio and spectrograms](/courses/multimodal/audio-and-spectrograms) for how STFT magnitudes map onto mel spectrograms for speech models.
-
 ## Worked example
 
 1. **Aliasing at $f_s = 8$ Hz.** With $f_N = 4$ Hz and $t_n = n/8$ for $n = 0, \dots, 7$, a cosine at $f_0 = 5.5$ Hz gives $k = \operatorname{round}(5.5/8) = 1$, so $f_{\text{alias}} = |5.5 - 8| = 2.5$ Hz. Both $5.5$ Hz and $2.5$ Hz (and $10.5$ Hz) yield the identical eight samples $[1.0, -0.383, -0.707, 0.924, 0.0, -0.924, 0.707, 0.383]$ (maximum numerical difference $4.88 \times 10^{-15}$).
 2. **Linear vs circular convolution.** Take $x = [1, 2, 1, 2]$ ($L_x = 4$) and the two-point average $h = [0.5, 0.5]$ ($L_h = 2$). The true linear convolution has length $5$: $[0.5, 1.5, 1.5, 1.5, 1.0]$. Running a length-4 FFT without padding produces circular convolution $[1.5, 1.5, 1.5, 1.5]$: the final sample $1.0$ wrapped around into index $0$ and corrupted $0.5$ into $1.5$. Zero-padding to $N = 4 + 2 - 1 = 5$ recovers $[0.5, 1.5, 1.5, 1.5, 1.0]$ exactly.
-3. **Frequency response of $h = [0.5, 0.5]$.** Factoring gives $H(e^{i\omega}) = \frac{1}{2}(1 + e^{-i\omega}) = e^{-i\omega/2}\cos(\omega/2)$, so $|H(e^{i\omega})| = |\cos(\omega/2)|$:
-
-| $\omega$ | $\|H(e^{i\omega})\|$ | Phase (rad) | Effect |
-|---|---|---|---|
-| $0$ | $1.000$ | $0.000$ | DC passes unchanged |
-| $\pi/3$ | $0.866$ | $-0.524$ | Gentle attenuation |
-| $\pi/2$ | $0.707$ | $-0.785$ | Half-power cutoff |
-| $\pi$ | $0.000$ | $-1.571$ | Nyquist completely nulled |
-
-4. **Windowing leakage and STFT resolution.** Sample a non-bin-centered cosine at $2.5$ cycles inside $M = 16$ samples. Under a rectangular window, the peak sits at bin 3 ($5.437$) and bin 2 ($4.772$), while distant bin 6 still leaks $1.146$ (ratio `bin6 / bin2` = $0.2402$). Under a periodic Hann window, bins 2 and 3 carry $3.409$ and $3.388$, while bin 6 drops to $0.031$ (ratio $0.009$). At $f_s = 16{,}000$ Hz, $M = 256$ gives $\Delta t = 16.0$ ms and $\Delta f = 62.50$ Hz, whereas $M = 1024$ gives $\Delta t = 64.0$ ms and $\Delta f = 15.62$ Hz.
 
 ## Code
 
@@ -262,35 +223,11 @@ N_pad = len(x) + len(h) - 1
 y_fft5 = np.fft.ifft(np.fft.fft(x, N_pad) * np.fft.fft(h, N_pad)).real
 print("FFT conv N=5:     ", np.round(y_fft5, 3).tolist())
 print("max|y_lin - y_fft5|:", f"{np.max(np.abs(y_lin - y_fft5)):.2e}")
-
-print("\n=== 3. Moving-average filter h = [0.5, 0.5] ===")
-for label, w in [("0", 0.0), ("pi/3", np.pi / 3), ("pi/2", np.pi / 2), ("pi", np.pi)]:
-    H_def = h[0] + h[1] * np.exp(-1j * w)
-    mag_formula = abs(np.cos(w / 2.0))
-    print(f"omega={label:>4}: |H|={abs(H_def):.3f}, |cos(w/2)|={mag_formula:.3f}, phase={np.angle(H_def):.3f} rad")
-
-print("\n=== 4. Windowing leakage and STFT ===")
-M = 16
-m = np.arange(M)
-sig = np.cos(2 * np.pi * 2.5 * m / M)
-w_rect = np.ones(M)
-w_hann = 0.5 * (1.0 - np.cos(2 * np.pi * m / M))
-
-spec_rect = np.abs(np.fft.rfft(sig * w_rect))
-spec_hann = np.abs(np.fft.rfft(sig * w_hann))
-print("rect |X| bins 0..8:", np.round(spec_rect, 3).tolist())
-print("hann |X| bins 0..8:", np.round(spec_hann, 3).tolist())
-print("rect bin6/bin2:", round(float(spec_rect[6] / spec_rect[2]), 4))
-print("hann bin6/bin2:", round(float(spec_hann[6] / spec_hann[2]), 4))
-
-fs_stft = 16000
-for win in (256, 1024):
-    print(f"fs={fs_stft}, M={win}: dt={win / fs_stft * 1000:.1f} ms, df={fs_stft / win:.2f} Hz")
 ```
 
 ## Where this shows up in AI systems
 
-Multimodal LLMs that accept speech or audio rely on anti-aliased sampling, Hann-windowed STFTs, and mel filterbanks to convert raw waveforms into frame tokens. Vision backbones apply low-pass anti-aliasing filters before strided downsampling so high-frequency textures do not fold into false spatial artifacts. Long-context sequence models, including state-space and implicit convolutional layers, apply the zero-padded FFT convolution theorem to compute causal convolutions over tens of thousands of tokens in $O(N \log N)$ time.
+Multimodal LLMs that accept speech or audio rely on anti-aliased sampling before slicing waveforms into frame tokens. Long-context sequence models, including state-space and implicit convolutional layers, apply the zero-padded FFT convolution theorem to compute causal convolutions over tens of thousands of tokens in $O(N \log N)$ time. The next lesson, [Filters, windowing, and the short-time Fourier transform](/courses/math/filters-and-stft), shows how LTI systems shape frequency content and how windowed DFTs capture time-varying spectra.
 
 ## Check yourself
 
@@ -320,26 +257,15 @@ Multimodal LLMs that accept speech or audio rely on anti-aliased sampling, Hann-
       "explain": "The discrete convolution theorem turns element-wise DFT multiplication into circular convolution of length N. Padding both sequences to N >= 4 + 2 - 1 = 5 leaves room for the full linear tail without wrap-around."
     },
     {
-      "q": "What happens to the time-frequency resolution of an STFT when you quadruple the window length M from 256 to 1024 at a fixed sample rate?",
+      "q": "Why is the Nyquist condition usually written strictly as fs > 2B rather than fs >= 2B?",
       "options": [
-        "Both time and frequency resolution improve by a factor of four",
-        "Time resolution improves by a factor of four and frequency resolution stays unchanged",
-        "Nyquist frequency increases by a factor of four",
-        "Frequency bin spacing becomes four times finer, while each frame spans four times longer in time"
-      ],
-      "answer": 3,
-      "explain": "Bin spacing is df = fs / M and frame duration is dt = M / fs. At 16,000 Hz, moving from M = 256 to M = 1024 sharpens df from 62.50 Hz to 15.62 Hz while stretching dt from 16.0 ms to 64.0 ms."
-    },
-    {
-      "q": "Why does applying a Hann window before the DFT reduce spectral leakage compared with a rectangular window?",
-      "options": [
-        "It increases the sample rate above the Nyquist limit",
-        "It tapers frame edges smoothly to zero, removing the sharp boundary jump that spreads energy into distant bins",
-        "It deletes all frequencies below bin 2",
-        "It turns circular convolution into linear convolution automatically"
+        "Because sampling rates must be prime numbers",
+        "Because a sine wave at frequency B hits zero at every sample when fs = 2B",
+        "Because the sinc function is undefined at all integers",
+        "Because linear convolution requires twice the sequence length"
       ],
       "answer": 1,
-      "explain": "A rectangular window cuts the wave abruptly at frame boundaries, creating wide sidelobes when a tone does not fall exactly on a bin. In the worked example, the Hann window cuts the bin 6 to bin 2 ratio from 0.2402 down to 0.009."
+      "explain": "At fs = 2B, sin(2*pi*B*n / (2B)) = sin(pi*n) = 0 for every integer n, so that component becomes invisible to uniform sampling. Requiring fs > 2B avoids that boundary ambiguity."
     }
   ]
 }

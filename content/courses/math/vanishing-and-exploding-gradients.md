@@ -1,9 +1,9 @@
 ---
 title: "Vanishing and exploding gradients"
-summary: "Backpropagation multiplies layer Jacobians whose singular values, spectral radius, activations and initialisation control stability, fixed by residuals, normalisation and clipping."
+summary: "Backpropagation multiplies layer Jacobians whose singular values, spectral radius, activations and initialisation control stability across depth."
 ---
 
-Training a deep network sends error signals backward through dozens of matrix multiplications. If each layer shrinks the signal slightly, early layers receive almost zero gradient and stop adapting. If each layer stretches it slightly, updates blow up into unstable numbers. The mathematics behind both failures is the growth and decay of Jacobian products, and every modern stabilisation trick targets one piece of that product.
+Training a deep network sends error signals backward through dozens of matrix multiplications. If each layer shrinks the signal slightly, early layers receive almost zero gradient and stop adapting. If each layer stretches it slightly, updates blow up into unstable numbers. The mathematics behind both failures is the growth and decay of Jacobian products. For the fixes, including residual connections, layer normalisation, and gradient clipping, continue to [Residuals, normalisation, and gradient clipping](/courses/math/residuals-normalisation-and-clipping).
 
 Drag left and right across the sketch below to change the per-layer weight gain $g$ from $0.4$ to $1.6$ across a 20-layer stack, plotted on a base-10 log scale. Compare the cobalt plain linear stack ($g^k$), the orange saturated sigmoid stack ($(0.25 g)^k$), and the teal scaled residual stack ($(1 + g/20)^k$). Click the button to toggle a dashed clipping cap at norm $10$, noting that clipping limits large gradients without lifting small ones.
 
@@ -180,63 +180,15 @@ Here $n_{\text{in}}$ is the layer input width. Keeping variance constant ($q_\el
 - **He initialisation** (He, Zhang, Ren, and Sun, "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification", 2015) uses $\sigma_w^2 = \frac{2}{n_{\text{in}}}$, because for zero-mean symmetric $z$, $\mathbb{E}[\operatorname{ReLU}(z)^2] = \frac{1}{2}\operatorname{Var}(z)$.
 - **Orthogonal initialisation** chooses $W^\top W = I$ (when square), setting every singular value to $1$ so linear propagation preserves norms identically.
 
-## Residual connections
-
-A residual block computes $h_\ell = h_{\ell-1} + \beta F_\ell(h_{\ell-1})$, where $F_\ell$ is a subnetwork and $\beta > 0$ is a branch scale (He, Zhang, Ren, and Sun, "Deep Residual Learning for Image Recognition", 2016; see [residual networks and skip connections](/courses/dl/residual-networks-and-skip-connections)). Its Jacobian is
-
-$$
-J_\ell = I + \beta J_{F_\ell}
-$$
-
-Here $I$ is the identity matrix and $J_{F_\ell} = \frac{\partial F_\ell}{\partial h_{\ell-1}}$. Expanding the product across layers preserves an additive identity path $I$ plus sums of branch-Jacobian products, preventing gradients from collapsing just because one $J_{F_\ell}$ is small or zero. By the triangle inequality, every singular value of $J_\ell$ stays trapped inside:
-
-$$
-1 - \beta \sigma_{\max}(J_{F_\ell}) \le \sigma_{\min}(J_\ell) \le \sigma_{\max}(J_\ell) \le 1 + \beta \sigma_{\max}(J_{F_\ell})
-$$
-
-If uncorrelated residual branches add variance $c / L$ per block (for instance by scaling projection weights with $\beta \propto 1/\sqrt{L}$), then across $L$ layers total variance scales by $(1 + c/L)^L \to e^c$, staying bounded independently of depth $L$ instead of exploding exponentially.
-
-## Normalisation
-
-Layer normalisation centres and rescales each feature vector $z \in \mathbb{R}^d$ to mean $\mu$ and standard deviation $\sigma_z = \sqrt{\frac{1}{d}\sum_{i=1}^d (z_i - \mu)^2}$ (ignoring a tiny $\varepsilon$ for clarity; see [normalisation and regularisation](/courses/dl/normalisation-and-regularisation)):
-
-$$
-\hat{z} = \frac{z - \mu \mathbf{1}}{\sigma_z}
-$$
-
-Here $\mathbf{1}$ is the all-ones vector of length $d$. Differentiating $\hat{z}$ with respect to $z$ gives the exact symmetric Jacobian:
-
-$$
-J_{\text{LN}}(z) = \frac{1}{\sigma_z}\left(I - \frac{1}{d}\mathbf{1}\mathbf{1}^\top - \frac{1}{d}\hat{z}\hat{z}^\top\right)
-$$
-
-Because $\mathbf{1}$ and $\hat{z}$ are orthogonal ($\mathbf{1}^\top \hat{z} = 0$) and $\|\mathbf{1}\|_2^2 = \|\hat{z}\|_2^2 = d$, the parenthesised matrix is an orthogonal projection onto a $(d - 2)$-dimensional subspace. It has two eigenvalues equal to $0$ (along $\mathbf{1}$ and $\hat{z}$) and $d - 2$ eigenvalues equal to $1$. Therefore $J_{\text{LN}}(\alpha z) = \frac{1}{\alpha} J_{\text{LN}}(z)$ for any $\alpha > 0$: normalising controls forward magnitude and automatically cancels uniform scale growth $\alpha$ during backpropagation.
-
-## Gradient clipping
-
-When exploding gradients still occur (for example from a sharp loss cliff or rare outlier batch), **global-norm clipping** (Pascanu, Mikolov, and Bengio, "On the difficulty of training recurrent neural networks", 2013) rescales the full gradient vector $g$ whenever its Euclidean norm exceeds a threshold $\tau > 0$:
-
-$$
-g_{\text{clip}} = g \cdot \min\!\left(1,\, \frac{\tau}{\|g\|_2}\right)
-$$
-
-Geometrically, clipping leaves the gradient *direction* unchanged ($\cos(g, g_{\text{clip}}) = 1$) while capping $\|g_{\text{clip}}\|_2 \le \tau$, keeping update steps bounded. Critically, clipping cannot fix vanishing gradients: whenever $\|g\|_2 \le \tau$, the scaling factor equals $1$ and $g_{\text{clip}} = g$.
-
 ## Worked example
 
 **Non-normal transient growth.** Take $A = \begin{pmatrix} 0.9 & 4 \\ 0 & 0.9 \end{pmatrix}$. Both eigenvalues equal $0.9$, so $\rho(A) = 0.9 < 1$, yet the singular values are $4.193$ and $0.193$. Powers of $A$ grow sharply before decaying: $\|A^2\|_2 = 7.290$, $\|A^5\|_2 = 13.149$, peaking at $k = 9$ with $\|A^9\|_2 = 15.506$ (and $\|A^{10}\|_2 = 15.505$), before falling to $2.628$ at $k = 40$ and $0.002$ at $k = 120$. Meanwhile $\|A^k\|_2^{1/k}$ drifts from $1.3154$ ($k = 10$) down to $0.9311$ ($k = 200$), approaching $\rho(A) = 0.9$.
 
 **Saturation and initialisation.** Over $L = 10$ layers with $\|W_\ell\|_2 = 1.0$, sigmoid bounds gradients by $0.25^{10} \approx 9.537 \times 10^{-7}$. At $z = 2$, $\tanh'(2) = 0.0707$, giving $3.099 \times 10^{-12}$. In a 10-layer width-256 ReLU network (512 random Gaussian inputs, seed 0), standard deviation under Xavier scale ($\sqrt{2/(n + n)} = 1/\sqrt{n}$) collapses from $0.585$ (layer 1) to $0.028$ (layer 10), under $1.5/\sqrt{n}$ climbs from $0.877$ to $1.599$, and under He scale ($\sqrt{2/n}$) stays steady from $0.827$ to $0.887$.
 
-**Residual scaling.** With $c = 1.0$, $(1 + 1/L)^L$ is $2.594$ ($L = 10$), $2.653$ ($L = 20$), and $2.692$ ($L = 50$), approaching $e \approx 2.718$, whereas $1.5^L$ hits $6.376 \times 10^8$ at $L = 50$.
-
-**LayerNorm Jacobian.** For $z = (1, 3, 5, 7)$, $\mu = 4.0$, $\sigma_z = \sqrt{5} \approx 2.236$, and $1/\sigma_z \approx 0.447$. The eigenvalues of $J_{\text{LN}}(z)$ are $(0, 0, 0.4472, 0.4472)$, matching finite differences to $1.77 \times 10^{-10}$, and $J_{\text{LN}}(2z) = \frac{1}{2} J_{\text{LN}}(z)$ holds to machine precision ($\|J_{\text{LN}}(2z)\|_2 = 0.224$).
-
-**Gradient clipping.** With $\tau = 1.0$, $g = (3, 4)$ has $\|g\|_2 = 5.0$, so it scales by $0.2$ to $(0.6, 0.8)$ with norm $1.0$ and cosine similarity $1.0$. A small gradient $g = (0.3, 0.4)$ ($\|g\|_2 = 0.5$) is unchanged.
-
 ## Try it in Python
 
-This script reproduces every numerical check in the worked example.
+This script reproduces the non-normal growth, saturation, and initialisation checks in the worked example.
 
 ```python
 import numpy as np
@@ -269,48 +221,11 @@ for label, std_w in [("1/sqrt(n)", 1.0 / 16.0), ("He sqrt(2/n)", np.sqrt(2.0 / 2
         h = np.maximum(0.0, h @ (r.standard_normal((256, 256)) * std_w))
         stds.append(round(float(h.std()), 3))
     print(f"{label:12s}: L1={stds[0]}, L5={stds[4]}, L10={stds[9]}")
-
-# 4. Residual scaling vs exponential growth
-for depth in [10, 20, 50]:
-    print(f"L={depth:2d}: 1.5^L={1.5**depth:13.3f}, (1+1/L)^L={(1.0 + 1.0/depth)**depth:.3f}")
-
-# 5. LayerNorm Jacobian: analytic vs finite differences and scaling invariance
-def ln(z):
-    mu = z.mean()
-    std = np.sqrt(np.mean((z - mu) ** 2))
-    return (z - mu) / std
-
-def ln_jac(z):
-    d = len(z)
-    mu = z.mean()
-    std = np.sqrt(np.mean((z - mu) ** 2))
-    zh = ((z - mu) / std).reshape(-1, 1)
-    return (np.eye(d) - np.ones((d, d)) / d - (zh @ zh.T) / d) / std
-
-z = np.array([1.0, 3.0, 5.0, 7.0])
-J = ln_jac(z)
-eps = 1e-6
-J_fd = np.column_stack([(ln(z + eps * np.eye(4)[j]) - ln(z - eps * np.eye(4)[j])) / (2 * eps) for j in range(4)])
-print("LN std:", round(float(np.sqrt(np.mean((z - z.mean())**2))), 3),
-      "1/std:", round(float(1.0 / np.sqrt(np.mean((z - z.mean())**2))), 3))
-print("LN max |J - J_fd|:", f"{float(np.max(np.abs(J - J_fd))):.2e}")
-print("LN eigs:", np.round(np.sort(np.linalg.eigvalsh(J)), 4))
-print("LN ||J(z)||_2:", round(float(np.linalg.norm(J, 2)), 3),
-      "||J(2z)||_2:", round(float(np.linalg.norm(ln_jac(2.0 * z), 2)), 3))
-
-# 6. Global-norm gradient clipping
-tau = 1.0
-for g in [np.array([3.0, 4.0]), np.array([0.3, 0.4])]:
-    ng = float(np.linalg.norm(g, 2))
-    sc = min(1.0, tau / ng)
-    gc = g * sc
-    cos = float((g @ gc) / (ng * np.linalg.norm(gc, 2)))
-    print(f"g={g.tolist()}: norm={ng:.3f}, scale={sc:.3f}, clipped={np.round(gc, 3).tolist()}, cos={cos:.3f}")
 ```
 
 ## Where this shows up in AI and ML systems
 
-Transformer training stacks every mechanism from this lesson together. Pre-norm blocks place LayerNorm or RMSNorm inside each residual branch so the skip path stays an uncluttered identity stream, and residual output projections are commonly scaled down by $1/\sqrt{2L}$ to keep variance bounded as depth grows. Attention divides dot products by $\sqrt{d_k}$ specifically to prevent softmax saturation, and large-scale pretraining applies global gradient-norm clipping (commonly around $\tau = 1.0$) to survive occasional loss spikes. In recurrent and linear state-space models, constraining transition eigenvalues keeps multi-step products stable over long contexts.
+Attention divides dot products by $\sqrt{d_k}$ specifically to prevent softmax saturation, and recurrent or linear state-space models constrain transition eigenvalues to keep multi-step products stable over long contexts. Modern architectures also combine carefully scaled initialisation with the three architectural fixes in [Residuals, normalisation, and gradient clipping](/courses/math/residuals-normalisation-and-clipping).
 
 ## Check yourself
 
@@ -329,37 +244,26 @@ Transformer training stacks every mechanism from this lesson together. Pre-norm 
       "explain": "In the worked example, A = [[0.9, 4], [0, 0.9]] has rho(A) = 0.9 yet ||A^k||_2 peaks at 15.506 at k = 9 before decaying toward 0. Spectral radius governs only the asymptotic rate."
     },
     {
-      "q": "In the worked example, what are the eigenvalues of the LayerNorm Jacobian at z = (1, 3, 5, 7)?",
+      "q": "Why does a 10-layer sigmoid network with ||W_l||_2 = 1.0 shrink gradients by at least a factor of roughly 1e-6?",
       "options": [
-        "(1, 1, 1, 1)",
-        "(2.236, 2.236, 2.236, 2.236)",
-        "(0, 0, 0, 0.4472)",
-        "(0, 0, 0.4472, 0.4472)"
-      ],
-      "answer": 3,
-      "explain": "LayerNorm projects out the mean direction (1) and the radial direction (z_hat), giving two zero eigenvalues, and scales the remaining d - 2 = 2 directions by 1 / sigma_z = 1 / sqrt(5) = 0.4472."
-    },
-    {
-      "q": "How does global-norm gradient clipping with threshold tau = 1.0 behave on g = (0.3, 0.4)?",
-      "options": [
-        "It leaves g unchanged because ||g||_2 = 0.5 <= 1.0",
-        "It stretches g to norm 1.0 to fix vanishing gradients",
-        "It clips each coordinate independently to zero",
-        "It reverses the direction of g"
+        "Because sigmoid has maximum slope 1/4, so 0.25^10 = 9.537e-7 bounds the Jacobian product norm",
+        "Because sigmoid maps all inputs to negative numbers",
+        "Because matrix multiplication cannot exceed 10 layers",
+        "Because ReLU zeroes out half of the gradient at every layer"
       ],
       "answer": 0,
-      "explain": "The factor min(1, tau / ||g||_2) equals 1 whenever ||g||_2 <= tau. Clipping caps exploding gradients without boosting small or vanishing ones."
+      "explain": "The derivative sigma'(z) = sigma(z)(1 - sigma(z)) never exceeds 0.25. Multiplying 10 layer Jacobians bounded by 0.25 each cuts gradient norm to at most 0.25^10 = 9.537e-7."
     },
     {
-      "q": "Why does scaling a residual branch by 1 / sqrt(L) help keep activation variance stable in very deep networks?",
+      "q": "Why does He initialisation use variance 2 / n_in instead of 1 / n_in for ReLU layers?",
       "options": [
-        "It forces every weight matrix to be symmetric",
-        "It removes the identity skip connection",
-        "Uncorrelated variance increments of order c / L compound as (1 + c/L)^L, approaching e^c instead of growing exponentially in L",
-        "It sets the maximum slope of sigmoid to 1"
+        "To double the output norm at every layer",
+        "Because ReLU always increases activation variance by a factor of two",
+        "Because for zero-mean symmetric pre-activations, ReLU zeroes half the values and halves the expected square",
+        "To force every weight matrix to be orthogonal"
       ],
       "answer": 2,
-      "explain": "In the worked example with c = 1, (1 + 1/L)^L stays near 2.692 even at L = 50, whereas an unscaled 1.5^L explodes past 600 million."
+      "explain": "For zero-mean symmetric z, E[ReLU(z)^2] = (1/2) Var(z). Multiplying weight variance by 2 restores constant activation variance across layers, as the width-256 simulation confirms."
     }
   ]
 }
