@@ -99,14 +99,20 @@ This plan uses an illustrative pace of 12 hours per week, totalling 144 hours ac
 | 2 | 12 | `arch` | Attention and grouped-query KV budget sheet |
 | 3 | 12 | `computer-science`, `hardware` | Memory hierarchy and bandwidth summary |
 | 4 | 12 | `cpp` | Contiguous buffer layout exercise |
-| 5 | 12 | `gpu` | SIMT execution and tiled matmul notes |
+| 5 | 12 | `gpu` | SIMT execution, Triton and tiled matmul notes |
 | 6 | 12 | `compilers` | Operator-fusion and IR walkthrough |
 | 7 | 12 | `inference` | Prefill, decode and roofline calculations |
-| 8 | 12 | `inference` | Paged KV memory and batching simulator |
-| 9 | 12 | `inference`, `papers` | Quantization and speculative-decoding study |
-| 10 | 12 | `roadmap`, `ops` | Capacity plan for TTFT and TPOT targets |
-| 11 | 12 | `projects`, `capstones` | Miniature engine with KV cache and batching |
+| 8 | 12 | `inference` | Paged attention and continuous-batching simulator |
+| 9 | 12 | `inference`, `papers` | GPTQ/AWQ quantization and speculative decoding notes |
+| 10 | 12 | `roadmap`, `ops` | Capacity plan for TTFT, TPOT and autoscaling |
+| 11 | 12 | `projects`, `capstones` | Minimal engine with KV cache and batching |
 | 12 | 12 | `capstones` | Latency benchmark report across batch sizes |
+
+Work through the schedule in three four-week checkpoints:
+
+- **Weeks 1 to 4 (cost models and memory):** Nail FLOP counting, KV-cache arithmetic and CPU/GPU memory hierarchies. Before moving on, verify you can predict whether a kernel is compute-bound or bandwidth-bound on paper.
+- **Weeks 5 to 8 (kernels and serving internals):** Map GPU execution, operator fusion, FlashAttention, paged attention and continuous batching. Move on once you can trace how uneven request lengths fragment memory and stall decode steps.
+- **Weeks 9 to 12 (compression and SLOs):** Add quantization, speculative decoding, prefix caching and CUDA-graph concepts, then validate end-to-end TTFT and TPOT targets under synthetic concurrent load.
 
 ## The formula
 
@@ -168,6 +174,32 @@ for batch in [1, 8, 16]:
     print(f"batch={batch:>2}: read={round(total_read / (1024**3), 3)} GiB, "
           f"step={round(step_ms, 2)} ms, total_tps={round(tok_per_s, 1)}")
 ```
+
+## Skills checklist
+
+Check off each item only after benchmarking or implementing the calculation yourself.
+
+**Hardware and low-level systems**
+- [ ] Apply a roofline check to separate compute-bound prefill from bandwidth-bound decode using bytes moved and FLOPs.
+- [ ] Explain why contiguous memory layouts, coalesced loads and cache-line alignment matter in C++ buffers and GPU kernels.
+- [ ] Profile a matrix-multiply or softmax loop and identify whether DRAM bandwidth, launch overhead or occupancy limits throughput.
+
+**Attention, batching and quantization**
+- [ ] Size KV-cache memory across batch size, sequence length, layer count, KV heads and dtype width without guessing.
+- [ ] Trace how paged attention cuts memory waste on variable-length prompts and how continuous batching mixes prefill with decode.
+- [ ] Compare weight-only quantization and KV-cache quantization on memory savings, bandwidth demand and output error.
+
+**Serving SLOs and measurement**
+- [ ] Measure TTFT, TPOT, peak VRAM and total throughput separately under controlled warm-up and concurrency sweeps.
+- [ ] Explain how prefix caching, speculative decoding and tensor parallelism shift the latency-versus-cost curve.
+
+## Project ideas
+
+Pick one focused project per four-week block to turn theory into measurable numbers:
+
+- **KV-cache allocator simulator:** Pair the KV-cache memory lab in `labs` with the KV-cache manager project in `projects`. Simulate mixed short and long requests, then compare wasted blocks under contiguous allocation versus paged blocks.
+- **Quantization error and bandwidth sweep:** Start from the quantization-error lab in `labs` and the KV-cache quantizer in `projects`. Quantize sample activation and weight tensors from fp16 to lower bit widths, plotting error alongside estimated decode bytes saved.
+- **Speculative decoding simulator:** Using the speculative decoder simulator in `projects` and the math lesson in `inference`, test draft-length and acceptance-rate combinations to map when speculation actually cuts expected step count.
 
 ## Capstone to build
 

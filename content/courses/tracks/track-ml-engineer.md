@@ -33,17 +33,23 @@ This plan uses an illustrative pace of 9 hours per week, totalling 108 hours acr
 | Week | Hours | Course folders | Main output |
 |---|---|---|---|
 | 1 | 9 | `python`, `math` | Exploratory data script and probability drills |
-| 2 | 9 | `ml` | Linear and logistic baseline models |
+| 2 | 9 | `ml` | Linear and logistic regression baselines |
 | 3 | 9 | `ml` | Leak-free split and regularisation experiment |
-| 4 | 9 | `ml` | Tree, ensemble and gradient-boosting comparison |
+| 4 | 9 | `ml` | Decision tree, ensemble and boosting comparison |
 | 5 | 9 | `ml` | Feature preprocessing and calibration checks |
 | 6 | 9 | `dl` | Feedforward classifier and training curves |
-| 7 | 9 | `nlp` | Text classification baseline with embeddings or counts |
-| 8 | 9 | `computer-science` | Data-storage and service latency notes |
-| 9 | 9 | `ops`, `ecosystem` | Registry, lineage and data-contract sketch |
-| 10 | 9 | `ops`, `research` | Drift check and canary rollback checklist |
+| 7 | 9 | `nlp` | TF-IDF vs embedding text-classification baseline |
+| 8 | 9 | `computer-science` | Indexing, caching and service-latency notes |
+| 9 | 9 | `ops`, `ecosystem` | Model registry, lineage and data-contract sketch |
+| 10 | 9 | `ops`, `research` | Data-drift check and canary rollback checklist |
 | 11 | 9 | `eng`, `capstones` | Versioned pipeline comparing baseline vs model |
-| 12 | 9 | `capstones` | Serving health checks and drift report |
+| 12 | 9 | `capstones` | Serving container health checks and drift report |
+
+Structure the schedule into three four-week checkpoints:
+
+- **Weeks 1 to 4 (tabular core):** Lock in target definitions, leakage checks and simple baselines before trying boosted trees. Explain every split choice and held-out metric trade-off.
+- **Weeks 5 to 8 (calibration, neural and systems):** Fit preprocessing inside cross-validation, check calibration, build one neural classifier and one text baseline, and trace service latency.
+- **Weeks 9 to 12 (delivery and reliability):** Add lineage metadata, automated tests, health checks, a canary rollout plan and a drift alert on shifted inputs.
 
 ## The formulas
 
@@ -101,6 +107,31 @@ print("Counts -> TP:", tp, "FP:", fp, "FN:", fn, "TN:", tn)
 print("Precision:", round(precision, 3), "Recall:", round(recall, 3), "F1:", round(f1, 3))
 print("Brier score:", round(brier, 3))
 ```
+
+## Skills checklist
+
+Check off each item once you can build or verify it without a tutorial.
+
+**Modelling and validation**
+- [ ] Build train, validation and test splits without target or temporal leakage, fitting scalers only on training folds.
+- [ ] Ship a linear or logistic baseline before training boosted trees or neural networks.
+- [ ] Pick metrics matching error costs (precision, recall, $F_1$ or Brier score) instead of raw accuracy.
+- [ ] Plot calibration or compute Brier score, and choose a threshold tied to error impact.
+
+**Systems and delivery**
+- [ ] Track datasets, features, parameters and artefacts reproducibly (see MLflow and DVC walkthroughs in `ops`).
+- [ ] Enforce data contracts so missing fields or bad types fail loudly before scoring.
+- [ ] Serve a model with readiness checks, structured logs and a rollback switch.
+
+**Monitoring and reliability**
+- [ ] Track feature drift, prediction rates and delayed ground-truth labels.
+- [ ] Slice errors by subgroup or time window so regressions do not hide in averages.
+
+## Project ideas
+
+- **Calibrated risk benchmark (`ml`):** Compare logistic regression, random forests and gradient boosting on an imbalanced dataset with a split audit, Brier scores and three error slices.
+- **Text ticket router (`nlp`, `dl`, `ops`):** Compare TF-IDF against a compact neural classifier, then serve the winner behind a validated endpoint with health checks.
+- **Drift and rollback drill (`ops`, `ecosystem`):** Replay a clean stream then a shifted batch (dropped feature, outliers), trigger a drift alert and rehearse rollback to the prior version.
 
 ## Capstone to build
 

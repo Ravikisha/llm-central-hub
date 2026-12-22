@@ -75,4 +75,13 @@ lessons:
   - slug: opentelemetry-tracing-for-llm-walkthrough
     title: "OpenTelemetry tracing for LLM walkthrough"
     minutes: 15
+  - slug: langfuse-llm-tracing-walkthrough
+    title: "Langfuse LLM tracing walkthrough"
+    minutes: 14
+  - slug: vllm-serving-walkthrough
+    title: "vLLM serving walkthrough"
+    minutes: 15
+  - slug: ray-serve-autoscaling-walkthrough
+    title: "Ray Serve autoscaling walkthrough"
+    minutes: 14
 ---

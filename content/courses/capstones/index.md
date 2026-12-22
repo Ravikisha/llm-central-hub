@@ -39,4 +39,10 @@ lessons:
   - slug: capstone-production-platform
     title: "Capstone: production platform"
     minutes: 25
+  - slug: capstone-code-assistant-with-tests
+    title: "Capstone: code assistant with tests"
+    minutes: 25
+  - slug: capstone-document-intelligence-pipeline
+    title: "Capstone: document intelligence pipeline"
+    minutes: 25
 ---

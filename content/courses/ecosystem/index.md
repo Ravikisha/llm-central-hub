@@ -48,4 +48,22 @@ lessons:
   - slug: edge-and-on-device-llm-deployment
     title: "Edge and on-device LLM deployment"
     minutes: 16
+  - slug: observability-vendor-comparison
+    title: "Observability vendor comparison"
+    minutes: 16
+  - slug: cloud-gpu-procurement-and-reservations
+    title: "Cloud GPU procurement and reservations"
+    minutes: 16
+  - slug: ai-product-metrics-and-north-star
+    title: "AI product metrics and north star"
+    minutes: 15
+  - slug: security-threat-models-for-llm-apps
+    title: "Security threat models for LLM applications"
+    minutes: 17
+  - slug: privacy-and-data-retention-for-llm-products
+    title: "Privacy and data retention for LLM products"
+    minutes: 16
+  - slug: sustainability-and-carbon-accounting-for-ai
+    title: "Sustainability and carbon accounting for AI"
+    minutes: 16
 ---

@@ -90,16 +90,22 @@ The table below uses the default illustrative pace of 8 hours per week (96 hours
 |---|---|---|---|
 | 1 | 8 | `python`, `math` | Cosine similarity and JSON parsing script |
 | 2 | 8 | `nlp` | Token counting and context budget notes |
-| 3 | 8 | `eng` | Baseline prompt template with schema check |
-| 4 | 8 | `eng` | Hybrid keyword and dense retrieval prototype |
-| 5 | 8 | `eng`, `labs` | Reranking comparison and temperature notes |
-| 6 | 8 | `agents` | Single-agent tool loop with error guards |
-| 7 | 8 | `agents`, `multimodal` | Document or image extraction workflow |
-| 8 | 8 | `eng` | Task evaluation dataset and rubric |
-| 9 | 8 | `eng`, `ecosystem` | Prompt-injection tests and sandbox plan |
-| 10 | 8 | `ops`, `projects` | Streaming API logs and CI check outline |
-| 11 | 8 | `capstones` | Retrieval assistant with citations and tools |
+| 3 | 8 | `eng` | Prompt template with structured JSON schema check |
+| 4 | 8 | `eng` | BM25, dense and hybrid retrieval prototype |
+| 5 | 8 | `eng`, `labs` | Reranking comparison and recall-at-$k$ notes |
+| 6 | 8 | `agents` | Single-agent ReAct tool loop with error guards |
+| 7 | 8 | `agents`, `multimodal` | MCP tool or document-OCR extraction workflow |
+| 8 | 8 | `eng`, `agents` | Task evaluation dataset, rubric and agent harness |
+| 9 | 8 | `eng`, `ecosystem` | Prompt-injection tests and tool-sandbox plan |
+| 10 | 8 | `ops`, `projects` | Streaming API logs, tracing and CI eval gate |
+| 11 | 8 | `capstones` | Retrieval assistant with citations and tool call |
 | 12 | 8 | `capstones` | Eval report, latency budget and demo notes |
+
+Treat the twelve weeks as three four-week checkpoints:
+
+- **Weeks 1 to 4 (retrieval):** Master token limits, schema validation and hybrid retrieval. Verify where BM25 beats dense vectors (exact codes, IDs) and fuse both lists cleanly.
+- **Weeks 5 to 8 (tools and evals):** Add reranking, a guarded tool loop, one document or image extractor and an automated eval suite with unanswerable prompts.
+- **Weeks 9 to 12 (safety and shipping):** Test prompt injections, bound tool permissions, log traces and token spend, and wire evals into CI.
 
 ## The formulas
 
@@ -157,6 +163,30 @@ total_out_k = 1000 * output_tok_per_q / 1000
 print("Per 1,000 queries -> input:", int(total_in_k), "k tokens, output:", int(total_out_k),
       "k tokens, ratio in/out:", round(input_tok_per_q / output_tok_per_q, 2))
 ```
+
+## Skills checklist
+
+Verify each item on messy inputs rather than happy-path prompts.
+
+**Retrieval and structured output**
+- [ ] Fuse BM25 with dense search via reciprocal rank fusion, measuring recall at $k$ before tuning prompts.
+- [ ] Enforce strict JSON schemas with retry or fallback handling for malformed outputs.
+- [ ] Track prompt, context and output token budgets, applying prompt caching for repeated prefixes.
+
+**Tool use and multimodal workflows**
+- [ ] Write narrow tool schemas (or an MCP server) with timeouts, step caps and clear errors.
+- [ ] Cite retrieved chunk IDs inline and abstain cleanly when evidence is missing.
+- [ ] Extract structured fields from scanned documents or images and check against a hand-labelled sample.
+
+**Evaluation, safety and operations**
+- [ ] Keep an eval set with normal, unanswerable and prompt-injection cases running automatically in CI.
+- [ ] Log request traces, latency splits, tool errors and token counts per query.
+
+## Project ideas
+
+- **Hybrid retrieval benchmark (`labs`, `projects`):** Score BM25, dense search and hybrid fusion on paraphrased and exact-code queries, logging failure chunks.
+- **Guarded tool assistant (`projects`, `agents`):** Pair the minimal agent harness with the MCP server walkthrough, exposing two read-only tools with step and timeout caps.
+- **Token-budget and eval gate (`projects`):** Truncate long histories cleanly, compare cached vs uncached input volume, and fail CI if citation accuracy drops.
 
 ## Capstone to build
 
